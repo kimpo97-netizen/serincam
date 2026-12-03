@@ -16636,7 +16636,7 @@ React.createElement("div", {
   }, "이동할게요")))), deliveryConfirmPopup && React.createElement("div", {
     className: "fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4 animate-fade-in"
   }, React.createElement("div", {
-    className: "bg-white rounded-3xl p-6 w-full max-w-xs shadow-2xl transform scale-100 transition-all relative"
+    className: `bg-white rounded-3xl p-6 w-full ${deliveryConfirmPopup === 'office' ? 'max-w-md' : 'max-w-xs'} shadow-2xl transform scale-100 transition-all relative max-h-[90vh] overflow-y-auto`
   }, React.createElement("button", {
     onClick: () => setDeliveryConfirmPopup(null),
     className: "absolute top-4 right-4 text-gray-400 hover:text-gray-600"
@@ -16704,13 +16704,16 @@ React.createElement("div", {
     className: "text-xs text-gray-500"
   }, "🕐 자세한 안내는 전날 밤 ~ 당일 오전 중 드려요.")), deliveryConfirmPopup === 'office' && React.createElement(React.Fragment, null, startDate && React.createElement("p", {
     className: "font-bold text-sky-600"
-  }, "📅 ", startDate.getMonth() + 1, "/", startDate.getDate(), "(", daysOfWeek[startDate.getDay()], ") 24시간 언제든 방문 가능"), React.createElement("p", null, "매장에 직접 방문하여 픽업하는 방법이에요."), React.createElement("p", {
-    className: "text-xs text-gray-500"
-  }, "📍 인천 검단구 이음4로6, KR법조타워 7층 710호"), React.createElement("button", {
-    onClick: () => window.open('https://map.naver.com/p/search/세린캠', '_blank'),
-    className: "w-full bg-white border border-blue-200 text-blue-500 py-2.5 rounded-lg font-bold shadow-sm hover:bg-blue-50 transition-colors flex items-center justify-center gap-1 mt-1"
-  }, "네이버 지도로 위치 보기 ", React.createElement(Icons.MapPin, {
-    size: 12
+  }, "📅 ", startDate.getMonth() + 1, "/", startDate.getDate(), "(", daysOfWeek[startDate.getDay()], ") 24시간 언제든 방문 가능"), React.createElement("p", null, "사무실에 직접 방문하여 픽업하는 방법이에요."), React.createElement("div", {
+    // [CHANGED] 2026-12-03 사무실 반납 팝업과 같은 주소 + 카카오맵 약도
+    className: "bg-white rounded-xl p-3 border border-sky-100 space-y-2"
+  }, React.createElement("p", {
+    className: "text-[13px] font-bold text-gray-800 break-keep"
+  }, "📍 인천 검단구 이음4로6, KR법조타워 7층 710호"), React.createElement("p", {
+    className: "text-[11px] text-gray-500"
+  }, "🚇 인천1호선 아라역 도보 2분"), React.createElement(VenueKakaoMap, {
+    spots: [SERINCAM_OFFICE_SPOT],
+    height: 300
   })))), React.createElement("button", {
     onClick: () => {
       if (deliveryConfirmPopup === 'quick' && !quickFeeResult) {
