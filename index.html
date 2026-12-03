@@ -16715,7 +16715,7 @@ React.createElement("div", {
   }, "확인했어요"))), returnConfirmPopup && React.createElement("div", {
     className: "fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4 animate-fade-in"
   }, React.createElement("div", {
-    className: "bg-white rounded-3xl p-6 w-full max-w-xs shadow-2xl transform scale-100 transition-all max-h-[90vh] overflow-y-auto"
+    className: `bg-white rounded-3xl p-6 w-full ${returnConfirmPopup === 'office' ? 'max-w-md' : 'max-w-xs'} shadow-2xl transform scale-100 transition-all max-h-[90vh] overflow-y-auto`
   }, React.createElement("div", {
     className: "w-14 h-14 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-4"
   }, returnConfirmPopup === 'post' && React.createElement(Icons.Box, {
@@ -16753,9 +16753,9 @@ React.createElement("div", {
     className: "text-[13px] font-bold text-gray-800 break-keep"
   }, "📍 인천 검단구 이음4로6, KR법조타워 7층 710호"), React.createElement("p", {
     className: "text-[11px] text-gray-500"
-  }, "🚇 인천공항철도 아라역 도보 2분"), React.createElement(VenueKakaoMap, {
+  }, "🚇 인천1호선 아라역 도보 2분"), React.createElement(VenueKakaoMap, {
     spots: [SERINCAM_OFFICE_SPOT],
-    height: 170
+    height: 300
   })), React.createElement("p", {
     className: "text-[11px] text-gray-400"
   }, "🕕 자세한 안내는 반납 하루 전날 저녁 6시 30분 전후로 드려요.")), returnConfirmPopup === 'sameday' && React.createElement(React.Fragment, null, endDate && (() => {
