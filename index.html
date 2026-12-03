@@ -11320,30 +11320,33 @@ React.createElement("div", {
   // [NEW] 2026-10-24 v2: 세린캠 '좌석별 콘서트폰 추천' 카드뉴스 기준 (망원 배율·조리개는 제조사 공식 사양)
   var OH_SEAT_TIERS = [{
     key: '플로어·1층',
-    short: 'S26U · S25U',
+    short: '300U · S26U',
     need: ['약 3~10배', '어두운 조명 대응이 관건'],
     picks: [
-      { rank: '1순위', tags: ['26U'], name: '갤럭시 S26 울트라', desc: '세린캠 모델 중 가장 밝은 렌즈 · 어두운 무대에서 노이즈가 적어요', zoom: '5배', f: 'F2.9' },
+{ rank: '1순위 · 200mm 렌즈 추천', tags: ['300U'], name: 'vivo X300 울트라', desc: '200mm 망원 렌즈를 끼워 멀리 있는 무대도 크게 · 렌즈와 함께 대여해요', zoom: '200mm', zl: '렌즈', lens: '200' },
+      { rank: '2순위', tags: ['26U'], name: '갤럭시 S26 울트라', desc: '세린캠 모델 중 가장 밝은 렌즈 · 어두운 무대에서 노이즈가 적어요', zoom: '5배', f: 'F2.9' },
       { rank: '가성비', tags: ['25U'], name: '갤럭시 S25 울트라', desc: '5배 · 10배 광학급 줌 · 영상 중 렌즈 전환이 부드러워요', zoom: '5배', f: 'F3.4' },
       { rank: '아이폰이 편하다면', tags: ['17P', '18P'], name: '아이폰 17 · 18 프로', desc: '4배 · 8배 광학급 줌이 딱 이 거리 · 색감과 손떨림 보정이 강점', zoom: '4배', f: 'F2.8' }
     ],
     tip: React.createElement(React.Fragment, null, "공연이 길다면 배터리가 긴 ", React.createElement("b", null, "아이폰 프로맥스"), "도 좋아요")
   }, {
     key: '2층',
-    short: 'S25U · S24U',
+    short: '300U · S25U',
     need: ['약 5~15배', '5배~10배 구간이 핵심'],
     picks: [
-      { rank: '1순위', tags: ['25U'], name: '갤럭시 S25 울트라', desc: '5배 광학 + 10배 광학급 · 5~10배에서 S23보다 선명해요', zoom: '5배', f: 'F3.4' },
+{ rank: '1순위 · 200mm 렌즈 추천', tags: ['300U'], name: 'vivo X300 울트라', desc: '200mm 망원 렌즈를 끼워 멀리 있는 무대도 크게 · 렌즈와 함께 대여해요', zoom: '200mm', zl: '렌즈', lens: '200' },
+      { rank: '2순위', tags: ['25U'], name: '갤럭시 S25 울트라', desc: '5배 광학 + 10배 광학급 · 5~10배에서 S23보다 선명해요', zoom: '5배', f: 'F3.4' },
       { rank: '가성비', tags: ['24U'], name: '갤럭시 S24 울트라', desc: 'S25 울트라와 같은 망원 카메라 · 줌 화질은 거의 같아요', zoom: '5배', f: 'F3.4' },
       { rank: '조명이 어두운 공연이라면', tags: ['26U'], name: '갤럭시 S26 울트라', desc: '5배 렌즈가 S25보다 37% 더 밝아졌어요', zoom: '5배', f: 'F2.9' }
     ],
     tip: React.createElement(React.Fragment, null, "2층부터는 멤버 1명보다 ", React.createElement("b", null, "2~3명이 들어오는 가로 구도"), "가 화질이 훨씬 좋아요")
   }, {
     key: '3층 이상·돔',
-    short: 'S23U',
+    short: '300U · S23U',
     need: ['10배 이상', '진짜 10배 렌즈가 유리'],
     picks: [
-      { rank: '1순위 · 가성비도 최고', tags: ['23U'], name: '갤럭시 S23 울트라', desc: '10배 광학에 최대 100배 스페이스 줌까지 · 10배 이상 구간은 S23이 더 선명하다는 비교 후기 다수', zoom: '10배', f: 'F4.9' }
+{ rank: '1순위 · 400mm 렌즈 추천', tags: ['300U'], name: 'vivo X300 울트라', desc: '400mm 망원 렌즈로 3층·돔 끝자리에서도 멤버를 크게 · 렌즈와 함께 대여해요', zoom: '400mm', zl: '렌즈', lens: '400' },
+      { rank: '2순위 · 가성비 최고', tags: ['23U'], name: '갤럭시 S23 울트라', desc: '10배 광학에 최대 100배 스페이스 줌까지 · 10배 이상 구간은 S23이 더 선명하다는 비교 후기 다수', zoom: '10배', f: 'F4.9' }
     ],
     tip: React.createElement(React.Fragment, null, React.createElement("b", null, "20배는 흔들림이 커요."), " 10배로 안정적으로 찍고 편집할 때 살짝 확대하세요")
   }];
@@ -11385,7 +11388,7 @@ React.createElement("div", {
       return React.createElement("button", {
         key: p.name,
         className: `oh-pick${i === 0 ? ' first' : ''}`,
-        onClick: () => openPhone(ph[0])
+        onClick: () => { if (p.lens) setLensOption(p.lens); openPhone(ph[0]); } // [NEW] 2026-12-03 300U 추천은 그 층에 맞는 렌즈를 미리 선택
       }, React.createElement("div", {
         className: `ph${ph.length > 1 ? ' two' : ''}`
       }, ph.map(x => (PHONE_SPECS[x.id] || {}).image ? React.createElement("img", {
@@ -11402,7 +11405,7 @@ React.createElement("div", {
         className: "ds"
       }, p.desc)), React.createElement("div", {
         className: "zm"
-      }, React.createElement("small", null, "망원"), React.createElement("b", null, p.zoom)));
+      }, React.createElement("small", null, p.zl || "망원"), React.createElement("b", p.zl ? { style: { fontSize: 13, letterSpacing: '-0.02em' } } : null, p.zoom)));
     })), React.createElement("div", {
       className: "oh-rtip"
     }, React.createElement("span", null, "💡"), React.createElement("span", null, tier.tip)), React.createElement("p", {
