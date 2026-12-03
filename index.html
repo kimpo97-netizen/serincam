@@ -5357,7 +5357,12 @@ var PhoneRentalApp = () => {
   var getSelectedReviewDiscount = () => (discounts.twitter ? 5000 : 0) + (discounts.blog ? 5000 : 0) + (discounts.kakao ? 2000 : 0) + (discounts.homepage ? 2000 : 0) + getFollowDiscount();
   // [NEW] 2026-11-09 패키지 수령 방법 추가 — 공연장 3,000(패키지 할인, 11-17 변경) · 택배 4,000 · 사무실 무료 (일반 예약과 같은 요금)
   var PACKAGE_PICKUP_FEES = { venue: PACKAGE_VENUE_FEE, post: 4000, office: 0 };
-  var getPackagePickupFee = () => PACKAGE_PICKUP_FEES[deliveryMethod] != null ? PACKAGE_PICKUP_FEES[deliveryMethod] : PACKAGE_VENUE_FEE;
+  // [NEW] 2026-12-03 300U(noPackageVenueDiscount)는 패키지에서도 공연장 수령 할인 없이 일반 요금 4,000원
+  var getPackageVenueFee = phone => phone && phone.noPackageVenueDiscount ? 4000 : PACKAGE_VENUE_FEE;
+  var getPackagePickupFee = phone => {
+    var m = PACKAGE_PICKUP_FEES[deliveryMethod] != null ? deliveryMethod : 'venue';
+    return m === 'venue' ? getPackageVenueFee(phone || selectedPhone) : PACKAGE_PICKUP_FEES[m];
+  };
   // [CHANGED] 2026-11-17 관람 날짜 여러 개 → 예약하기와 같은 요금: 1일 요금 + (대여일수 − 1) × 추가 1일 요금
   // 대여일수 = 고른 관람 날짜 수만 (11/21·11/23 선택 → 2일, 사이 날짜는 계산 안 함). 수령비·계좌이체·리뷰 할인은 예약 1건당 한 번
   var getPackageDayCount = () => Math.max(1, packageDates.length);
@@ -5365,7 +5370,7 @@ var PhoneRentalApp = () => {
     var n = getPackageDayCount();
     return getModelFee(phone, n);
   };
-  var getPackageReviewedPrice = phone => getPackageRentalPrice(phone) + getPackagePickupFee() - 1000 - (discounts.twitter ? 5000 : 0) - (discounts.blog ? 5000 : 0) - (discounts.kakao ? 2000 : 0) - (discounts.homepage ? 2000 : 0) - getFollowDiscount();
+  var getPackageReviewedPrice = phone => getPackageRentalPrice(phone) + getPackagePickupFee(phone) - 1000 - (discounts.twitter ? 5000 : 0) - (discounts.blog ? 5000 : 0) - (discounts.kakao ? 2000 : 0) - (discounts.homepage ? 2000 : 0) - getFollowDiscount();
   var pkgAddDays = (d, n) => {
     var x = new Date(d);
     x.setDate(x.getDate() + n);
@@ -5578,22 +5583,23 @@ var PhoneRentalApp = () => {
       title: '우체국택배 반납',
       hot: '기본',
       sub: ret ? `${pkgFmt(ret)} 오후 4시까지 접수` : '공연 후 가장 빠른 평일',
-      price: '고객부담'
+      price: '고객부담',
+      off: isPostReturnHolidayBlocked()
     }, {
       m: 'office',
       title: '사무실 반납',
-      sub: retOffice ? `${pkgFmt(retOffice)} 오전 10시까지 반납` : '사무실로 직접 반납',
+      sub: retOffice ? `${pkgFmt(retOffice)} 오전 10시까지 반납${isPostReturnHolidayBlocked() ? ' · 직접 방문 또는 퀵 발송' : ''}` : '사무실로 직접 반납',
       price: '무료'
     }];
     var postOff = isSameDayStart || isPostPickupBlocked;
     var opts = [{
       m: 'venue',
       title: '공연장 수령',
-      hot: '패키지 할인',
+      hot: getPackageVenueFee(selectedPhone) < 4000 ? '패키지 할인' : null,
       sub: startDate ? `${pkgFmt(startDate)} 공연장 픽업` : '공연장 픽업',
       off: isVenuePickupBlocked,
       offMsg: '해당 일자 공연장 수령 마감',
-      price: React.createElement(React.Fragment, null, React.createElement("span", {
+      price: getPackageVenueFee(selectedPhone) >= 4000 ? '+4,000원' : React.createElement(React.Fragment, null, React.createElement("span", {
         className: "text-[12px] line-through mr-1",
         style: { color: '#A5ADB3' }
       }, "+4,000원"), React.createElement("span", {
@@ -5651,8 +5657,8 @@ var PhoneRentalApp = () => {
       className: "oh-rlist"
     }, retOpts.map(o => React.createElement("div", {
       key: o.m,
-      onClick: () => pickPackageReturn(o.m),
-      className: `cursor-pointer ${(returnMethod || 'post') === o.m ? 'border-sky-500' : 'border-gray-100'}`
+      onClick: () => o.off ? alert(POST_RETURN_BLOCK_MSG) : pickPackageReturn(o.m),
+      className: `cursor-pointer ${(returnMethod || 'post') === o.m && !o.off ? 'border-sky-500' : 'border-gray-100'} ${o.off ? 'opacity-50 grayscale cursor-not-allowed' : ''}`
     }, React.createElement("div", null, React.createElement("span", {
       className: "font-bold text-gray-800"
     }, o.title), o.hot && React.createElement("span", {
@@ -5661,10 +5667,10 @@ var PhoneRentalApp = () => {
     }, o.hot)), React.createElement("p", {
       className: "text-[12px] font-bold",
       style: { color: '#0A8CBC' }
-    }, o.sub), React.createElement("p", {
+    }, o.off ? '1일 대여는 주말·공휴일 택배반납 불가 · 대여일수를 늘리거나 사무실·퀵 반납' : o.sub), React.createElement("p", {
       className: "font-bold",
       style: { color: '#2F3438' }
-    }, o.price)))), deliveryMethod === 'venue' && React.createElement("p", {
+    }, o.off ? '선택 불가' : o.price)))), deliveryMethod === 'venue' && React.createElement("p", {
       className: "text-[13px] leading-snug",
       style: { color: '#828C94' }
     }, "공연장 수령 인원이 부족하면 택배수령으로 바뀌며, 공연 전날 도착하게 보내드려요."));
@@ -6058,6 +6064,7 @@ var PhoneRentalApp = () => {
       multiDayPrice: 70000,
       needsLens: true,
       noPostReturnOneDayHoliday: true,
+      noPackageVenueDiscount: true,
       tag: '300U',
       reviews: 0
     }]
@@ -6070,14 +6077,15 @@ var PhoneRentalApp = () => {
   };
   // [NEW] 2026-12-03 렌즈 (300U 필수 선택, 대여 1건당 한 번)
   var LENS_OPTIONS = [{ key: '200', label: '200mm 렌즈', price: 10000 }, { key: '400', label: '400mm 렌즈', price: 15000 }, { key: 'both', label: '200mm + 400mm 렌즈', price: 20000 }];
-  var getLensOpt = () => selectedPhone && selectedPhone.needsLens && !isPackage ? LENS_OPTIONS.find(o => o.key === lensOption) || null : null;
+  var getLensOpt = () => selectedPhone && selectedPhone.needsLens ? LENS_OPTIONS.find(o => o.key === lensOption) || null : null;
   var getLensFee = () => { var o = getLensOpt(); return o ? o.price : 0; };
   // [NEW] 2026-12-03 300U 1일 대여: 반납일(다음 날)이 주말·공휴일이면 택배반납 불가
   var isPostReturnHolidayBlocked = () => {
-    if (!selectedPhone || !selectedPhone.noPostReturnOneDayHoliday || isPackage || !startDate || !endDate) return false;
+    if (!selectedPhone || !selectedPhone.noPostReturnOneDayHoliday || !startDate) return false;
+    if (isPackage ? packageDates.length > 1 : !endDate) return false;
     var s0 = new Date(startDate); s0.setHours(0, 0, 0, 0);
-    var e0 = new Date(endDate); e0.setHours(0, 0, 0, 0);
-    if (s0.getTime() !== e0.getTime()) return false;
+    var e0 = new Date(endDate || startDate); e0.setHours(0, 0, 0, 0);
+    if (!isPackage && s0.getTime() !== e0.getTime()) return false;
     var r = new Date(e0); r.setDate(r.getDate() + 1);
     return isHoliday(r);
   };
@@ -6091,8 +6099,9 @@ var PhoneRentalApp = () => {
   // [NEW] 대여모델 상세페이지 팝업용 스펙/설명 (id 기준) — 정확한 스펙으로 검수 후 사용하세요
   var PHONE_SPECS = {
     v300u: {
+      image: 'data:image/webp;base64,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',
       desc: '망원 렌즈를 끼워 멀리 있는 무대도 크게 담는 vivo X300 울트라예요. 렌즈(200mm·400mm)를 꼭 함께 대여해요.',
-      specs: ['렌즈 함께 대여 필수: 200mm +10,000원 · 400mm +15,000원 · 둘 다 +20,000원', '2일 이상 대여 시 하루 70,000원', '1일 대여 시 반납일이 주말·공휴일이면 택배 반납 불가 (사무실·퀵 반납)']
+      specs: ['렌즈 함께 대여 필수: 200mm +10,000원 · 400mm +15,000원 · 둘 다 +20,000원', '2일 이상 대여 시 하루 70,000원', '1일 대여 시 반납일이 주말·공휴일이면 택배 반납 불가 (사무실·퀵 반납)', '콘서트 패키지 공연장 수령비 할인 없음 (+4,000원)']
     },
     g23: {
       image: 'https://ecimg.cafe24img.com/pg1308b55930092073/serinday/web/product/big/20250928/99712780664f264f9fcae60d4ca169bf.png',
@@ -6820,7 +6829,7 @@ var PhoneRentalApp = () => {
     if (!startDate || !endDate || !selectedPhone) return 0;
     if (isPackage) {
       // [NEW] 콘서트 패키지: 1일 요금 + 공연장 수령 2,000 − 계좌이체 1,000 + 파손 보장·보조배터리 − 선택한 리뷰 할인
-      var pkgTotal = getPackageReviewedPrice(selectedPhone);
+      var pkgTotal = getPackageReviewedPrice(selectedPhone) + getLensFee(); // [NEW] 2026-12-03 300U 렌즈
       if (insurance === 'basic') pkgTotal += 3000;else if (insurance === 'premium') pkgTotal += 5000;
       pkgTotal += batteryCount * 3000;
       return Math.max(0, pkgTotal);
@@ -15610,12 +15619,12 @@ React.createElement("div", {
   }, "Galaxy"), React.createElement("button", {
     onClick: () => setActiveTab('iphone'),
     className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'iphone' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
-  }, "iPhone"), !isPackage && React.createElement("button", {
+  }, "iPhone"), React.createElement("button", {
     onClick: () => setActiveTab('vivo'),
     className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'vivo' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
   }, "vivo")), React.createElement("div", {
     className: "oh-optlist"
-  }, (phones[isPackage && activeTab === 'vivo' ? 'galaxy' : activeTab] || []).map(phone => {
+  }, (phones[activeTab] || []).map(phone => {
     var blocked = isModelBlocked(phone.name);
     var currentDays = isPackage ? getPackageDayCount() : Math.max(1, calculateDays());
     var calculatedPrice = getModelFee(phone, currentDays);
@@ -15660,12 +15669,12 @@ React.createElement("div", {
       className: "oh-st"
     }, "★ ", reviewCount > 0 && getModelRating(phone.name) || "신규"), reviewCount > 0 && getModelRating(phone.name) ? ` (${reviewCount.toLocaleString()})` : '')), React.createElement("div", {
       className: "pr"
-    }, React.createElement("s", null, displayOriginalPrice.toLocaleString(), "원"), React.createElement("em", null, isPackage ? '패키지가' : t('discountPrice')), React.createElement("b", null, currentDiscountPrice.toLocaleString(), "원")), React.createElement("span", {
+    }, displayOriginalPrice > currentDiscountPrice && React.createElement("s", null, displayOriginalPrice.toLocaleString(), "원"), React.createElement("em", null, isPackage ? '패키지가' : t('discountPrice')), React.createElement("b", null, currentDiscountPrice.toLocaleString(), "원")), React.createElement("span", {
       className: `oh-radio${isSel ? ' on' : ''}`
     }), blocked && React.createElement("span", {
       className: "soldout"
     }, "예약 마감"));
-  })), selectedPhone && selectedPhone.needsLens && !isPackage && React.createElement("div", {
+  })), selectedPhone && selectedPhone.needsLens && React.createElement("div", {
     // [NEW] 2026-12-03 300U 렌즈 필수 선택 (대여 1건당 한 번)
     id: 'lens-select-section',
     className: "mt-5"
@@ -16463,7 +16472,7 @@ React.createElement("div", {
           showAppToast(t('errModel'));
           return;
         }
-        if (selectedPhone.needsLens && !isPackage && !lensOption) { // [NEW] 2026-12-03
+        if (selectedPhone.needsLens && !lensOption) { // [NEW] 2026-12-03
           showAppToast('렌즈를 선택해주세요');
           var lensSec = document.getElementById('lens-select-section');
           if (lensSec) lensSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
