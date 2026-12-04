@@ -6014,14 +6014,14 @@ var PhoneRentalApp = () => {
     }, {
       id: 'g25',
       name: '갤럭시 S25울트라',
-      basePrice: 46000,
+      basePrice: 43000, // [CHANGED] 2026-12-04 3천원 인하 (46,000→43,000)
       addPrice: 10000,
       tag: '25U',
       reviews: 358
     }, {
       id: 'g26',
       name: '갤럭시 S26울트라',
-      basePrice: 56000,
+      basePrice: 53000, // [CHANGED] 2026-12-04 3천원 인하 (56,000→53,000)
       addPrice: 15000,
       tag: '26U',
       reviews: 45
@@ -6059,10 +6059,10 @@ var PhoneRentalApp = () => {
     vivo: [{
       id: 'v300u',
       name: 'vivo X300 울트라',
-      basePrice: 80000,
-      addPrice: 70000,
-      multiDayPrice: 70000,
-      longDayPrice: 65000, // [NEW] 2026-12-03 4일 이상 하루 65,000 × 일수
+      basePrice: 75000, // [CHANGED] 2026-12-04 5천원 인하: 1일 75,000 / 2~3일 65,000 / 4일↑ 60,000
+      addPrice: 65000,
+      multiDayPrice: 65000,
+      longDayPrice: 60000, // 4일 이상 하루 60,000 × 일수
       longDays: 4,
       needsLens: true,
       noPostReturnOneDayHoliday: true,
@@ -10565,7 +10565,7 @@ React.createElement("div", {
       className: "w-1.5 h-4 bg-blue-500 rounded-full inline-block"
     }), "기본 구성품"), React.createElement("div", {
       className: "bg-gray-50 p-3 rounded-xl border border-gray-100 space-y-2 mb-2"
-    }, (isPackage ? PACKAGE_INCLUDED_ITEMS : RENTAL_INCLUDED_ITEMS).map((item, i) => React.createElement("div", {
+    }, (isPackage ? PACKAGE_INCLUDED_ITEMS : RENTAL_INCLUDED_ITEMS).map(it => phone.needsLens && it === '케이스' ? '렌즈 장착 전용 케이스' : it).map((item, i) => React.createElement("div", { // [CHANGED] 2026-12-04 300U 케이스 → 렌즈 장착 전용 케이스
       key: i,
       className: "flex items-start gap-2 text-[12px] text-gray-600"
     }, React.createElement("span", {
