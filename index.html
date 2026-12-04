@@ -11962,7 +11962,7 @@ React.createElement("div", {
     // [NEW] 예약조회 게이트 우선 처리
     var gate = renderServiceGate('ext', "대여 기간 연장", "bg-blue-50 text-blue-500");
     if (gate) return gate;
-    var extPricePerDay = extModel === 'galaxy' ? 15000 : extModel === 'vivo' ? 60000 : 20000; // [CHANGED] 2026-12-03 vivo X300 울트라 1일 60,000원
+    var extPricePerDay = extModel === 'galaxy' ? 15000 : extModel === 'vivo' ? 50000 : 20000; // [CHANGED] 2026-12-04 vivo X300 울트라 연장 1일 50,000원
     var extTotal = extPricePerDay * extDays;
     // [NEW] 기존 반납일 → 연장 후 반납일 계산
     var origEnd = serviceTarget ? serviceTarget.endDate : null;
@@ -14255,7 +14255,7 @@ React.createElement("div", {
       className: "text-sm text-gray-700 bg-white rounded-xl p-3 leading-relaxed break-keep border border-red-100"
     }, "고객님의 과실로 픽업을 하지 못한 경우 ", React.createElement("strong", {
       className: "text-red-600"
-    }, "대여연장 비용 1일(15,000~20,000원, vivo 60,000원)"), "이 발생해요."), React.createElement("ul", {
+    }, "대여연장 비용 1일(15,000~20,000원, vivo 50,000원)"), "이 발생해요."), React.createElement("ul", {
       className: "text-xs text-gray-500 leading-relaxed space-y-1 mt-2"
     }, React.createElement("li", null, "- 픽업 시간 전에 문 앞에 두지 못한 경우"), React.createElement("li", null, "- 포장 상태가 불량한 경우"), React.createElement("li", null, "- 포장된 박스에 '우체국'이라고 표기 않아 구분하기 어려운 경우")), renderConfirmCheck('caution'))), React.createElement("div", {
       className: "p-5 border-t border-gray-100"
@@ -17552,7 +17552,7 @@ React.createElement("div", {
     className: "p-1 border-r border-gray-200"
   }, "대여연장 (1일)"), React.createElement("td", {
     className: "p-1 font-bold"
-  }, "갤럭시 15,000원", React.createElement("br", null), "아이폰 20,000원", React.createElement("br", null), "vivo 60,000원")))), React.createElement("ul", {
+  }, "갤럭시 15,000원", React.createElement("br", null), "아이폰 20,000원", React.createElement("br", null), "vivo 50,000원")))), React.createElement("ul", {
     className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
   }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인(1,000원)"), "은 선착순 이벤트로 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "리뷰 할인"), "은 리뷰 작성을 조건으로 미리 적용되며, 반납일로부터 7일 이내 미작성 시 할인 금액을 청구할 수 있습니다. (콘서트 패키지는 제15조에 따릅니다.)"), React.createElement("li", null, React.createElement("strong", null, "팔로우 할인(X·인스타그램 각 " + FOLLOW_DISCOUNT.toLocaleString() + "원)"), "은 세린캠 공식 계정 팔로우를 조건으로 적용되며, 예약 확정 전 팔로우 여부를 확인합니다. 반납일 전에 팔로우를 취소한 경우 할인 금액을 청구할 수 있습니다."),React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("p", {
     className: "text-[10px] text-gray-400 mt-1"
