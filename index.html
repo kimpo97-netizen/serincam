@@ -495,6 +495,12 @@
 .ohb-circle{position:absolute;right:-1.2em;top:-1.6em;width:8em;height:8em;border-radius:50%;background:rgba(255,255,255,.55)}
 .ohb-count{position:absolute;right:2.3em;bottom:.65em;z-index:5;background:rgba(47,52,56,.45);color:#fff;font-size:.68em;font-weight:700;padding:.25em .8em;border-radius:1em;letter-spacing:.04em;pointer-events:none}
 .ohb-count i{font-style:normal;opacity:.7}
+/* [NEW] 2026-12-04 300U 출시 배너 (시안 A안) */
+.ohb-nw{display:inline-flex!important;align-items:center;gap:.3em}
+.ohb-nw em{font-style:normal;font-size:.78em;font-weight:800;color:#fff;background:#4E9A2E;border-radius:1em;padding:.08em .55em;letter-spacing:.03em}
+.ohb-lens{display:flex;gap:.3em;margin-top:.45em}
+.ohb-lens span{font-size:.62em;font-weight:800;color:#3F7D24;background:#fff;border-radius:1em;padding:.2em .6em;box-shadow:0 .15em .4em -.2em rgba(63,125,36,.4)}
+.ohb-ph{position:absolute;right:2.2em;top:50%;transform:translateY(-50%) rotate(-8deg);width:4.8em;height:6em;z-index:1;background-repeat:no-repeat;background-size:9em 9em;background-position:-2.25em -1.5em;mix-blend-mode:multiply}
 </style>
 
 <style id="serincam-kakao-sign">
@@ -3254,7 +3260,24 @@ var renderBannerEasy = () => [sbSparkles([[10.8, .8, .55, .2], [20.3, 6.9, .5, 1
   draggable: false
 })))];
 // [NEW] 2026-10-24 오늘의집 띠배너: 단색 배경 + 왼쪽 두 줄 문구 + 오른쪽 쿠폰/펭귄
-var renderOhBanner = (key, maxDiscount) => {
+var renderOhBanner = (key, maxDiscount, phoneImg) => {
+  // [NEW] 2026-12-04 vivo X300 울트라 출시 배너 — 연두 배경 + 제품 사진 + 렌즈 알약 (가격 없음)
+  if (key === 'vivo') return React.createElement("div", {
+    className: "ohb",
+    style: { background: '#E6F1DC' }
+  }, React.createElement("span", {
+    className: "ohb-circle"
+  }), React.createElement("div", {
+    className: "ohb-tx"
+  }, React.createElement("small", {
+    className: "ohb-nw"
+  }, React.createElement("em", null, "NEW"), "세린캠 신규 모델 출시"), React.createElement("b", null, "vivo X300 울트라"), React.createElement("div", {
+    className: "ohb-lens"
+  }, React.createElement("span", null, "200mm 렌즈"), React.createElement("span", null, "400mm 렌즈"))), phoneImg && React.createElement("div", {
+    className: "ohb-ph",
+    "aria-hidden": true,
+    style: { backgroundImage: 'url(' + phoneImg + ')' }
+  }));
   if (key === 'follow') return React.createElement("div", {
     className: "ohb",
     style: { background: '#D6F0FA' }
@@ -3534,9 +3557,16 @@ var HomeBannerSlider = ({
   maxDiscount,
   onBook,
   onVenue,
-  onPackage
+  onPackage,
+  onPhone,
+  phoneImg
 }) => {
-  var slides = [{
+  var slides = [onPhone && {
+    key: 'vivo',
+    label: 'vivo X300 울트라 출시 — 모델 보기',
+    onClick: onPhone,
+    render: () => renderOhBanner('vivo', 0, phoneImg)
+  }, {
     key: 'follow',
     label: '팔로우·리뷰 이벤트 최대 ' + maxDiscount.toLocaleString() + '원 할인 — 예약하기',
     onClick: onBook,
@@ -15314,7 +15344,15 @@ React.createElement("div", {
     maxDiscount: 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0), // 리뷰 2개(간편+SNS) + 팔로우 2개(X·인스타)
     onBook: () => handleRentalStart(),
     onVenue: () => { setViewMode('venuePickup'); updateURLForNav('venue-pickup'); },
-    onPackage: goOhPackageList
+    onPackage: goOhPackageList,
+    // [NEW] 2026-12-04 300U 출시 배너 → 300U 상세 팝업
+    phoneImg: PHONE_SPECS.v300u && PHONE_SPECS.v300u.image,
+    onPhone: (() => {
+      var ph = (phones.vivo || [])[0];
+      if (!ph) return null;
+      var md = 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0);
+      return () => setPhoneDetailModal({ phone: ph, currentDays: 1, displayOriginalPrice: ph.basePrice + 15000, currentDiscountPrice: Math.max(0, ph.basePrice - md) });
+    })()
   })), /* [CHANGED] 2026-11-14 홈 순서: 패키지 → 리뷰 → 좌석별 추천 → 공연장 → 가이드북 → 다른 플랫폼 후기 */ renderOhDeal(), renderOhReviews(), renderOhSeatRec(), React.createElement(OhTopFab, null), React.createElement("div", {
     id: "venue-section",
     className: "oh-sec scroll-mt-24"
