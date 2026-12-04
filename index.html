@@ -16569,7 +16569,7 @@ React.createElement("div", {
           showAppToast(t('errModel'));
           return;
         }
-        if (selectedPhone.needsLens && !lensOption) { // [NEW] 2026-12-03
+        if (false && selectedPhone.needsLens && !lensOption) { // [CHANGED] 2026-12-04 렌즈 미선택이면 기본 200mm로 진행 (알림 끔)
           showAppToast('렌즈를 선택해주세요');
           var lensSec = document.getElementById('lens-select-section');
           if (lensSec) lensSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
