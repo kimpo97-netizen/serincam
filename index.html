@@ -6085,17 +6085,14 @@ var PhoneRentalApp = () => {
       tag: '18PM',
       reviews: 0
     }],
-    // [NEW] 2026-12-03 vivo X300 울트라: 1일 80,000 / 2일 이상 하루 70,000 × 일수, 렌즈 필수(1건당 한 번), 콘서트 패키지 제외
+    // [CHANGED] 2026-12-04 vivo X300 울트라: 1일 75,000 + 2일차부터 하루 40,000, 렌즈 필수(1건당 한 번), 주말 택배반납 허용
     vivo: [{
       id: 'v300u',
       name: 'vivo X300 울트라',
-      basePrice: 75000, // [CHANGED] 2026-12-04 5천원 인하: 1일 75,000 / 2~3일 65,000 / 4일↑ 60,000
-      addPrice: 65000,
-      multiDayPrice: 65000,
-      longDayPrice: 60000, // 4일 이상 하루 60,000 × 일수
-      longDays: 4,
+      basePrice: 75000, // [CHANGED] 2026-12-04 1일 75,000 + 2일차부터 하루 40,000씩 추가
+      addPrice: 40000,
       needsLens: true,
-      noPostReturnOneDayHoliday: true,
+      noPostReturnOneDayHoliday: false, // [CHANGED] 2026-12-04 다른 기종과 같이 주말·공휴일 택배반납 허용(다음 평일 접수). 공연장 반납 가능일(AVAILABLE_ONSITE_DATES)은 calculateDays가 대여일수를 자동 추가
       noPackageVenueDiscount: true,
       tag: '300U',
       reviews: 0
