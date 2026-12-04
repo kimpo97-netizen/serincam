@@ -501,8 +501,8 @@
 .oh-lz-c.on{border-color:#13A8DE;background:#F2FAFE}
 .oh-lz-c .ck{position:absolute;right:6px;top:6px;z-index:2;width:18px;height:18px;border-radius:50%;border:1.5px solid #C2C8CC;background:#fff}
 .oh-lz-c.on .ck{border:none;background:#13A8DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
-.oh-lz-c .ph{width:100%;height:78px;border-radius:7px;background:linear-gradient(#F4F5F7,#E9EBEE);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 6px}
-.oh-lz-c.on .ph{background:linear-gradient(#EAF6FC,#DCEFF8)}
+.oh-lz-c .ph{width:100%;height:78px;border-radius:7px;background:#F7F7F9;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 6px}
+.oh-lz-c.on .ph{background:#EEF8FD}
 .oh-lz-c .ph img{display:block;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
 .oh-lz-c .ph img.k400{width:90%}.oh-lz-c .ph img.k200{width:72%}
 .oh-lz-c .ph img+img{align-self:center}
@@ -15740,7 +15740,7 @@ React.createElement("div", {
     }), blocked && React.createElement("span", {
       className: "soldout"
     }, "예약 마감"));
-  })), selectedPhone && selectedPhone.needsLens && React.createElement("div", {
+  })), selectedPhone && selectedPhone.needsLens && (phones[activeTab] || []).some(p => p.id === selectedPhone.id) && React.createElement("div", { // [CHANGED] 2026-12-04 다른 기종 탭으로 넘어가면 렌즈 선택 숨김
     // [NEW] 2026-12-03 300U 렌즈 필수 선택 (대여 1건당 한 번)
     id: 'lens-select-section',
     className: "mt-5"
@@ -15752,8 +15752,8 @@ React.createElement("div", {
   }), " 렌즈 선택 ", React.createElement("span", {
     className: "text-[11px] font-bold text-sky-600"
   }, "기본 200mm")), React.createElement("p", {
-    className: "text-[11px] mt-1 ml-[26px] mb-3 text-gray-500"
-  }, "대여 기간과 상관없이 한 번만 받아요"), React.createElement("div", {
+    className: "mb-3" // [CHANGED] 2026-12-04 안내 문구 삭제
+  }, ""), React.createElement("div", {
     className: "oh-lz"
   }, LENS_OPTIONS.map(o => React.createElement("button", {
     // [CHANGED] 2026-12-04 렌즈 선택 A안: 실제 렌즈 사진 카드 3장
