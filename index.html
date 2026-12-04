@@ -5627,7 +5627,7 @@ var PhoneRentalApp = () => {
       hot: '기본',
       sub: ret ? `${pkgFmt(ret)} 오후 4시까지 접수` : '공연 후 가장 빠른 평일',
       price: '고객부담',
-      off: isPostReturnHolidayBlocked()
+      off: isPostReturnHolidayBlocked() || isVivoReturnClosed('post')
     }, {
       m: 'office',
       title: '사무실 반납',
@@ -6133,6 +6133,15 @@ var PhoneRentalApp = () => {
     var r = new Date(e0); r.setDate(r.getDate() + 1);
     return isHoliday(r);
   };
+  // [NEW] 2026-12-04 비보(300U) 반납일이 2027-01-14 ~ 01-16이면 택배반납·공연장반납 마감 (당일반납·사무실반납은 가능)
+  var VIVO_RETURN_CLOSED_RANGES = [[new Date(2027, 0, 14), new Date(2027, 0, 16)]];
+  var isVivoReturnClosed = method => {
+    if (method !== 'post' && method !== 'venue') return false;
+    if (!selectedPhone || selectedPhone.tag !== '300U' || !startDate) return false;
+    var e0 = new Date(endDate || startDate); e0.setHours(0, 0, 0, 0); e0.setDate(e0.getDate() + 1); // 반납일 = 마지막 사용일 다음 날
+    return VIVO_RETURN_CLOSED_RANGES.some(r => e0 >= r[0] && e0 <= r[1]);
+  };
+  var VIVO_RETURN_CLOSED_MSG = "비보 X300 울트라는 이 날짜에 택배반납·공연장반납이 마감됐어요.\n당일 반납 또는 사무실 반납을 선택해주세요.";
   var POST_RETURN_BLOCK_MSG = "비보 X300 울트라는 반납일이 주말·공휴일이면 택배 반납이 안 돼요.\n반납일이 평일이 되도록 대여일수를 늘리거나 사무실 반납을 선택해주세요.";
   // [NEW] 예약의 model 값이 순수 모델코드(예: 23U)가 아니라 관리자가 특정 기기번호를 지정한 상태(예: 23U12)인지 판별
   var isDeviceAssignedModel = modelStr => {
@@ -6551,12 +6560,24 @@ var PhoneRentalApp = () => {
   useEffect(() => {
     if (isPostTooLate && deliveryMethod === 'post') setDeliveryMethod(null);
   }, [isPostTooLate, deliveryMethod]);
+  // [NEW] 2026-12-04 비보(300U)는 2027-01-12 ~ 01-18 대여 시작이면 택배·퀵·사무실 수령 마감 (공연장 수령만 가능)
+  var VIVO_PICKUP_CLOSED_RANGES = [[new Date(2027, 0, 12), new Date(2027, 0, 18)]];
+  var isVivoPickupClosed = !!(startDate && selectedPhone && selectedPhone.tag === '300U' && (() => {
+    var d = new Date(startDate); d.setHours(0, 0, 0, 0);
+    return VIVO_PICKUP_CLOSED_RANGES.some(r => d >= r[0] && d <= r[1]);
+  })());
+  useEffect(() => { // 이미 고른 택배·퀵·사무실 수령은 해제
+    if (isVivoPickupClosed && ['post', 'quick', 'office'].includes(deliveryMethod)) setDeliveryMethod(null);
+  }, [isVivoPickupClosed, deliveryMethod]);
+  useEffect(() => { // [NEW] 2026-12-04 이미 고른 택배·공연장 반납은 해제
+    if (isVivoReturnClosed(returnMethod)) setReturnMethod(null);
+  }, [returnMethod, startDate, endDate, selectedPhone]);
   var isPostPickupBlocked = startDate && (() => {
     var year = startDate.getFullYear();
     var month = startDate.getMonth() + 1;
     var day = startDate.getDate();
     var dateKey = `${year}-${month}-${day}`;
-    return BLOCKED_POST_PICKUP_DATES.includes(dateKey) || isPostTooLate;
+    return BLOCKED_POST_PICKUP_DATES.includes(dateKey) || isPostTooLate || isVivoPickupClosed;
   })();
   var isVenuePickupBlocked = startDate && (() => {
     var year = startDate.getFullYear();
@@ -6570,14 +6591,14 @@ var PhoneRentalApp = () => {
     var month = startDate.getMonth() + 1;
     var day = startDate.getDate();
     var dateKey = `${year}-${month}-${day}`;
-    return BLOCKED_QUICK_PICKUP_DATES.includes(dateKey);
+    return BLOCKED_QUICK_PICKUP_DATES.includes(dateKey) || isVivoPickupClosed;
   })();
   var isOfficePickupBlocked = startDate && (() => { // [NEW] 사무실 수령 마감
     var year = startDate.getFullYear();
     var month = startDate.getMonth() + 1;
     var day = startDate.getDate();
     var dateKey = `${year}-${month}-${day}`;
-    return BLOCKED_OFFICE_PICKUP_DATES.includes(dateKey);
+    return BLOCKED_OFFICE_PICKUP_DATES.includes(dateKey) || isVivoPickupClosed;
   })();
   var formatPhone = value => {
     var raw = value.replace(/[^0-9]/g, '');
@@ -15982,12 +16003,14 @@ React.createElement("div", {
       }
       selectReturnMethod(method);
     };
-    var postHolidayBlocked = isPostReturnHolidayBlocked(); // [NEW] 2026-12-03 300U 1일 대여·주말/공휴일 반납
+    var vivoRetClosed = isVivoReturnClosed('post'); // [NEW] 2026-12-04 비보 반납일 1/14~16 택배·공연장 반납 마감
+    var vivoVenueClosed = isVivoReturnClosed('venue');
+    var postHolidayBlocked = isPostReturnHolidayBlocked() || vivoRetClosed; // [NEW] 2026-12-03 300U 1일 대여·주말/공휴일 반납
     return React.createElement(React.Fragment, null, React.createElement("div", {
       onClick: () => {
         if (postHolidayBlocked) {
-          triggerReturnErr('post', "🚨 주말·공휴일 택배반납 불가");
-          alert(POST_RETURN_BLOCK_MSG);
+          triggerReturnErr('post', vivoRetClosed ? "🚨 해당 일자 택배반납 마감" : "🚨 주말·공휴일 택배반납 불가");
+          alert(vivoRetClosed ? VIVO_RETURN_CLOSED_MSG : POST_RETURN_BLOCK_MSG);
           return;
         }
         selectReturnMethod('post');
@@ -16004,14 +16027,14 @@ React.createElement("div", {
       className: "text-[11px] text-gray-400 mt-2 text-left leading-tight break-keep"
     }, postHolidayBlocked ? React.createElement("span", {
       className: "text-gray-500 font-bold"
-    }, "반납일이 주말·공휴일이라 택배반납 불가 · 평일 반납이 되도록 대여일수를 늘리거나 사무실 반납") : endDate ? (() => {
+    }, vivoRetClosed ? "해당 일자 택배반납 마감 · 당일 반납 또는 사무실 반납을 선택해주세요" : "반납일이 주말·공휴일이라 택배반납 불가 · 평일 반납이 되도록 대여일수를 늘리거나 사무실 반납") : endDate ? (() => {
       var d = getReturnDate(endDate, 'post');
       return React.createElement("span", {
         className: "text-rose-500 font-bold"
       }, d.getMonth() + 1, "/", d.getDate(), "(", daysOfWeek[d.getDay()], ") 오후4시까지 접수");
     })() : '우체국 택배로 반납해요'), React.createElement("p", {
       className: "font-bold text-xs text-right mt-auto text-gray-700"
-    }, postHolidayBlocked ? "선택 불가" : "고객부담")), React.createElement("div", {
+    }, vivoRetClosed ? "마감" : postHolidayBlocked ? "선택 불가" : "고객부담")), React.createElement("div", {
       onClick: () => selectReturnMethod('office'),
       className: `p-4 rounded-xl border-2 flex flex-col justify-between cursor-pointer transition-all min-h-[110px] ${returnMethod === 'office' ? 'border-rose-500 bg-rose-50' : 'border-gray-100 bg-white'}`
     }, React.createElement("div", {
@@ -16050,8 +16073,8 @@ React.createElement("div", {
     })() : '공연 종료 직후 현장 반납'), React.createElement("p", {
       className: `font-bold text-xs text-right mt-auto ${!isOnsiteAvailable ? 'text-gray-400' : 'text-gray-700'}`
     }, !isOnsiteAvailable ? '+15,000원 (인원부족)' : '+15,000원')), React.createElement("div", {
-      onClick: () => handleOnsiteClick('venue'),
-      className: `p-4 rounded-xl border-2 flex flex-col justify-between cursor-pointer transition-all min-h-[110px] ${returnErr === 'venue' ? 'animate-shake border-red-400 bg-red-50' : returnMethod === 'venue' ? 'border-rose-500 bg-rose-50' : 'border-gray-100 bg-white'} ${!isOnsiteAvailable && returnErr !== 'venue' ? 'opacity-50 bg-gray-50' : ''}`
+      onClick: () => vivoVenueClosed ? (triggerReturnErr('venue', "🚨 해당 일자 공연장반납 마감"), alert(VIVO_RETURN_CLOSED_MSG)) : handleOnsiteClick('venue'),
+      className: `p-4 rounded-xl border-2 flex flex-col justify-between cursor-pointer transition-all min-h-[110px] ${returnErr === 'venue' ? 'animate-shake border-red-400 bg-red-50' : returnMethod === 'venue' ? 'border-rose-500 bg-rose-50' : 'border-gray-100 bg-white'} ${(!isOnsiteAvailable || vivoVenueClosed) && returnErr !== 'venue' ? 'opacity-50 bg-gray-50' : ''}`
     }, React.createElement("div", {
       className: "flex justify-between items-start"
     }, React.createElement("span", {
@@ -16068,7 +16091,7 @@ React.createElement("div", {
       }, d.getMonth() + 1, "/", d.getDate(), "(", daysOfWeek[d.getDay()], ") 공연시작 3시간전");
     })() : '공연장에서 직접 반납'), React.createElement("p", {
       className: `font-bold text-xs text-right mt-auto ${!isOnsiteAvailable ? 'text-gray-400' : 'text-gray-700'}`
-    }, !isOnsiteAvailable ? '인원부족' : '무료')));
+    }, vivoVenueClosed ? '마감' : !isOnsiteAvailable ? '인원부족' : '무료')));
   })())), React.createElement("div", {
     className: "space-y-3"
   }, React.createElement("div", {
@@ -16572,6 +16595,10 @@ React.createElement("div", {
         }
         if (!returnMethod) {
           showAppToast(t('errReturn'));
+          return;
+        }
+        if (isVivoReturnClosed(returnMethod)) { // [NEW] 2026-12-04
+          alert(VIVO_RETURN_CLOSED_MSG);
           return;
         }
         if (returnMethod === 'post' && isPostReturnHolidayBlocked()) { // [NEW] 2026-12-03
