@@ -6011,7 +6011,7 @@ var PhoneRentalApp = () => {
       // [NEW] 취소 신청 접수 즉시 취소/환불 안내 알림톡 발송 (베스트에포트 — 실패해도 취소 신청 자체는 이미 접수된 상태로 둠)
       sendAppAlimtalk('cancel_refund', target.phone, {
         '#{이름}': target.name || '',
-        '#{모델}': target.model || '',
+        '#{모델}': alimModel(target.model, target.memo),
         '#{일정명}': target.scheduleName || '',
         '#{대여기간}': `${target.startDate || ''} ~ ${target.endDate || ''}`,
         '#{환불계좌}': target.account || '',
@@ -6131,8 +6131,13 @@ var PhoneRentalApp = () => {
   var LENS_IMG = { '200': 'data:image/webp;base64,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', '400': 'data:image/webp;base64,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' };
   var getLensOpt = () => selectedPhone && selectedPhone.needsLens ? LENS_OPTIONS.find(o => o.key === (lensOption || '200')) || null : null; // 선택 안 하면 기본 200mm
   var getLensFee = () => { var o = getLensOpt(); return o ? o.price : 0; };
-  // [NEW] 2026-12-05 렌즈 고르면 상품명 변경: 비보 X300 울트라+200mm / +400mm / +ALL 렌즈 (저장 model 값은 그대로)
-  var LENS_NAME_SUFFIX = { '200': '200mm', '400': '400mm', both: 'ALL 렌즈' };
+  // [NEW] 2026-12-05 알림톡 #{모델}: 메모의 렌즈를 붙여 300U+200mm / 300U+400mm / 300U+200+400mm
+  // [CHANGED] 2026-12-05 알림톡은 약어 대신 상품명 (23U·23U12 → 갤럭시 S23울트라, 300U → 비보 X300 울트라)
+  var ALIM_MODEL_NAMES = [['300U', '비보 X300 울트라'], ['17PM', '아이폰 17프로맥스'], ['18PM', '아이폰 18프로맥스'], ['17P', '아이폰 17프로'], ['18P', '아이폰 18프로'], ['23U', '갤럭시 S23울트라'], ['24U', '갤럭시 S24울트라'], ['25U', '갤럭시 S25울트라'], ['26U', '갤럭시 S26울트라']];
+  var alimFullModel = model => { var s = String(model || '').trim(); var hit = ALIM_MODEL_NAMES.find(x => s.toUpperCase().startsWith(x[0])); return hit ? hit[1] : s; };
+  var alimModel = (model, memo) => { var name = alimFullModel(model); var m = String(memo || '').match(/렌즈\s*(200mm\s*\+\s*400mm|200mm|400mm)/); if (!m || !name) return name; return name + '+' + (/\+/.test(m[1]) ? '200+400mm' : m[1]); };
+  // [NEW] 2026-12-05 렌즈 고르면 상품명 변경: 비보 X300 울트라+200mm / +400mm / +200+400mm (저장 model 값은 그대로)
+  var LENS_NAME_SUFFIX = { '200': '200mm', '400': '400mm', both: '200+400mm' };
   var getPhoneDisplayName = () => { if (!selectedPhone) return ''; var o = getLensOpt(); return o ? selectedPhone.name + '+' + LENS_NAME_SUFFIX[o.key] : selectedPhone.name; };
   // [CHANGED] 2026-12-03 300U: 대여일수와 상관없이 반납일(마지막 사용일 다음 날)이 주말·공휴일이면 택배반납 불가 → 평일 반납이 되도록 대여일수를 늘려야 함
   var isPostReturnHolidayBlocked = () => {
@@ -7487,15 +7492,15 @@ var PhoneRentalApp = () => {
       sendAppAlimtalk(isRefund ? 'model_change_refund' : 'model_change', target.phone, isRefund ? {
         '#{이름}': target.name || '',
         '#{연락처}': target.phone || '',
-        '#{기존모델}': origModel,
-        '#{변경모델}': newShortModel,
+        '#{기존모델}': alimModel(origModel, target.memo),
+        '#{변경모델}': alimFullModel(newShortModel),
         '#{환불계좌}': target.account || '',
         '#{환불금액}': Math.abs(diff).toLocaleString()
       } : {
         '#{이름}': target.name || '',
         '#{연락처}': target.phone || '',
-        '#{기존모델}': origModel,
-        '#{변경모델}': newShortModel,
+        '#{기존모델}': alimModel(origModel, target.memo),
+        '#{변경모델}': alimFullModel(newShortModel),
         '#{정산금액}': diff.toLocaleString()
       });
       handleRefresh(); // [NEW] 변경 신청 후 예약내역 자동 새로고침
@@ -7765,7 +7770,7 @@ var PhoneRentalApp = () => {
           '#{이름}': userInfo.name || '',
           '#{연락처}': userInfo.phone || '',
           '#{일정명}': orderData.scheduleName || '',
-          '#{모델}': finalModelName,
+          '#{모델}': alimModel(finalModelName, orderData.memo),
           '#{보조배터리}': batteryCount > 0 ? '보조배터리' : '',
           '#{수령방법}': deliveryText,
           '#{수령일}': formatKoreanMD(startDate),
@@ -7866,7 +7871,7 @@ var PhoneRentalApp = () => {
       sendAppAlimtalk('rental_extension', extForm.phone, {
         '#{이름}': extForm.name || '',
         '#{연락처}': extForm.phone || '',
-        '#{모델}': (serviceTarget && serviceTarget.model) || orderData.model,
+        '#{모델}': serviceTarget && serviceTarget.model ? alimModel(serviceTarget.model, serviceTarget.memo) : alimFullModel(orderData.model),
         '#{기존반납일}': origEnd ? formatDisplayDate(origEnd) : '',
         '#{변경반납일}': newEnd ? formatDisplayDate(newEnd) : '',
         '#{연장요금}': extTotal.toLocaleString()
@@ -7925,7 +7930,7 @@ var PhoneRentalApp = () => {
       sendAppAlimtalk('backup_request', backupForm.phone, {
         '#{이름}': backupForm.name || '',
         '#{연락처}': backupForm.phone || '',
-        '#{모델}': (serviceTarget && serviceTarget.model) || orderData.model,
+        '#{모델}': serviceTarget && serviceTarget.model ? alimModel(serviceTarget.model, serviceTarget.memo) : alimFullModel(orderData.model),
         '#{금액}': orderData.totalPrice.toLocaleString()
       });
       handleRefresh(); // [NEW] 백업 신청 후 예약내역 자동 새로고침
