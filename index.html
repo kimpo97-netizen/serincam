@@ -4373,7 +4373,12 @@ var PhoneRentalApp = () => {
   var [concertPage, setConcertPage] = useState(0); // [NEW] 다가오는 공연 슬라이드 현재 페이지
   var [showNoConcertModal, setShowNoConcertModal] = useState(false); // [NEW] '원하는 공연이 없나요?' 안내 팝업
   // [NEW] 2026-12-09 비보 X300 울트라 재입고 예정 한 줄 안내 (홈 인기 패키지 위) — 2026-12-10 20:00(KST) 지나면 자동으로 안 보임
-  var VIVO_RESTOCK_UNTIL = new Date('2026-12-10T20:00:00+09:00').getTime();
+  // [CHANGED] 2026-12-09 1차(12/10 20:00) 지나면 2차 입고 예정(12/12 20:00) 안내, 2차도 지나면 숨김
+  var VIVO_RESTOCK_SCHEDULE = [
+    { until: new Date('2026-12-10T20:00:00+09:00').getTime(), label: '비보 X300 울트라 재입고 예정 · ', when: '12/10 (목) 오후 8시' },
+    { until: new Date('2026-12-12T20:00:00+09:00').getTime(), label: '비보 X300 울트라 2차 입고 예정 · ', when: '12/12 (토) 오후 8시' }
+  ];
+  var getVivoRestockNow = () => VIVO_RESTOCK_SCHEDULE.find(r => Date.now() < r.until) || null;
   var concertSliderRef = useRef(null);
   var [selectedConcert, setSelectedConcert] = useState(null);     // [NEW] 선택된 공연
   var [isPackage, setIsPackage] = useState(false);                // [NEW] 콘서트 패키지 예약 모드
@@ -10916,7 +10921,8 @@ React.createElement("div", {
     // [NEW] 2026-10-24 인기공연 패키지: 패키지 공연을 한 장씩 → 누르면 그 공연 패키지 예약
     var pkgList = getOhPkgList();
     // [NEW] 2026-12-09 비보 재입고 예정 한 줄 안내 — 인기 패키지 제목 위, 2026-12-10 20:00 지나면 사라짐
-    var restockLine = Date.now() < VIVO_RESTOCK_UNTIL ? React.createElement("div", {
+    var restockNow = getVivoRestockNow();
+    var restockLine = restockNow ? React.createElement("div", {
       className: "flex items-center gap-2 rounded-xl",
       style: { background: '#EAF7FD', padding: '10px 12px', marginBottom: 18 }
     }, React.createElement("span", {
@@ -10925,9 +10931,9 @@ React.createElement("div", {
     }, "안내"), React.createElement("p", {
       className: "text-[13px] font-semibold truncate",
       style: { color: '#2F3438', margin: 0 }
-    }, "비보 X300 울트라 재입고 예정 · ", React.createElement("b", {
+    }, restockNow.label, React.createElement("b", {
       style: { color: '#13A8DE' }
-    }, "12/10 (목) 오후 8시"))) : null;
+    }, restockNow.when))) : null;
     if (!pkgList.length) return restockLine ? React.createElement("div", {
       className: "oh-sec"
     }, restockLine) : null;
