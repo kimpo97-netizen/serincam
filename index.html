@@ -4372,6 +4372,8 @@ var PhoneRentalApp = () => {
   var [showConcertModal, setShowConcertModal] = useState(false); // [NEW] 다가오는 공연 상세 모달
   var [concertPage, setConcertPage] = useState(0); // [NEW] 다가오는 공연 슬라이드 현재 페이지
   var [showNoConcertModal, setShowNoConcertModal] = useState(false); // [NEW] '원하는 공연이 없나요?' 안내 팝업
+  // [NEW] 2026-12-09 비보 X300 울트라 재입고 예정 한 줄 안내 (홈 인기 패키지 위) — 2026-12-10 20:00(KST) 지나면 자동으로 안 보임
+  var VIVO_RESTOCK_UNTIL = new Date('2026-12-10T20:00:00+09:00').getTime();
   var concertSliderRef = useRef(null);
   var [selectedConcert, setSelectedConcert] = useState(null);     // [NEW] 선택된 공연
   var [isPackage, setIsPackage] = useState(false);                // [NEW] 콘서트 패키지 예약 모드
@@ -10913,10 +10915,25 @@ React.createElement("div", {
   var renderOhDeal = () => {
     // [NEW] 2026-10-24 인기공연 패키지: 패키지 공연을 한 장씩 → 누르면 그 공연 패키지 예약
     var pkgList = getOhPkgList();
-    if (!pkgList.length) return null;
+    // [NEW] 2026-12-09 비보 재입고 예정 한 줄 안내 — 인기 패키지 제목 위, 2026-12-10 20:00 지나면 사라짐
+    var restockLine = Date.now() < VIVO_RESTOCK_UNTIL ? React.createElement("div", {
+      className: "flex items-center gap-2 rounded-xl",
+      style: { background: '#EAF7FD', padding: '10px 12px', marginBottom: 18 }
+    }, React.createElement("span", {
+      className: "text-[11px] font-bold rounded-full shrink-0",
+      style: { background: '#13A8DE', color: '#fff', padding: '2px 8px' }
+    }, "안내"), React.createElement("p", {
+      className: "text-[13px] font-semibold truncate",
+      style: { color: '#2F3438', margin: 0 }
+    }, "비보 X300 울트라 재입고 예정 · ", React.createElement("b", {
+      style: { color: '#13A8DE' }
+    }, "12/10 (목) 오후 8시"))) : null;
+    if (!pkgList.length) return restockLine ? React.createElement("div", {
+      className: "oh-sec"
+    }, restockLine) : null;
     return React.createElement("div", {
       className: "oh-sec"
-    }, renderOhHead("세린캠 인기 패키지", React.createElement("button", {
+    }, restockLine, renderOhHead("세린캠 인기 패키지", React.createElement("button", {
       onClick: () => setShowNoConcertModal(true),
       className: "text-[13px] font-semibold",
       style: { color: '#13A8DE', whiteSpace: 'nowrap' }
