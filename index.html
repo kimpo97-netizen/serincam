@@ -1364,6 +1364,51 @@
 .oh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .oh-head h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;color:var(--oh-tx)}
 .oh-head h3 .ch{margin-left:6px;font-weight:400;color:var(--oh-tx3)}
+/* [NEW] 2026-12-10 비보 사용 영상 카드·재생창 */
+.oh-vcard{display:flex;gap:14px;align-items:stretch;width:100%;text-align:left;background:#F4FAFD;border:1px solid #D6EEF8;border-radius:14px;padding:12px;cursor:pointer}
+.oh-vthumb{position:relative;width:92px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;flex-shrink:0;background:#1d2353}
+.oh-vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.oh-vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.oh-vplay svg{width:13px;height:13px;margin-left:2px;fill:#fff}
+.oh-vdur{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:2px 4px;line-height:1.2}
+.oh-vcard .tx{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.oh-vcard .tg{align-self:flex-start;font-size:11px;font-weight:700;color:#0A8CBC;background:#fff;border:1px solid #BFE6F5;border-radius:99px;padding:3px 8px;margin-bottom:6px}
+.oh-vcard .tx b{font-size:15px;line-height:1.35;color:#2F3438;word-break:keep-all}
+.oh-vcard .tx p{font-size:12px;color:#828C94;margin:4px 0 0;line-height:1.45;word-break:keep-all}
+.oh-vcard .go{margin-top:9px;font-size:13px;font-weight:700;color:#13A8DE}
+.oh-vchap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.oh-vchap div{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #EAEDEF;border-radius:10px;padding:9px 10px;font-size:13px;font-weight:600;color:#2F3438}
+.oh-vtile{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex-shrink:0}
+.oh-vtile svg{width:16px;height:16px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.oh-vtile.b{background:#E7F3FF}.oh-vtile.b svg{stroke:#2F80ED}
+.oh-vtile.v{background:#F0EAFF}.oh-vtile.v svg{stroke:#7B5CF0}
+.oh-vtile.o{background:#FFF0E3}.oh-vtile.o svg{stroke:#F2811D}
+.oh-vtile.m{background:#E3F7F0}.oh-vtile.m svg{stroke:#14A877}
+.oh-vbox{margin-top:14px;background:#F4FAFD;border:1px solid #D6EEF8;border-radius:12px;padding:12px}
+.oh-vbox .vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.oh-vbox .vh b{font-size:14px;color:#2F3438}
+.oh-vbox .vh span{font-size:11px;color:#0A8CBC;font-weight:700}
+.oh-vpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.oh-vmini{display:block;width:100%;background:#fff;border-radius:10px;overflow:hidden;text-align:left;border:1px solid #E3F1F8;cursor:pointer}
+.oh-vmini .oh-vthumb{width:100%;aspect-ratio:9/10;border-radius:0}
+.oh-vmini .oh-vthumb img{object-position:center 22%}
+.oh-vmini .cp{padding:8px 9px 10px}
+.oh-vmini .cp b{font-size:13px;display:block;line-height:1.35;color:#2F3438;white-space:pre-line;word-break:keep-all}
+.oh-vmini .cp small{font-size:11px;color:#828C94;display:block;margin-top:2px}
+.oh-vsub{font-size:13px;color:#828C94;margin:-8px 0 12px}
+.oh-vrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.oh-vrow::-webkit-scrollbar{display:none}
+.oh-vrow .oh-vmini{width:150px;flex-shrink:0}
+.oh-vsheet{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:ohVfade .2s ease}
+.oh-vsheet .in{background:#111;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:12px 14px calc(16px + env(safe-area-inset-bottom));animation:ohVup .25s ease}
+.oh-vsheet .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;margin-bottom:10px}
+.oh-vsheet .bar b{font-size:14px;color:#fff}
+.oh-vsheet .bar button{color:#fff;padding:4px;background:none;border:0}
+.oh-vsheet .vid{width:min(100%,calc(72vh * 9 / 16));margin:0 auto;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}
+.oh-vsheet iframe{width:100%;height:100%;border:0;display:block}
+.oh-vsheet .yt{display:block;text-align:center;margin-top:12px;font-size:13px;font-weight:600;color:#C9CDD1;text-decoration:none}
+@keyframes ohVup{from{transform:translateY(40px);opacity:0}}
+@keyframes ohVfade{from{opacity:0}}
 .oh-search{width:100%;height:42px;border-radius:6px;background:#F5F7F8;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14px;color:#A5ADB3;text-align:left}
 .oh-tabs{display:flex;gap:20px;margin:10px -20px 0;padding:0 20px;border-bottom:1px solid var(--oh-line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .oh-tabs::-webkit-scrollbar{display:none}
@@ -3733,6 +3778,8 @@ var PhoneRentalApp = () => {
     reviews: { activeNav: 'home', viewMode: 'reviews' },
     'camera-galaxy': { activeNav: 'home', viewMode: 'cameraSettings' },
     'camera-iphone': { activeNav: 'home', viewMode: 'cameraSettings' },
+    'camera-vivo': { activeNav: 'home', viewMode: 'cameraSettings' }, // [NEW] 2026-12-10 비보 카메라 설정 영상 탭
+    'backup-vivo': { activeNav: 'home', viewMode: 'backup' }, // [NEW] 2026-12-10 비보 EasyShare 백업 영상 탭
     recommend: { activeNav: 'home', viewMode: 'modelRecommend' },
     models: { activeNav: 'home', viewMode: 'allModels' },
     logout: { activeNav: 'home', viewMode: 'logoutGuide' },
@@ -3757,7 +3804,7 @@ var PhoneRentalApp = () => {
   var [viewMode, setViewMode] = useState(initialPageState ? initialPageState.viewMode : 'dashboard');
   var [step, setStep] = useState(1);
   var [activeTab, setActiveTab] = useState('galaxy');
-  var [backupTab, setBackupTab] = useState('mybox');
+  var [backupTab, setBackupTab] = useState(initialPageParam === 'backup-vivo' ? 'vivo' : 'mybox');
   var [activeReviewTab, setActiveReviewTab] = useState('all');
   var [venueTab, setVenueTab] = useState('Seoul');
   var [collapsedReviews, setCollapsedReviews] = useState({});
@@ -4506,7 +4553,7 @@ var PhoneRentalApp = () => {
   // [NEW] 대여모델 상세페이지 팝업 (선택 전 스펙/설명 확인)
   var [phoneDetailModal, setPhoneDetailModal] = useState(null);
   // [NEW] 카메라 설정 모달 내 기종 탭 (갤럭시/아이폰) — ?page=camera-iphone 링크면 아이폰 탭으로 시작
-  var [cameraModalTab, setCameraModalTab] = useState(initialPageParam === 'camera-iphone' ? 'iphone' : 'galaxy');
+  var [cameraModalTab, setCameraModalTab] = useState(initialPageParam === 'camera-iphone' ? 'iphone' : initialPageParam === 'camera-vivo' ? 'vivo' : 'galaxy');
   // [NEW] 예약변경 신청: 대상 예약 + 변경 폼
   var [changeTargetItem, setChangeTargetItem] = useState(null);
   var [changeForm, setChangeForm] = useState({
@@ -4631,10 +4678,20 @@ var PhoneRentalApp = () => {
         updateURLForNav('camera-iphone');
       }
     }, {
+      label: '카메라 세팅 (비보)',
+      desc: '비보 설정·렌즈 장착 영상',
+      icon: Icons.Camera,
+      onClick: () => openVivoCamGuide()
+    }, {
       label: '데이터 백업 가이드',
       desc: '촬영본 안전하게 옮기기',
       icon: Icons.Image,
-      onClick: () => { setViewMode('backup'); updateURLForNav('backup'); }
+      onClick: () => { setBackupTab('mybox'); setViewMode('backup'); updateURLForNav('backup'); }
+    }, {
+      label: '비보 백업 (이지쉐어)',
+      desc: 'QR로 내 폰에 바로 옮기기 영상',
+      icon: Icons.Image,
+      onClick: () => openVivoBackupGuide()
     }, {
       label: '대여모델 추천 기능',
       desc: '내게 맞는 기종 찾기',
@@ -9727,6 +9784,8 @@ React.createElement("div", {
       returnGuide: { label: '반납 방법 자세히 보기', fa: 'fa-box', run: () => { setViewMode('returnGuide'); updateURLForNav('return'); window.scrollTo(0, 0); } },
       pickupGuide: { label: '수령 방법 자세히 보기', fa: 'fa-box-open', run: () => { setViewMode('pickupGuide'); updateURLForNav('pickup'); window.scrollTo(0, 0); } },
       venuePickup: { label: '공연장 픽업존 보기', fa: 'fa-location-dot', run: () => { setViewMode('venuePickup'); updateURLForNav('venue-pickup'); window.scrollTo(0, 0); } },
+      vivoCamera: { label: '비보 설정·렌즈 영상 보기', fa: 'fa-video', run: () => openVivoCamGuide() }, // [NEW] 2026-12-10
+      vivoBackup: { label: '비보 백업 영상 보기', fa: 'fa-video', run: () => openVivoBackupGuide() },
       camera: { label: '카메라 세팅 가이드 보기', fa: 'fa-camera', run: () => { setViewMode('cameraSettings'); updateURLForNav('camera-galaxy'); window.scrollTo(0, 0); } },
       logout: { label: '로그아웃·초기화 방법 보기', fa: 'fa-arrows-rotate', run: () => { setViewMode('logoutGuide'); updateURLForNav('logout'); window.scrollTo(0, 0); } },
       tips: { label: '대여 꿀팁 보기', fa: 'fa-lightbulb', run: () => { setViewMode('tipsGuide'); updateURLForNav('tips'); window.scrollTo(0, 0); } }
@@ -9779,6 +9838,17 @@ React.createElement("div", {
       test: q => /방문택배|방문접수|수거|기사님(이|을|께)?(오|와|부르|불러|픽업|가져)|택배(기사)?(를)?(불러|예약|신청)|집(에서|앞)(으로|에서)?(반납|보내)/.test(q),
       text: '집에서 편하게 반납하고 싶으시면 마이페이지 [방문택배 신청]을 이용해 주세요! 🚚\n\n신청해 두시면 반납일에 우체국 기사님이 방문해서 기기를 수거해 가요. 반납일 전날까지 미리 신청해 주시는 게 좋아요.',
       go: ['courier', 'returnGuide']
+    }, {
+      // [NEW] 2026-12-10 비보 렌즈·카메라 설정 / EasyShare 백업 → 영상 안내
+      id: 'vivoLens',
+      test: q => /비보|vivo|300u|x300/.test(q) && /렌즈|카메라|설정|세팅|장착|해제|분리|빼|끼/.test(q) || /렌즈(를|는|가)?(어떻게|장착|끼우|끼는|빼|분리|해제|안빠|안돌)/.test(q),
+      text: '비보 카메라 설정과 렌즈 장착·해제 방법은 짧은 영상으로 정리해 두었어요! 🎥\n\n렌즈를 뺄 때는 동그란 버튼을 누른 채 장착 반대 방향으로 돌려 주세요. 버튼 없이 억지로 돌리면 고장 날 수 있어요.',
+      go: ['vivoCamera']
+    }, {
+      id: 'vivoBackup',
+      test: q => /이지쉐어|easyshare/.test(q) || /비보|vivo|300u|x300/.test(q) && /백업|옮기|옮겨|옮길|전송|보내/.test(q),
+      text: '비보 촬영본은 EasyShare(이지쉐어) 앱으로 내 폰에 바로 옮길 수 있어요! 📲\n\n두 폰 모두 EasyShare를 설치하고, 비보에서 보낸 뒤 내 폰으로 QR 코드를 스캔하면 끝이에요. 전송 중에는 두 폰 모두 화면을 켜 두세요.',
+      go: ['vivoBackup']
     }, {
       id: 'backupApply',
       test: q => /백업|옮겨|데이터|촬영본|원본/.test(q) && /신청|맡기|맡길|대행|해주|해줄|부탁/.test(q),
@@ -10819,6 +10889,121 @@ React.createElement("div", {
   var OH_TICKET_IMG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48ZmlsdGVyIGlkPSJzaCIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTcwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjYiIHN0ZERldmlhdGlvbj0iNSIgZmxvb2QtY29sb3I9IiMwQjFCM0YiIGZsb29kLW9wYWNpdHk9Ii4yMiIvPjwvZmlsdGVyPjxsaW5lYXJHcmFkaWVudCBpZD0idDEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY2RDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkM5NEQiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idDIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRjdBQTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGMDQ1N0UiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icDEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0QTU2NzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTI2MzgiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icDIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5RkQzRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1QkE4RkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWx0ZXI9InVybCgjc2gpIj48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTQgNTIgNjApIj48cGF0aCBkPSJNMTggMzZoNjZhNiA2IDAgMCAxIDYgNnY4YTggOCAwIDAgMCAwIDE2djhhNiA2IDAgMCAxLTYgNkgxOGE2IDYgMCAwIDEtNi02di04YTggOCAwIDAgMCAwLTE2di04YTYgNiAwIDAgMSA2LTZ6IiBmaWxsPSJ1cmwoI3QxKSIvPjxyZWN0IHg9IjEyIiB5PSIzNiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0idXJsKCN0MikiLz48cGF0aCBkPSJNNDAgNTBoMzRNNDAgNThoMjZNNDAgNjZoMzAiIHN0cm9rZT0iI0UwQTYyQSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggNDJoNjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L2c+PGcgZmlsdGVyPSJ1cmwoI3NoKSI+PHJlY3QgeD0iNjYiIHk9IjQwIiB3aWR0aD0iMzgiIGhlaWdodD0iNjYiIHJ4PSI5IiBmaWxsPSJ1cmwoI3AxKSIvPjxyZWN0IHg9IjcwIiB5PSI0NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjUyIiByeD0iNSIgZmlsbD0idXJsKCNwMikiLz48Y2lyY2xlIGN4PSI3OCIgY3k9IjU0IiByPSI0IiBmaWxsPSIjMUUyNjM4Ii8+PGNpcmNsZSBjeD0iNzgiIGN5PSI2NCIgcj0iNCIgZmlsbD0iIzFFMjYzOCIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iNTQiIHI9IjMiIGZpbGw9IiMxRTI2MzgiLz48cGF0aCBkPSJNNzIgNDRoMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PHBhdGggZD0iTTEwMCAyMmwzIDcgNyAzLTcgMy0zIDctMy03LTctMyA3LTN6IiBmaWxsPSIjRkZFMzZFIi8+PHBhdGggZD0iTTI0IDkybDIgNCA0IDItNCAyLTIgNC0yLTQtNC0yIDQtMnoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PC9zdmc+";
   var [ohReviewTag, setOhReviewTag] = useState('전체');
   var [ohShowAllConcerts, setOhShowAllConcerts] = useState(false);
+  // [NEW] 2026-12-10 비보 사용 영상 (유튜브 쇼츠) — 마이페이지 비보 예약 카드 · 카메라 세팅/직접 백업 비보 탭 · 홈 '영상으로 보는 사용법'
+  // 카드를 누르면 유튜브로 나가지 않고 홈페이지 안 재생창(guideVideo)에서 재생
+  var VIVO_GUIDE_VIDEOS = {
+    camera: { id: 'ZkDJZZwZ8Ik', dur: '2:10', title: '비보 카메라 설정 + 렌즈 장착·해제', desc: '콘서트 촬영 전에 한 번만 따라 하면 돼요', thumb: 'data:image/webp;base64,UklGRtoZAABXRUJQVlA4IM4ZAAAwhwCdASrwAKsBPpVKoEwlpColI9UZsUASiWNu4P8QkUR3eol3+Z3Zm4eVkZ7u1zt/8z1mf3f1CPHP9c/mJ/bX9qvdr/6n7ae8r0D/8t6Wvqvft97H37GenP+5Xw3f2//v/t57Rn//1lf1N/Y+4P+/+Ifka9s+3nr3V+Op98x+535X+2+h3/O8N/kF/leoL+Ufzf/R/azxOuz+YL7AfS/+x/gfGm/xvQv7G+wB/Of7Z6V/6bwvPwX+x/YT4BP53/fPQw+svQ99Z/tZ8CX689bn0TR0WVJ7xaT1OrldJ6xiMU+CAWXRaD8WoFf5tTEqiDgmHvBip/2FT7eaPQA7qTkigItLm/cZicB1uCdz9g2bwhIEFjNgW9Bd/ESFMPLhpsprETrOhHx3zHTdKGwgKnorHIxtMDI8B2bAsoBvoIgtkULXDmrZdcdRAyFt1ch2HRtthl80NU6AqCIheYeIVq6CpaISvbZvX8XIn1+LuaYrbu2d2l03RR5B1H/QodbT01u9gU8nByNBwuMB7efwkJJB/q60r8KLcKKLSqnDlDrw8YB+IHU+E2AiBvaOf/O5zl908tyAHToKALOGHsZxanYmWbHbt6t02YhTzNZbx6vYJpj0XGFIhNSzjuB6+drwXFKNjRupaK5nNeLb/nOlLhosWTHMteRN+/3583qSIWsTvg6VlMKG5mq2J9Z35cJCyomfRV3ZTKCjF3VFYc64+LiTcBZx8lP59DTmQCfgtyvY5qBJVOgUxeqlEf5+snbiIWeHSh7iDw/SHKPmjdoDFjyDMZXeErxMcs8s4KBHQjaDSQw644u4TTZC2xPRip5A89Z/1bezMaM1ZSgKjj/6EPrYwAmwQSjtN0knqcJ3s3hYSv7ybUMupK9nyIMYo2AQFrkEED+4EVE8ddkZZGTRbfncvD4Dy2/YJBb+DgHndyLPydrfYJApT6mo+AGXop3nWNueggdvv/Zm3IfEi0KH3ShnCMGJms9FzhYYdU7VqLZfOxB/taujQrPxRAP4SrQD9Wjl8ZiqflJA9rYv+oHA0HTD5RzrlrKaSdlBXab+VAnj+dstsgEmAphSv7q7REAbEAJmKbwjQ06n8td5ua/QfzkaJMJ7gv1QG8L9bz6vgeRe415tmnlYwjjfMf5tCB3dEnf1sW0G5Iw6anXSx/XM0O/9KycsAt0x/OAsb1uOw2SPUJhyAtNt5F0wSkb4poe4LcDSf5HlYT0VHxcwynAg/Q97Odyk/5JBmuIfqiwDt6g1FNV3uHybVxd11suLRTzYuVr92gZkeuOS9anFqBPum0LNoHYlmsGmei7ZasIBqig0VmPh9ArJZXsipM5TS33KvmmH2yTZ2mpx+hTaPz0QAHfBQcOMETp3ji1A6pYdZQdRH+L+lt6gHw0LuT+/5p9HdLiQUClw9EK+xtrhdj49MqtugYTXnVH2nqfiU+6pJ/XWZGYAAP7flX3U4v6jzobmRdeWYxbJoxzkiQ17K7nvSAId8Y3Pi+FGA7BFIIAcIavZSznHhawdHNfjFVhcRc8DoqrrAItGsy11/QFJ2x1JgJrdx22LUXeM9Bb0VNhCHlRPNUPDrR8vmNYTGw0v5jM13OWgHiIIKYKVvr1ui5ByXrq3OeN5kJDI4C7CUF2QDjMRw+XxYTLgSqnALs4HJau7SnoqwT4RZvoXG2aWzhKg3LLsV4z1QfjtJNwudUZNPLIe4BYfBsHsBnXAbrIZeQiT0VM+dz/39nH7BXm2F78rv0R2bPQmi8w4sEW9Y0pcTAGcabyLOroCoPvdqY1Yz6sk/seVsZd7++McBI6yEQRz05KMbhj+h5uEnG3j6IuHT8HoA1iNV8QqbemlSlqCEtqynQjBBZlk0r1lH3AvJct6ldGWUH7APvzkReY6I92qiO7Ea1GeMORy6POESv4Gske38j4BsM9ckDf8QcSZWmA2XXT5ISA798u8XCeDzaz1xAsEascMMC/1mjVaewN/A/RlzPWB2dH2NQDtVnLKfT4W1M+4pWxmqXKy4jDNqFseV/Ir9I4ASpVWlL0Y6Q8yCCO0iTKTX6uofslUYRi+7JFJo5Nzt1dOVJX3m0Zx5gFVGqblTtPCB9j+XlG4X/j/4MFTyl0mg2eDGCQqNqMqlCLaHIatm9JRc/Mrfl24floaY4dDTWsb0l25DLmv4j/e4mlVOoS62Lb+I/gW8O2//aa+1uUdEx+GYMJ26V5AwrVydmImMsD7orbs5LuU+T3IOtuzy7tJUj1HqBwJNoOeOr/I+8ycvM1+P2PkXFsdQSD0+vPRj/LH++SWtQdRNEdqRBvNWVVy8hAWmvmmHGTXFLcY+Sv2irM7p1fSzU9sVYp96WjAxvLZvdnXafhbwAKbH8KdBPdMhbb9xXFuFGcIcOCQmsL9gK4ZRGT4MVAhFP87XN0gmdHct3W/xTwbA25rdzHgLuS22q/jefhT2sr29rqyQetM0BS6rv+jzIklUT/0eTxyE+2PdLyzVmSWqxBZV75DG9C/lzWZDR6/pJO8CIjxKVKuCcB0Uhy6elFrPwEQCtVY9K6LBuDjkckn//nR3650uMU//JuszGOTOX1sroQQ3VZF9mnHqUzn55vj1SFEkPG0XzIzk/IOW77RCyTlgrtAH4BxdP8SXSxQOH+rodcO6h7F33acCER7DzO7gVSNKl6P99Qrz/1BottqzFiD3lLQ6Yf59pvH65Gz1lZe50ppfVeOfU0+5zATb6ybveAtow5CGD7IQG7vs98CljVzW6B8U1mht6gGGVkQjtEUjE9a5xIz4qNpnFHz9ojHB3sG8kAMKXf9+8jmqY2EhC6T3PXvogXsdpQ4QiYeY4Oj6Dy6dUQS31AGs+FkxzVF3lMoabH/1yDCbOj7rUBuJH5zFHtHv+8+8VrfD/mvUeBLmmRFfrKqjvJure3XUuztGixQrtnuPAb0yVdp4iIGwCW0P0D3jt+xcHI86Hc5kZzN0FW4tuQWyd1mYhclY5n5yAJStfycZtV/y6pT5W4I4hGtJdfJOV+9CtK+7mY51+GNoUjXsT9YQf9UalaGAPpizSVeh38/sRoqeLZxkgyG79ogtBrxSxdlOCZfOBPTIEXHqgYYU/H4NRXnXP5dKEVMfO56RzNSZwAqDrx1+yqD8rwtvBq7oOf/4e0FrDe4LqdRbqbodDszXv27jhKF5IHLb434/0nzEPM8rb5lJJ8ABVAnm0Ghz3GbwVLKN3BoFKk3REU8W2x76dm2dVhadxv5bYuz3OKgqOQSv7ylz2dNNQdpfJ7JXM5Cs1cllsfWzfuh/usWx8M2NiOK7aN2/B5WlHnSsMoncO11936n4UjkEBgAmu8/QtBuU+RoAZz6/VAFtCwAiP56aP9U0wbWeV9qulTg81RauQeXOmYBmmHCqrUIp1aKz0DOah4KUdqVABUVvMePDJVtYOOZzmVmf9GHq50u+LlHYCZaNSvLi9dV8OCcOCWgTbU8MNnnNIBKS5pJvArLlnGMno+vsLTnaX++4E25ZrmFBRgoDXVH939bS1CSNosTOXnEWYqfq30/oylwrLSZrTIO0uHgRWlODpffPk72aYxPdTaVyz33YK11ZMwjaJzErZDcWWRjI8x+R6HsH65+d8Pj+6yT3Nq957foYr6Ty1aSoBNYia7bsd8UfWnQ2C8ObSpP9Prk26RSTHCezPz0ScsYvTYs21hkw5TIpZG0ocawf9xuiS6XCC9ulCpdFbtM3zO3q04WEqsuXcewxUmgIewfGCSzFkTKhYGaaXPOqXy/Af+soBt74SKv+gEg30nKB61Ce2XQ107bcmsdwwvO3j29GKp7Px+0XTsviHkH44SxPwuEY07aeOusSgbDt+6baLIUT4+h5XHeUC3nYvbsClK6JAQhb02gyboxqUVd7Gm90fiMULvsxYhByUaxobtglIFw/kucOxZ6XWQcZY07/3wNuOe/qOZBbi1hUjsgR6Vky5XRw8LA0XPJ8FyrbMtP34Bvze69KRZhPC7oBwId3db+KnwBWeaN7yDBANcXNrI02DJCEtXoPtXhQu7Gu89XChjZ6xJjRBOnQ6gVE6tbu4IPYL7khAl0h1p/ZofKfmRFkK7zxj8un+ashehnrRYI2YjsGnUs6Et2XAiaC4fhtvLbNSVJSUEEO3p5LMuUMJIrZ+XQL8xArMfd7n+Ys8PhZv0Yy/lihebHpGYcCjcnzvb0Fqr9GGWJcVpopeyMnmsQ4M6ZP7UQSF0wYtkwBxFzqnOueiC76CQT7R4hP9B/CQBi0n2qwzidB1KlxOVgh20/tjxjX1vvuXNgXUApI0gGyLASDJkpe7m5JBZiB4T/tOTmlQAh6lMOTvpTB+miJmQdorQnh7uijNYeZHiGiqIUTU8VDN9WuvW3Sdc93pvSY+pEfuJKmPvkT7EQtG1pj3T+3iiNNkiIpxE99h8PIPH5zHQzb7H9fcOYvpni3PQoYDwCm4/qBDtR/QIEzMJdHcBeHHL5VFl3tkzuezfDT4OGPF7FjcQzT1BeisHMqlqCLsFFV9APE4kZVzG7uUaXkAfDlRK3IiW3YyHnTOIctceV7Q5dFI7lHUxXPtN5VtHiwoNrPrbHRTejkoS8Xr95nF1TdlmlkrDpS/PVyHmJg1HGKXn+zxQ0ZXrBVCIkHF7QgG5xTfkiL1RJVj7mAk6th2cC6MSKu4u3WvXN9ajPTwGrLwsfstzeLUoTphZ39JOFrD8rUu9Mp7GIuaH6eO4xC5mAl1Uzd1Lg9EIXYEbCJYo0X+g3H7gnnh+FEYtQy4yPHR8Iq1ZLcK8848EvRELyAyJTy0FOQWi8P0ysNQVDg0ecurhhelmLxnePnTs+7Tm+Y/XuKJVodj76l7Txa/RZEnX/ng5pX/Bkf1Lkmh0Sp8tChdv4j+bCSzk/Y0dTLMsvgfUK++4idTyMJimA7L4VmV5ZGW84w7FUDfeIlbGHNjXILi0vIeRFDHZJOaNb8BMqiL1U0sfeLqN/7Jf5Je3jb2WqWE7Y4SH2BQ/wkv/0N3Fe2snapxHHyD7sqRlvxzqEOp2U9zwS69zF4F5cpK8XU3VoBk5BIHsIMXHXrRmXyPj85Hi8d+uz0eW1qdwwlSsXXYHTE6BbMSq5m0BwpuHXoHcI6Ph1EoHPcZRj1lJYZoCFk2GtyxdHZmo2ZPRhF1JPNs+WbAgnVDIEkInsLCf/MXVQxsvuK2IehK+sO9G6r+Ss/2rn1OYiGye34Tstm2Y7GlrTs0SqCI9SxN4/RTxLEOoqUFL+t8tZ2D1H1LmhLZtxf2barnROr4X6ZIWXVpleH6yXUAX3oZVuxuWnbj4cuF4Ls7LCsQAPR2Iu27iFv5rqqFe0OQQ0gAaLauIGE+ndmvmBiipxKZ8ktHgzkDay/0hbwkcBI/gB18EDwWwXA417kGii7NiF7K5KRJUzSLsLKxv6wiw/RFK0QWEqreeHzSJKwUWZEqNZRocQZopLwE/cOz1JZ3xri8yxntsCrZ5pmrnz+1XHiC3C1H5pTGPTG36I3JYku3xha6R5aPxrqAs2r48N4mO8GDW0QDUHp4rppk9yQ5hX5vCc7tyWpUtrXC1v+zBWQ/OdJlj5aamETxdanyp2JvLkp8EGMgCNaSTOmStzKxe/bwwobRfUFCNdlHTpV+mOEUu4gvSz762QBLtfyKvSw+qaRv3WVj/YPdUGn5iwcAVkNfqlMsRsRt/oD2iTI/LjJtcQWneA2pvrmaXoUPmB6wC/7eMr2yogit2sfSBsjS+YRP3/9uQDScFtMEiKG9OO9i4DzoKq1iMawqr/yP7JXGqURcW/4YqXRDNu97BzVIkZth9qAshB9QA377Qi8/PuNbdKPeiILmaPeFpEhWKWB3WC+2c+wmIAqonV0sz1nBKdkO5YbNAuD3reVy8yRPcH+gZrFd/PGRNnpBphmOGxSe3GWy3o1gEyGrvUrdBJyvXsTmB/JeyllQS6tNWA74KumqGtQeoYBW6v3LX9Ix0s6Nq+aFrcy073tkp3SX8MSoZffMOy8AFfSTmw1n98zjoZaj+0rap2rlJ5lFfD3+di57tsAdb++P4GcC1jhQ1ia5C+51UFAhYFSnVyb85cZOy8m/te3vp7snLpIUV9TfILUFrsmI27x1jZfc9gl4WtWkstWQhxME+S7h2iHlRnRprZydK5C4TvNUz/Li7usmB9bdh7PQ2vS4U9XI21h9bzMaWplAPYOLlY7Ud4Ne4lA9aI+ceckM21YXVub3UWwIgsAAbgPyx49aGl5AzhUQzUZcHwSId1I/sjmhsJmx5fUwWKLH6saZeCqxCS9fcQZrYIscAyo0Yb37TR+FOIYu1Pd33+Rmvt8lDeOrt21sGrIIaed0wWM/LQmGGZ2voRsaSAt0OlVE8Icr1HWLUY6fwI4dRtmuWHg/d0CsgniHkHmMJr3TsJ3gcf0i4zKNYeNraeGxFeE/yLfuCbQ4n504LHfEY0tAG7mLLxxSXr0Kqglx8ujNJYxGXEiNp05sboxibitdpa+rDzMXxtOiWGhXVFoMoBkQR8+2YUzV/Xwr9fn0XZQaFNfxg9LM7ch8hneQzTaVxJ4Gq2uUz84GcrIJ1LvdPICxG7BgGAj/0242+06cnW0nAENx93nRN72JdInMtIGfrj2QhOg1bnsPUJvovZVRJ4iQbLGJo2E7RuiVGhJ1WacS7nH4OCn5OM/jaGAgrT8MV8S6h/qfvghG794bsq16H0v2uhdLGDo8KtvqvM91Mw6gvofiXhC1M9SO7I0SWm2hFCc18FRqoWdrzAj7s3FiHKSU11ieLI/KTTau1dixijH4lMYezlRtj1PlP6wlYCDqQfqp8wqSPtY6Jfom8fPc3DjhvyYB/YaFMBDNVxNphSh8Hpu4wuPlgW0wENpCKmHKdjPDijjdIDdpIpgQB3qdEg6Q2qVtSainbK8Hhcv4i3bF/iDFpcTOf2wDe55j095UmczAYCym2BKEtKBsEoeM7rQLHxoqaZAAaowzjJ3cjzJwi84fnfId64V7F1dRGrW0QMz4oNT6g5Bd1u7mklwosjWLJX4BgS0tjMl0uqs/shoZePMV7gQIklVmoP4RxXjxXIpt7ZuLnTwZA6TEtUuIeJOcm269iF+TI7GMD3/RdS759BhSoD7DgJEYDyjDR4TccSGkQi2ITa+h0A03O0NjxYm42BzIeSWdEzf1NYbHS69S4A8QrzrRkUzrCTNe8S4vhn1IjCBkSJQLTAGvlcu7nTJOBweTtGp1Yf7ThEPEfTW1W6MS1RDFHFsgurlvHdSofLqYNjOqQcPtYZBihvfWa63Qt3PleSz3AVV6ZLY8JjqibDBHWsL2GNeVyk1URWD4CCreQuK/jUJ/3NLW/Sobn6q/Qzk0VbIhUk1/DPB9RkDqg4XOo8SqqJy1ANKdTRag0A/02+k+slrCtSJdwiYLg5lM/hYuQuzahXFysbrx9pHGOKQUXbqg87dq/sEg4LM44dEyqMhFAhRJ6GTtIbhT+5zRS2gzgKjm3e3/AsCcHkocnJ12CGtRKFm/20stSA83Fx000d7S4m/ZpCgwKgIM/kejXVp0HXGMJhAvp2qWP8MksI8ZUxROJaKG/QYTcOaeGxWBbnMo3C9k1UptEP2bKl4xURr3fZ/U3JkXqz/wtu9efikITFpOfP8yJ5DUAOfpS7qk3Pn6xN+uhmlzbtQgdjPQhBe8gWRrAN0DWzYmaep78ho04aJRqaft+3qd9iySS7RUyrnLGW45Ku+sKG4ru5wZSkXDm1UIdiwjVKMIC0UnVj1KVE6RK1vnb9vQi1xNIAH/Q/w2M0QZdjn2HY59CNtii0R1wIFHL2wL+c3ZOTwijvXKTReVi4HKP7g3QGxL4kg4xbmpvfJINusEELd1Z48oYR2YeSZANFatDKPR49XV2IIzDcTkFd9vJejbwfY2ld1CV8wPTqppmNujMUKBHNd27l+hyX8ufh4Pq2RgQCa1RySCcoRGeLcpr92doI7/svuSgkYPdO6yHEq0zujBSh3cvzeun7I2sVWQWBG4BMxQwlai4ToJGZS//4NKsO8eDREQTlfnxUl4/xbLpmYHR8H8YkwaUFhuhA7xKFrF8h0uIAImjugh7cUTTnlfxVqZYLPzcOp2p0cFDjfKGvT4EJadpTf+Ew+CpCm+FNm+E4MzL2rpLfM5x1004zKepJDDAgSIVPIe18afyYuPGFtYzCfNWQo/5uOdUnfh7i4KIY8z3kgvkFd/ZBH6nxOrdDXXKpP3D+6359sOuTamN4cyL0mu0uAdgJfuG1ro3eaU4M/PVnkCIb7XK6KxS+4yobkfjev4cTqnoit7a2tJhiT9FiwH6gN1lTM22ETSe/sDe8d/H9lvrLHa4NwkmAy24cN9Saf4wiKuCYfAAraGFm6nEH+BcDTMeEU48BRAit0dXFt3m+GVaCDTsvnjBe0iDdixpm9Bjpg6OPhHjJyHsLdQPe/Q0fw7yvSejC02yFildoTTQx76xeSQMzyhb/OAVR/wSzG63T2jum+oJYFjpDhLv65p04EJAnMQQgN+kvLlWYyS1townSF08Xwh9/qGIK2O6h1Hg8/zgbhZQBiR6wL51XtFF3tEODkd1gedcZ4u9JZpcjhlv8EsxyTipiPYrZoFzB/6F/3vEdqG24XY9OGLzHfxPuQoDk+z3h3zb26tcw1RuBy1hMcjcngABK7UBttFjkVSx1lgn1uxJf1gk2p2ppj+s3BXw9O7bgOOqT3c7qhEuGABdP8Fy4+wcv5QxPbddv1jqSWcYAJj9a9E1Hi/uJF/vxuXHtiU4vcVScGLGLjPdhFNcTkKTLESyTCU+MgIeO3amSJjVOk0lsKfdfZpor2yFNezOIOJiAAAA=' },
+    backup: { id: 'sN2NpAXOTNU', dur: '0:51', title: '비보 EasyShare 백업 방법', desc: 'QR 한 번이면 내 폰으로 바로 옮겨져요', thumb: 'data:image/webp;base64,UklGRn4YAABXRUJQVlA4IHIYAACQgQCdASrwAKsBPpVIn0wlpDslI7SJs2ASiWNu3V16RN9DDzuYujfOD/v/Wr/hPUM8c/1y/1z/f+oX9p/2392//h/tN7w95b/bH2Gv2c9O39mfhr/vP/d9KrVZer/bl/iPEXye+r/bD1yv7HptdTj5b9of03909D++X41agX5H/Q/81vbey+YF67/U/+X/h/HH/0fQj7EewB/N/7f/1PXD/c+Ez+D/33sAfz/+/f9n2av7r9svQf9U/tZ8B/88/vvW19GkcllR+8Wk9Tq23r0bEGdwfJlqRMAy7x/vUTV/VbA2E0RWKMNaWxrpueWAFUGAzFCv3LzD1R4Z3STqSLvaLi5jNHjXpdlnWKSIbu7y5rEotFfp6mtIfqB4Ahx9LikfcLhWYJ0esoN+DA3gSduFtzNs9ndD+ukTipdpexWzYOMR8k3bcPVCXaJA0MFJFXry5M31mP1kWnH6gvzm9Klvi6z8Vx6cTXW3Jivb3ESfIzXXa1zL8riL34tsveFlg7F+Qatdj/tBN7ulZvz2wcT26zo8ip3HXDJxg9YyEPEJ5bnca4MeCIVE9Iwuymwq5xJC2s7Iz4vrYKXoDIaJGldhpiff2BSuE8ZCPBdbWenDL1fhpKz0MsLj5g1SiNxAbdCti2gdsnjpXi25LD68j7VF5TzUpUQhehjF0GJpFb3nB4nfDEwwLKAjq5vHeqQCRwhIMFXVYtz1oYv7VO+S7bPy2QQyzfodi48opWw1PCgU4YeZmcLAj7gObYMPm+Is8vtvS3bXW7JEx7M4FUDei50l4xZeoHve4SDTgkhQCBiTYI5hjz5pBnrDBksqxX9fQqBUTxd7bgCKVA01Eh+LVrQ0Js7f/YkFYbE74wcV9XArhzPsKyWdvdbbQO7XybqW4OeW9JTXNeyHyq+UqXJjZvAOhc3/Hz7X9e8sd4i7F7A6/y1vXulAC0DjsedUuu/jknIsrDAGYDv9SOfZ/hWth70qeDAst2QX1uiD4KLD5NxD81ffzZVbZANNK1W75Bg/VLVu27jxTZcnvbg3JJixfA2S5AFr/y09P+EE9a/Emat/8nJmkftRixW4pYKdfy/uje0wTNtOIlBZTmqtR2RqPKlfJtKPUuwNmkEeH3nZ6X/KKU3jkjt7dn1kANJXJNzJgb+MTnah924Fd9JmN31+GtxKGkxzsKhr7tjuovCJnQ6w64lxKe9eg+/qVRg3gj7MhffKEo0AWiMAkbHZ+T+tyuVgmQwhz6ENjAbuZ/yh7EsQkPE8WyGxb3j/mYdt+uiDBi+XzfOoMe+39ubpO1MJePyZjdyFTRi8K2+eWIqW6wRD0ouCdUaYVPYVvP9Zh/skaUxbEF6UB4gj2pqslR9vYkMkxVpyhbq+7RDTlCxPzEh5ibkB5tcAAP72ln/4JbKLVlrcfKC1gJonbHo6BYDnmCMBQossVILgTMod/xPk1DMCjbUXKDraM1XyVu2pXLp1sPlSsbXpgRlxl/vT26JsuWFM4vY5AmmfZaqPoiE02NSXOz3ZETg8r/XE7iM+dkCFD8H9TAqEESna6IOc8V536s+dibH8BA74JrbgzmOnIW58jgsCxCd7QLrjoV89UpjFqJMseEI1VUOrtQtqVyT8oL/aT/J7CN8+Lh4abBOHw8ZSL8HEcAVAHMBh0N+cLzBjnrLqcfSDqAh/TSu/LkRr23NDTkcH7NFrCzFZPyrNK0pDufcDeyoZxjVSsstCluUcyIzx5FxSE3ItOOEZ9sUiSwvop+ozQRHhqYRX+CIhdaiQcM5RP3H1OEK6Pab4QQfgABd9WKBNgY/BBAjlLvbzDp+Ey+ISeBbpWag06T3+RNRk55IlKUvDaDgnxUd+kENV8EhjNR5CldLh8sahcx42B7XX3fFsevMNuaPGgQn3aP6/xa9eDVVdouNgns1oNmWsvcqUFVR4DZW/TmA3+uPrBAzWpZpHzkLXXcjylcAsJiK204wCgnA72aPr5HdTOM5SRgPKZRpG5ozNnmant+Dbozu3ZI/TvQA9Heudx3oH8tBOQD+1H7SnLQv9gHbrZ1uFzca7Ut8i6yK+QpW3D9a5BEJr/R1B4yYmGvtiLGOcXE3+Yu6T08JQys+ALmCUaxBM0dQetiy+z3vpQ/1vBs9MXt7s3Y/8lcvtLIsMa5AIuVpKM3XEdsvHknB5dTWK4r+Sj0XC6XN/mt4xfxTisQR2RyiEK5Elz4O6p6osSnJq1sy+1atg5rpdX/BZsWVKWiwH7IZ0KUMyatpAHzXEdJqtu4jbDJ3wnPrwDsmNI4Aw+1h5Z61e6huuI10z6iFTxPQWuFywzn52SehA+Ol1OzkRnsxBUUGgAOSH7oKveJaDORD86koNoQNkKfEKHy2ojx419OFRy6KvuKbu5XK/NKr6wXl7fsje6X+3NegSc5/06UR0tEugBuOtEBpVta91MFVP5SEHh1HKFcRySXIeL5se0sug79CQTAFI0+6lGtcA1CozTDnYX9nUWFug55qZviKiv+1L7HO22Kw25ocf+87gcYCmLPrdJuxYgzWMTNhebzF2eFeGDSAdAgqd7v7X5vzjt2jbmSc/aidWkdnMXwDTqN39kXfRScvr7d227T0jbPNGHShC1/40Zh//RKAtI5jX/19IWLYBKMiAUqsKMv/BHF+pIduOrb5m74EPgqM8jce3MJOX5qaRHNhwPJtoVO6pJI1OsEDLrRGNL2ljy+7nytvYXegIUrCDIT7w6UasMVO4/yF3MwyOU3U+tX+RAToS/mk18DJBcqBOMknVjHOw/Nxxx3CvHmzT++UAL3aueNu/t4eMmB7+FyE6nwmOxh9yUOSWooHx7dFjB40e3IdF10Vq+cjiUrLZceqGuyCV266X8q2J2yhqfaAK1rUD0VarOhHX2T7x+Oku254ivIwN6YmrmjKeHTbj/gwQCQRqctCNGZQxcp0Rt+Bw/eKCSHjlz+kgpGQ/wlTRKocBx6Omy+JDhVTsGK4GtqQ+EFr3g00Kd/AzSnYOf8dgbnirtiLEJi9xYRyiX4CnzcQfAqmLNnSU1Xtbact6FRAcHpk8R8V78jjKP6rb9Pe0QiQLkFQzuCY0QGVHVpQoI5pW/snFiS1p3WNyarO3fuwzLQO0QLOeeKaO+dmTvYNksTXKiSJt/YZoOgJQdW8FULbCDpR6MUYNrZSULS8DWrm7cMHu3LPOCJEwhDgSP/FVaszJZU59QDzN3Syi5TmRKINVQ1c5STL32A73WsgtfGWbbE/uKDRbGymwnmJbkw9eODX4ETmc7eUczZsLiHI92C79B3Ni3GE0UJxxZUpKXQghX5yFCG+0cr0yj8vVYeAJ1CLm85ImdciToOfP045mWSuMOftxDTXtCSin+zv1p7mdy1rNw/wytqguuk7y8npyTTIyEKCe99+psLVWAzdN7uF62nnRQDExAgNIuQXpoPCI7emb08efRrNBxzAQt5K8TPMFUGZdDjV/s4TFWWlX75qNKON4D8MGDuoiN+K25AsFlb5m4H/NFmIv4/FpxujGLDS7Kn7MhmpvdJRTCvtqSCApOZR1h1JK9vAIdYTEgbo8Hd+EsKvo6BC2+de18yYY48CHZAKTq3vkKVMlVI/Acdvq9pCDSktLUW7GwWmXIWW7XQP+XJnTNsmzVBIXzU8HufFcxxRLC7LpEYfHzX3m2pUBaHFZDIi7QkQKXCW9f00VuaTz891sN8xJes9N+8yPwYUDe+c53yhrdE0MxN5vB9TznSXqyMX8s3H/OtijhA7TWa8N4PvG0dtjeOD3ahPocFGwwXs2c2UUh7GEwsxnUCHj+L10RGBRwlm6FbK/bo0b6p6Ump38x7DzgSYWO3MOIoZKH5Rjy2p+v7c9ZwCHcXjlWgaD33d3zpc6xdnh7u1q9+hnf84Q3MMivldx2qE3FzSeMhPuEKBxa/HK64qNzbCIglGGLgbRy0Mm2Al7464xpCR9H4uApJY/trbRk7vybfWdVeg1WbffEaWJAwpEipEMJ2whIcigD0LZQCumwXmy4Bh1r6ZT0ETu7TifFYCBsWFbBMwYU3ogq2C7AMEqYyRR+blR5ZJDswvxBHeO2cyihdHv94j4B2XyF0i0F/8+9+4ASiigSI0QUDFf1MVmWLDJHiZWK+825HlfbquMlRlXEDNOn5iAA7E2gxes8CMp3OT29kWllGUhP0Uur1t+JUwUfMiT3jQs286mnQaCWo1oDU8X1hgJGTssdThtW2cbcv2n1G6nisPTAVW1CvU2gvgCPEZCjYOjjaj6YjFXJCo/BNK8/rcN/i1BCef1/u6sSgJrUX8cq20HUVCIm6U91Wdo5a+xHy4rJ84POc2PUAP7+OSjItgNKCouWBQFObaWJGTlUueJYn4lqhy/X9zXeDGZwj0oHA6VNP72UvOiQfbTbzQZ3VbT43oIZzPfMFXVaH9N3N6B5kied4Vog9uK1vCbd0uO3awBOYQaEJzV3gRcJI2PBDzchnQ9v+/5KEg9rYu+rVLWjQVpcx8qrG+gkMTvNj0WLSMYBQY7vq4I1SlVbwFGdP/TPkY8prN/ars/BwxlshaOHFteGdBUBqyTg73iF9p+H2GbOoMPj8tM/RxZEoA7CiR3Ca8XAnFCSY4sQs7JNMJcO0JLADZfI1zHbxDXl26xDfRrbI/zBrC5hxFtvFJerm39M0oxJPGBpHyWwaUeZsA0oLOkH4aY4RcwloqlE0Iz3Vs6tWsusvhNkR2yaG7byf6FjZ9SIiaJfRc12UpNBDIyWBGvdftBhCAIXq93Q+0/ozGT3tgvHnxmFlMGCS57wrqzCnRE/oY+LriAzj67k8zZXWYF7Jla9PDbGOv3Y+FrucwAucon7F1vWEK6i45vlVAikHDsVppXHn84qYwwcQjv2m1UaKSoAaFPo89WhiymwxaYrc2t9PejWLa3hzYsbtFryXoei6rJhwXM9V9VF4Nc3ipsBnzgR+/mWsclPLkAwn5Ymk4G9WlH6esOOVpoGhqgjHwmx+Sd/gjkMA6vXxWofPRe+Fv8sspyJlqve+7H+yCMEEpTQRb+Uu91j8AgdL78+fCShnJUh/eRsc5zslORC+r6/PxXItFqr+oq3fn0wWpuz4Jv643Y/HCb5bmLXQwcQGr7z1z7hHrA7pHR1MBiUmrIWNghZA05iNx2YppE4+bd90RcN2I/vux0Qcdz6p55pxqvCeof/6nnVh56dKrM5oWHI9l3iCS6PlVtbdNIlq7Y4zpflCPpo4UmCvr7L52l78olXx4fbuXjybIRE6aSZdDZL0cDxwHnW574cQ4Mjea5iFe4v6gQayMuYuzfVFTYUjjwfcRLDh2lPV7dAikTdEa8NIkN/GaCZoMdweeIjEIkHNSUK7sHfJlS6CmYQFK4+/JVy2eUXV6V+Qa6dCuYuOZ63OuhPyu6a0ivJwvHGf5EZBV/bpxiOCv9CzcXBWb7rCdBQiR3E1PVWPergyhpr2BZW7Qgi7HJhUeAvAWiTxT59ivu4Htsu9npS5MtF7nT8QghWvQuLSH4zcsAQ5YjH9Qu/3RZTAkGXnk2xS+Z6mIo9I7ijR2BHSXy/xoOtr/JbQJcqcBax4LpF4aW3TAW+T5QpS9vHPbh+z8d2INzr3Ach1xNC8XjCKcb6Ia9IGXwd59dM26BglLlJCkCpjmyZ4obr1tPEjVzJMDeLy/JFb/2IvAu/DGAjL/JUh4d8sCh+xSD/TJyQ0zldO8m8AGZKhyzpDXF7jSvE53OYMvUUhu+vw+AK+SFAialBoXXVw0GiG0TjnHaHQBHIk/TfcIC5YqxkGOLh4jJG0OBoDSPv+Hm3kiFyH1gIWmPFjMu4K/CoW86G3ji5xG7lJ/tzVu/KOHqmFtQBOC26ewwQPUXf9RIpZYp/PQhVej7w7saLCd2muUyUiiJVO4uEt/m+J0toxkz2J9Ndi1sAXjU9Gmi/WIu/pc5llugmPp8PwP7+Q1iXkeqFmV7OoY+OWZetvNJYRoE5Tjv5MtIV+5fSstIWzLFY6PRJMs1hh1duLNdmAfqnyrKC+lQ0nXk+3TWT/f99sfGQ/XbpI0BAKwt2ho14QdYMA0YSsWkXIyoJGPqD5cNQqYu2UJ8BxHd09rYpnbN+DujJS+lVJXERfrYT8Qe7uJ8A4MOVQhcam/9YeJKDI4dFE69blWLhRoUHYY3Mj/yjRHtI0QIW9m9lZgaZ2kYk92XajhgahCMHD+tOpFTR06bEnqBmr5aK1B+mJzrEVwoSSCOrt/o5PvYXKEJ69ZLYwYwrH2uX2yYSfe624tT+DeZs4qKs8clHT+v4qDi6AH48OjJOwUy3XCT8OaNeW7UaoNjxpZP8eno65oTR8tPszPhH6oKY3ukm9etyG24dv4WTKa97nFYBW685GtI7LVaTicL2g2r4sJsPY+nIh5o0j9OudBp9ivinOuCK2v3/Gbr2jvVIHletyhLR0G76Xs+s/EAipM50o8kdJpn+ubrbIehEhKxy6MiT/2hXMIt+VrJ5oj5Bbc088dabVv6fPx90stG5eJ+T4b/WY1fg1FQq0sANcOUqJvLT6Y+5qqJrtwdVa5zmfRXnr+To7O07SkGUd1TntAMfcvoexRLwQ7Otd2TsJxmZPlJLAqV6uljEmFZp+FLvHC9drGL+M6dMl+m1/NOTppFJ+IJMuvVZvkcx5iT20EmDKLUWUvwp4dZHcTTmgWGk98EjcYPxlnGCBqikSUi799reK1L869DtQXSKZw28jaqXmcGpWhevyetrtbGxEzdD+MpjuCgSNxQN1qpRunaLaNn6eXJ+0BMUiavnOSvLrJ8opZSiygVWu+efe5J+k3W7PuKJEhezYlYVSzCk25f3K5JExlqkiDjD9kc2iQkGnQos2D8P+n4XgfwCGHN1GPyo+IqX+2kLf4dNBjUpG3CPGjITeThASK522CKA9Tb887l64bwcNboc7gD9QjSxZsVtD2esbDoYY4KA5cBOgE7Aud6+XJaQYycPlzqazZ/ST6nrwVrbCChJrvOdDVuprMk9T6OYa28HTlUEW+OH+q35vSlbeFLih4K9jI9BJM3jH6HXGSUXKA43ELS9YUZPLLKPggwf5MhwScdemjXyXcHBZGwEgCNSDU77a6pxpxePSUJ8l5fw7iSiWzzLTSh11Jrewm/LbEO4behzeDvhbN4MnvuLpQZ6nLcUmk+7/rQIengP7xA94jsrTPpSpVpOiToQ4dXZNzp4Hze0NhAwI3ck3JQwBqYXd1+Y1jqLCGBrmrqgW6g9T51cHXvgcizexde36PK2oc8DmPDuxV7MZWux8t6yCgkaqOBc/wCj9aCEbjFCY4b6wKQsD0hfWlRJU5ZPvpYAONtlyCHVVo7n0YghpcqYx7U8bG71m5l6mXjpZfV3T5WtON+s9JTxJQGJ7w2ssIzghNNPcAIXUGq9+O9WirgDuMNWfQYOMzyai+p4cHEVphHWhNzSb9VjVu5ok0c+yCfqHXrG+4JvDNEpN0LbuH1cheFfBScaf1upOXBaFIJrgBs1F4n+yAtGX5GbGT3kZewOMxsTFzPFiAkLERM5rjCtSqT7xFQO8nvMnyZdKVkmsjHQDtv3StiVIrT1J03mzzbFKvXWikPQTx2/F039KsUcJMWTnzcceJ1n7jdc572Qc9F/utP/sxAQRfEJv2i/+8ZhtyOw5zTlyY/yDuge/84njuaEoo4Wf1Me+s+cX6vKHheNj0ABp/SYj2ox3jSgw65ly1migqEcGV6rUgUeQ3KwIIwtqSPMOGsYuS7jpZ3SoFSFKL8QuDiysPTb33vWGociPu/7F6RwVwOkuBO1Ke5O0gFBWNAPNVJR2WAYUtd5uoQaINPE85shO7MCXsXaNzUzl5/N9ap2Dyb6T8xWgGxesAIVKBrYRcEvtYYhvtNzu/TX5OW8PCh8doUcuK4GMMeigCOPGlGwaadBBazfjn3Xzw+d8cc6n6rcNQNm4agdNSItDL3GIHKs+Pgr5e0Qxldm8vGnUamVq1XsHhqo40qPPCL9Lc7hTOhP01UXwTUajLOcKPzH7o4laKto7mAenpi86hphNLL/mbfzR+Y2ddBdft1/PKqVhsNgQaOQGbRcweFP8zlbJ/1xumb4B0FadxI2oNJn2gwF6ZT/CKN6bUeuACF2vRNiuCaivoJC5zoANCMMBK5TFgIcOAjM/G3CykRm1/GPU/2nLBJ0NzEk48DeyDu0jyp/u4wWP/v0FbeOEpAM0ZoAXwB+/TsGY0be3fFQj/vnKq/1usV6LDSyF74vXyaGj0zzUmEtMtYAACW7mOAAFydlsfaBduw2EWygmoXVCQCJVXV6zOz3sv0ogUr/eeo6ftaWDm1PpJne9OurwUDain3OUwIi4orfYwmCZ2pw2/JxVCANzjzgMiAAAA=' }
+  };
+  var [guideVideo, setGuideVideo] = useState(null);
+  var isVivoModel = m => /300U|X300|vivo|비보/i.test(String(m || ''));
+  var openVivoCamGuide = () => { setCameraModalTab('vivo'); setViewMode('cameraSettings'); updateURLForNav('camera-vivo'); window.scrollTo(0, 0); };
+  var openVivoBackupGuide = () => { setBackupTab('vivo'); setViewMode('backup'); updateURLForNav('backup-vivo'); window.scrollTo(0, 0); };
+  var renderOhVideoThumb = v => React.createElement("div", {
+    className: "oh-vthumb"
+  }, React.createElement("img", { src: v.thumb, alt: "", loading: "lazy" }), React.createElement("span", {
+    className: "oh-vplay"
+  }, React.createElement("svg", { viewBox: "0 0 10 12", dangerouslySetInnerHTML: { __html: '<path d="M0 0l10 6-10 6z"/>' } })), React.createElement("span", {
+    className: "oh-vdur"
+  }, v.dur));
+  // 가로형 카드 (가이드 탭 안)
+  var renderOhVideoCard = key => {
+    var v = VIVO_GUIDE_VIDEOS[key];
+    return React.createElement("button", {
+      type: "button",
+      className: "oh-vcard",
+      onClick: () => setGuideVideo(key)
+    }, renderOhVideoThumb(v), React.createElement("div", {
+      className: "tx"
+    }, React.createElement("span", { className: "tg" }, "영상 가이드"), React.createElement("b", null, v.title), React.createElement("p", null, v.desc), React.createElement("span", { className: "go" }, "▶ 바로 재생")));
+  };
+  // 세로 작은 카드 (마이페이지·홈)
+  var renderOhVideoMini = (key, cap, sub) => React.createElement("button", {
+    type: "button",
+    key: key,
+    className: "oh-vmini",
+    onClick: () => setGuideVideo(key)
+  }, renderOhVideoThumb(VIVO_GUIDE_VIDEOS[key]), React.createElement("div", {
+    className: "cp"
+  }, React.createElement("b", null, cap), React.createElement("small", null, sub)));
+  // 마이페이지 '최근 예약'이 비보일 때 카드 안에 표시
+  var renderVivoGuideBox = () => React.createElement("div", {
+    className: "oh-vbox"
+  }, React.createElement("div", {
+    className: "vh"
+  }, React.createElement("b", null, "📹 비보 사용 가이드"), React.createElement("span", null, "누르면 바로 재생")), React.createElement("div", {
+    className: "oh-vpair"
+  }, renderOhVideoMini('camera', '카메라 설정 ·\n렌즈 장착/해제', '공연 전에 확인'), renderOhVideoMini('backup', 'EasyShare\n백업 방법', '반납 전에 확인')));
+  // 홈 '영상으로 보는 사용법' (인기 패키지 아래)
+  var renderOhVideoGuides = () => React.createElement("div", {
+    className: "oh-sec"
+  }, renderOhHead("영상으로 보는 사용법", null, openVivoCamGuide), React.createElement("p", {
+    className: "oh-vsub"
+  }, "비보 대여 전후에 짧게 확인하세요"), React.createElement("div", {
+    className: "oh-vrow"
+  }, renderOhVideoMini('camera', '비보 카메라 설정·렌즈', '촬영 전 필수'), renderOhVideoMini('backup', '비보 EasyShare 백업', '반납 전 필수')));
+  // 카메라 세팅 가이드 › 비보 탭
+  var VIVO_CHAP_ICONS = {
+    b: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+    v: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+    o: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',
+    m: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'
+  };
+  var ohVStep = (n, title, desc) => React.createElement("div", {
+    key: n,
+    className: "ohs-step"
+  }, React.createElement("span", { className: "n" }, n), React.createElement("div", null, React.createElement("b", null, title), React.createElement("p", null, ohMdLite(desc))));
+  var ohMdLite = str => String(str).split('**').map((seg, si) => si % 2 === 1 ? React.createElement("strong", { key: si }, seg) : seg);
+  var renderVivoCamGuide = () => React.createElement("div", null, renderOhVideoCard('camera'), React.createElement("div", {
+    className: "oh-vchap"
+  }, [['b', '1 기본 설정'], ['v', '2 프로 비디오'], ['o', '3 값 세팅'], ['m', '4 렌즈 장착·해제']].map(([c, l]) => React.createElement("div", {
+    key: c
+  }, React.createElement("span", {
+    className: "oh-vtile " + c
+  }, React.createElement("svg", { viewBox: "0 0 24 24", dangerouslySetInnerHTML: { __html: VIVO_CHAP_ICONS[c] } })), l))), React.createElement("p", {
+    className: "ohg-h",
+    style: { marginTop: 20, marginBottom: 4 }
+  }, "꼭 기억해 주세요"), ohVStep(1, '프로 비디오로 촬영', '상황별 프리셋 **콘서트 보컬**, 텔레컨버터 **ON**'), ohVStep(2, '값은 모두 자동(A)', '화이트밸런스만 취향대로, 파란 버튼이 Log면 **SDR**로'), ohVStep(3, '렌즈 아이콘에서 장착한 렌즈 선택', '200mm → **2.35x G2** · 400mm → **4.7x G2 Ultra**'), ohVStep(4, '렌즈 뺄 때는 버튼 먼저', '**동그란 버튼을 누른 채** 장착 반대 방향으로 돌려요'), React.createElement("p", {
+    className: "ohg-note r",
+    style: { marginTop: 8 }
+  }, "렌즈를 버튼 없이 억지로 돌리면 고장 날 수 있어요."));
+  // 직접 백업하기 › 비보 탭
+  var renderVivoBackupGuide = () => React.createElement(React.Fragment, null, renderOhVideoCard('backup'), React.createElement("div", {
+    style: { marginTop: 10 }
+  }, ohVStep(1, '두 폰 모두 EasyShare 설치', '비보 폰과 **내 폰** 둘 다 필요해요'), ohVStep(2, '비보: 파일 전송 → 파일 선택 → 전송', '화면에 **QR 코드**가 나와요'), ohVStep(3, '내 폰: 파일 전송 → 수신을 원합니다', '**QR 코드 스캔** → \'연결할까요?\' → **연결** 누르고 기다리기')), React.createElement("p", {
+    className: "ohg-note r",
+    style: { marginTop: 8 }
+  }, React.createElement("b", null, "전송 중에는 두 폰 모두 화면을 켜 두고"), " 다른 앱을 쓰지 마세요."));
+  // 재생창 (화면 아래에서 올라옴)
+  var renderGuideVideoSheet = () => {
+    var v = VIVO_GUIDE_VIDEOS[guideVideo];
+    if (!v) return null;
+    var close = () => setGuideVideo(null);
+    return React.createElement("div", {
+      className: "oh-vsheet",
+      onClick: e => { if (e.target === e.currentTarget) close(); }
+    }, React.createElement("div", {
+      className: "in"
+    }, React.createElement("div", {
+      className: "bar"
+    }, React.createElement("b", null, v.title), React.createElement("button", {
+      type: "button",
+      onClick: close,
+      "aria-label": "닫기"
+    }, React.createElement(Icons.X, { size: 22 }))), React.createElement("div", {
+      className: "vid"
+    }, React.createElement("iframe", {
+      src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0`,
+      title: v.title,
+      allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+      allowFullScreen: true
+    })), React.createElement("a", {
+      className: "yt",
+      href: `https://youtube.com/shorts/${v.id}`,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, "유튜브 앱에서 보기 ›")));
+  };
   var renderOhHead = (title, right, onClick) => React.createElement("div", {
     className: "oh-head"
   }, React.createElement("h3", {
@@ -13091,7 +13276,10 @@ React.createElement("div", {
     }, "갤럭시 울트라"), React.createElement("button", {
       onClick: () => { setCameraModalTab('iphone'); updateURLForNav('camera-iphone'); },
       className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${cameraModalTab === 'iphone' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
-    }, "아이폰 프로")), cameraModalTab === 'galaxy' && React.createElement("div", {
+    }, "아이폰 프로"), React.createElement("button", {
+      onClick: () => { setCameraModalTab('vivo'); updateURLForNav('camera-vivo'); },
+      className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${cameraModalTab === 'vivo' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
+    }, "비보 X300")), cameraModalTab === 'vivo' && renderVivoCamGuide(), cameraModalTab === 'galaxy' && React.createElement("div", {
       className: "space-y-4"
     }, React.createElement("div", {
       className: "flex items-center gap-2 mb-3"
@@ -14515,11 +14703,11 @@ React.createElement("div", {
       className: "ohg-sec"
     }, React.createElement("div", {
       className: "ohg-tabs"
-    }, [['mybox', '네이버 마이박스'], ['sendanywhere', '샌드애니웨어']].map(([k, l]) => React.createElement("button", {
+    }, [['mybox', '네이버 마이박스'], ['sendanywhere', '샌드애니웨어'], ['vivo', '비보 이지쉐어']].map(([k, l]) => React.createElement("button", {
       key: k,
       className: backupTab === k ? 'on' : '',
-      onClick: () => setBackupTab(k)
-    }, l))), React.createElement("p", {
+      onClick: () => { setBackupTab(k); updateURLForNav(k === 'vivo' ? 'backup-vivo' : 'backup'); }
+    }, l))), backupTab === 'vivo' ? renderVivoBackupGuide() : React.createElement(React.Fragment, null, React.createElement("p", {
       className: "ohg-note"
     }, backupTab === 'mybox' ? '로그인만 하면 간편하게 올릴 수 있어요 (30GB 무료)' : '인터넷 저장 공간 없이 내 폰으로 바로 보내요'), steps.map((st, i) => React.createElement("div", {
       key: backupTab + i,
@@ -14537,7 +14725,7 @@ React.createElement("div", {
         setIsBlogConfirmOpen(true);
       },
       className: "ohg-btn g"
-    }, "블로그에서 사진으로 보기")), React.createElement("div", {
+    }, "블로그에서 사진으로 보기"))), React.createElement("div", {
       className: "ohg-sec last"
     }, React.createElement("p", {
       className: "ohg-h"
@@ -14761,7 +14949,7 @@ React.createElement("div", {
       onClick: () => openPickupTime(item)
     }, item.pickupTimePref ? `희망 수령 ${fmtPickupTimes(item.pickupTimePref)}` : "희망 수령 시간 알려주기"), i === 3 && step >= 1 && (item.returnTrackingNumber || /택배/.test(item.returnMethod || '')) && React.createElement("u", {
       onClick: () => openReturnTrack(item)
-    }, item.returnTrackingNumber ? `반납 ${item.returnCourier && item.returnCourier !== '우체국택배' ? item.returnCourier : '등기'} ${item.returnTrackingNumber}` : "반납 등기번호 등록"))))), step === 0 && React.createElement(React.Fragment, null, React.createElement("div", {
+    }, item.returnTrackingNumber ? `반납 ${item.returnCourier && item.returnCourier !== '우체국택배' ? item.returnCourier : '등기'} ${item.returnTrackingNumber}` : "반납 등기번호 등록"))))), step >= 0 && isVivoModel(item.model) && renderVivoGuideBox(), step === 0 && React.createElement(React.Fragment, null, React.createElement("div", {
       className: "acc"
     }, React.createElement("div", null, React.createElement("small", null, "입금 계좌 · 예금주 한승윤"), React.createElement("b", null, "카카오뱅크 3333-20-9712773")), React.createElement("button", {
       className: "cp",
@@ -15443,7 +15631,7 @@ React.createElement("div", {
       var md = 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0);
       return () => setPhoneDetailModal({ phone: ph, currentDays: 1, displayOriginalPrice: ph.basePrice + 15000, currentDiscountPrice: Math.max(0, ph.basePrice - md) });
     })()
-  })), /* [CHANGED] 2026-11-14 홈 순서: 패키지 → 리뷰 → 좌석별 추천 → 공연장 → 가이드북 → 다른 플랫폼 후기 */ renderOhDeal(), renderOhReviews(), renderOhSeatRec(), React.createElement(OhTopFab, null), React.createElement("div", {
+  })), /* [CHANGED] 2026-11-14 홈 순서: 패키지 → 리뷰 → 좌석별 추천 → 공연장 → 가이드북 → 다른 플랫폼 후기 */ renderOhDeal(), renderOhVideoGuides(), renderOhReviews(), renderOhSeatRec(), React.createElement(OhTopFab, null), React.createElement("div", {
     id: "venue-section",
     className: "oh-sec scroll-mt-24"
   }, (() => {
@@ -18630,7 +18818,7 @@ React.createElement("div", {
     className: "font-bold text-[13px] leading-relaxed"
   }, toast.message.split('\n').map((line, i) => React.createElement(React.Fragment, {
     key: i
-  }, line, React.createElement("br", null)))))), selectedImage && React.createElement("div", {
+  }, line, React.createElement("br", null)))))), guideVideo && renderGuideVideoSheet(), selectedImage && React.createElement("div", {
     className: "fixed inset-0 z-[10000] bg-black/90 flex items-center justify-center p-4 animate-fade-in cursor-zoom-out",
     onClick: () => setSelectedImage(null)
   }, React.createElement("button", {
