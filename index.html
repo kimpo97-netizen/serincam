@@ -6905,7 +6905,8 @@ var PhoneRentalApp = () => {
     var endMonth = lastDate.getMonth() + 1;
     var endDay = lastDate.getDate();
     var endDateKey = `${endYear}-${endMonth}-${endDay}`;
-    if (returnMethod === 'post' && AVAILABLE_ONSITE_DATES.includes(endDateKey)) {
+    // [CHANGED] 2026-12-09 당일반납 켜진 날 택배반납 대여일수 자동 추가는 비보(300U)만 — 갤럭시·아이폰은 고른 대여일수 그대로
+    if (returnMethod === 'post' && selectedPhone && selectedPhone.tag === '300U' && AVAILABLE_ONSITE_DATES.includes(endDateKey)) {
       var actualReturnDate = getReturnDate(lastDate);
       if (actualReturnDate > lastDate) {
         targetEndDate = new Date(actualReturnDate);
