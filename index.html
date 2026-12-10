@@ -11298,7 +11298,7 @@ React.createElement("div", {
       key: x.id,
       className: "oh-pkc",
       style: full ? { opacity: .55 } : undefined,
-      onClick: () => full ? alert(isVivoPkgSoldOut() ? VIVO_PKG_FULL_MSG : '이 기간 비보 재고가 모두 예약됐어요.') : startPackageReservation(x)
+      onClick: () => full ? alert(isVivoPkgSoldOut() ? VIVO_PKG_FULL_MSG : (Date.now() < VIVO_POST_PKG_OPEN_AT ? '이 기간 비보 재고가 모두 예약됐어요.\n12/12(토) 오후 8시 재입고 예정이에요.' : '해당 기간에는 마감되었습니다.')) : startPackageReservation(x) // [CHANGED] 2026-12-10 재입고(12/12 20시) 전이면 재입고 예정 안내, 지나면 '해당 기간에는 마감되었습니다.'
     }, React.createElement("div", {
       className: "im",
       // [CHANGED] 2026-12-10 아이콘 시안 4안: 패키지 1 트리(초록) · 패키지 2 선물(분홍), 다른 공연 카드처럼 Font Awesome
@@ -19242,6 +19242,44 @@ class ErrorBoundary extends React.Component {
     return this.props.children;
   }
 }
+// [NEW] 2026-12-10 브라우저 기본 알림창(alert) → 홈페이지 팝업으로 전부 교체
+//   모든 alert('...') 호출이 이 팝업으로 떠요. 여러 개가 연달아 오면 하나씩 차례로 보여줘요.
+(function () {
+  if (window.__appAlertReady) return;
+  window.__appAlertReady = true;
+  var css = document.createElement('style');
+  css.textContent = '.app-alert{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;animation:appAlertIn .15s ease-out}' +
+    '.app-alert .bx{background:#fff;border-radius:24px;padding:26px 22px 20px;width:100%;max-width:320px;box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center;font-family:Pretendard,-apple-system,sans-serif}' +
+    '.app-alert .ic{width:52px;height:52px;border-radius:50%;background:#E7F6FC;color:#13A8DE;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px}' +
+    '.app-alert .ms{font-size:15px;line-height:1.6;color:#2F3438;white-space:pre-line;word-break:keep-all;margin:0 0 20px}' +
+    '.app-alert .ms b{display:block;font-size:16px;font-weight:700;margin-bottom:4px}' +
+    '.app-alert button{width:100%;padding:14px 0;border:0;border-radius:16px;background:#13A8DE;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}' +
+    '@keyframes appAlertIn{from{opacity:0}to{opacity:1}}';
+  document.head.appendChild(css);
+  var queue = [], open = false;
+  var render = function (text) {
+    open = true;
+    var lines = String(text == null ? '' : text).split('\n');
+    var wrap = document.createElement('div');
+    wrap.className = 'app-alert';
+    wrap.setAttribute('role', 'alertdialog');
+    var bx = document.createElement('div'); bx.className = 'bx';
+    var ic = document.createElement('div'); ic.className = 'ic'; ic.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+    var ms = document.createElement('p'); ms.className = 'ms';
+    if (lines.length > 1) { var b = document.createElement('b'); b.textContent = lines[0]; ms.appendChild(b); ms.appendChild(document.createTextNode(lines.slice(1).join('\n'))); }
+    else ms.textContent = lines[0];
+    var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = '확인';
+    var close = function () { wrap.remove(); document.removeEventListener('keydown', onKey); open = false; if (queue.length) render(queue.shift()); };
+    var onKey = function (e) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); close(); } };
+    bt.onclick = close;
+    document.addEventListener('keydown', onKey);
+    bx.appendChild(ic); bx.appendChild(ms); bx.appendChild(bt); wrap.appendChild(bx);
+    document.body.appendChild(wrap);
+    setTimeout(function () { try { bt.focus(); } catch (e) {} }, 0);
+  };
+  window.__nativeAlert = window.alert;
+  window.alert = function (text) { if (open) queue.push(text); else render(text); };
+})();
 var root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(React.createElement(ErrorBoundary, null, React.createElement(PhoneRentalApp, null)));
 </script>
