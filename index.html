@@ -5482,10 +5482,8 @@ var PhoneRentalApp = () => {
   // [NEW] 2026-12-10 비보 겨울 패키지 2종 — 택배·사무실 수령 → 12/28(월) 우체국택배 반납, 고정가(수령비·계좌이체 할인·200mm 렌즈 포함, 리뷰 할인 없음)
   // 2차 입고(12/12 20:00) 전에는 홈 카드에 '오픈 예정'만 표시(누르면 안내), 수령일이 지나면 그 카드는 자동으로 사라짐
   var VIVO_POST_PKG_OPEN_AT = new Date('2026-12-12T20:00:00+09:00').getTime();
-  var VIVO_POST_PKGS = [
-    { vivoPkg: true, id: 'vivo-post-1224', artist: '비보 겨울 패키지 1', venue: '', _start: new Date(2026, 11, 24), _end: new Date(2026, 11, 24), useEnd: new Date(2026, 11, 27), days: 4, price: 179000 },
-    { vivoPkg: true, id: 'vivo-post-1225', artist: '비보 겨울 패키지 2', venue: '', _start: new Date(2026, 11, 25), _end: new Date(2026, 11, 25), useEnd: new Date(2026, 11, 27), days: 3, price: 149000 }
-  ];
+  // [CHANGED] 2026-12-12 비보 겨울 패키지 삭제 → 12/24·12/25도 일반 예약 (목록을 비우면 홈 카드·자동 전환·패키지가 모두 꺼짐)
+  var VIVO_POST_PKGS = [];
   var isVivoPkg = !!(isPackage && packageConcert && packageConcert.vivoPkg);
   // [CHANGED] 2026-12-10 시간 제한(12/12 20시) 없앰 → 비보 재고가 있으면 바로 오픈. 수령(택배 도착 전날)~반납일 중 하루라도 마감이면 '마감'
   var isVivoPkgOpen = x => {
@@ -5530,21 +5528,12 @@ var PhoneRentalApp = () => {
     setPackageConcert(c => ({ ...c, venue: v.venue, pickupSpot: v.spot, venueConcert: v.name }));
     setUserInfo(u => ({ ...u, address: v.venue, detailAddress: '공연장 수령', scheduleName: v.name }));
   };
-  // [NEW] 2026-12-12 비보 연휴 1일권: 12/24·12/25 하루만 쓰면 패키지 대신 1일권 119,000원 (연휴라 택배 반납이 늦게 도착해 기기가 묶이는 만큼 반영)
-  var VIVO_DAY_PASS_DATES = ['2026-12-24', '2026-12-25'];
-  var VIVO_DAY_PASS_PRICE = 119000;
-  var isVivoDayPass = phone => {
-    if (isPackage || !phone || phone.tag !== '300U' || !startDate || !endDate || !sameDayD(startDate, endDate)) return false;
-    if (returnMethod && returnMethod !== 'post' && returnMethod !== 'pickup') return false; // 당일·사무실 반납은 기기가 바로 돌아와서 일반 1일 요금
-    var k = `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, '0')}-${String(startDate.getDate()).padStart(2, '0')}`;
-    return VIVO_DAY_PASS_DATES.includes(k);
-  };
-  var getBookingModelFee = (phone, n) => isVivoDayPass(phone) ? VIVO_DAY_PASS_PRICE : getModelFee(phone, n);
+  var getBookingModelFee = (phone, n) => getModelFee(phone, n); // [CHANGED] 2026-12-12 비보 연휴 1일권 삭제 → 일반 1일 요금
   var getVivoPkgForBooking = phone => {
     if (isPackage || !phone || phone.tag !== '300U' || !startDate || !endDate || isVivoPkgSoldOut()) return null;
     var x = VIVO_POST_PKGS.find(p => isVivoPkgOpen(p) && sameDayD(startDate, p._start));
     if (!x) return null;
-    if (sameDayD(startDate, endDate)) return null; // [NEW] 2026-12-12 하루만 쓰면 패키지 대신 1일권
+    if (sameDayD(startDate, endDate)) return null; // [NEW] 2026-12-12 하루만 쓰면 패키지 대신 일반 1일 요금
     var e = new Date(endDate); e.setHours(0, 0, 0, 0);
     var extra = Math.round((e.getTime() - new Date(x.useEnd).setHours(0, 0, 0, 0)) / 86400000);
     // [CHANGED] 2026-12-10 패키지보다 짧게 빌려도 패키지 적용 (금액은 패키지가 그대로, 이용일·반납일만 실제 날짜)
@@ -5564,7 +5553,7 @@ var PhoneRentalApp = () => {
   // [NEW] 2026-12-10 예약하기에서 대여일수(1·2·3일)를 고른 뒤 비보로 12/24·12/25를 고르면 → 안내 후 패키지 화면으로 바로 전환
   //   (홈에서 패키지를 누른 것처럼 패키지 일정이 보이게). 직접 선택은 기존처럼 다음 단계에서 자동 적용
   useEffect(() => {
-    if (vivoPkgNotice || isPackage || step !== 1 || !startDate || !['2', '3'].includes(usageDays)) return; // [CHANGED] 2026-12-12 1일은 1일권(패키지 전환 안 함)
+    if (vivoPkgNotice || isPackage || step !== 1 || !startDate || !['2', '3'].includes(usageDays)) return; // [CHANGED] 2026-12-12 1일은 일반 1일 요금(패키지 전환 안 함)
     var isVivo = selectedPhone ? selectedPhone.tag === '300U' : activeTab === 'vivo';
     if (!isVivo) return;
     var x = VIVO_POST_PKGS.find(p => sameDayD(startDate, p._start));
@@ -6407,7 +6396,7 @@ var PhoneRentalApp = () => {
     var e0 = new Date(endDate || startDate); e0.setHours(0, 0, 0, 0); e0.setDate(e0.getDate() + 1); // 반납일 = 마지막 사용일 다음 날
     return VIVO_RETURN_CLOSED_RANGES.some(r => e0 >= r[0] && e0 <= r[1]);
   };
-  var isVivoNoVenueReturn = () => !!(selectedPhone && selectedPhone.tag === '300U'); // [NEW] 2026-12-05 비보는 공연장 반납 안 받음(버튼 숨김)
+  var isVivoNoVenueReturn = () => false; // [CHANGED] 2026-12-12 비보도 다른 기종처럼 공연장 반납 가능 (12-05 숨김 해제)
   var VIVO_RETURN_CLOSED_MSG = "비보 X300 울트라는 이 날짜에 택배반납이 마감됐어요.\n당일 반납 또는 사무실 반납을 선택해주세요.";
   var POST_RETURN_BLOCK_MSG = "비보 X300 울트라는 반납일이 주말·공휴일이면 택배 반납이 안 돼요.\n반납일이 평일이 되도록 대여일수를 늘리거나 사무실 반납을 선택해주세요.";
   // [NEW] 예약의 model 값이 순수 모델코드(예: 23U)가 아니라 관리자가 특정 기기번호를 지정한 상태(예: 23U12)인지 판별
@@ -7151,7 +7140,7 @@ var PhoneRentalApp = () => {
     var endDay = lastDate.getDate();
     var endDateKey = `${endYear}-${endMonth}-${endDay}`;
     // [CHANGED] 2026-12-09 당일반납 켜진 날 택배반납 대여일수 자동 추가는 비보(300U)만 — 갤럭시·아이폰은 고른 대여일수 그대로
-    if (returnMethod === 'post' && selectedPhone && selectedPhone.tag === '300U' && AVAILABLE_ONSITE_DATES.includes(endDateKey)) {
+    if (false && returnMethod === 'post' && AVAILABLE_ONSITE_DATES.includes(endDateKey)) { // [CHANGED] 2026-12-12 비보도 다른 기종처럼 고른 대여일수 그대로
       var actualReturnDate = getReturnDate(lastDate);
       if (actualReturnDate > lastDate) {
         targetEndDate = new Date(actualReturnDate);
@@ -11579,7 +11568,6 @@ React.createElement("div", {
     var rows = [];
     var days = Math.max(1, calculateDays());
     if (isPackage) rows.push([isVivoPkg ? `${packageConcert.artist} (${packageConcert.days}일 이용)` : `콘서트 패키지 금액 (${getPackageDayCount()}일)`, getPackageReviewedPrice(selectedPhone)]);
-    else if (isVivoDayPass(selectedPhone)) rows.push(['비보 연휴 1일권', VIVO_DAY_PASS_PRICE]); // [NEW] 2026-12-12
     else rows.push([`대여 금액 (${days}일)`, getModelFee(selectedPhone, days)]);
     if (getLensOpt()) rows.push([getLensOpt().label + (getLensFee() === 0 ? ' (기본 포함)' : ''), getLensFee()]); // [NEW] 2026-12-03
     if (!isPackage && deliveryMethod) rows.push(['수령 비용', deliveryMethod === 'post' || deliveryMethod === 'venue' ? 4000 : 0]);
@@ -16186,11 +16174,7 @@ React.createElement("div", {
     className: "mt-4 text-[11px] text-gray-500 leading-relaxed animate-fade-in space-y-1 px-1"
   }, React.createElement("span", {
     className: "text-blue-500 font-bold block break-keep"
-  }, "✨ ", dateWarning)), isVivoDayPass(selectedPhone) && React.createElement("div", {
-    // [NEW] 2026-12-12 비보 연휴 1일권 안내
-    className: "mt-3 text-[12px] leading-relaxed break-keep rounded-xl px-3 py-2.5",
-    style: { background: '#EEF8FD', color: '#0A6E94' }
-  }, "🎄 12/24·12/25 하루 대여를 택배로 반납하면 ", React.createElement("b", null, "비보 연휴 1일권"), "으로 적용돼요. 연휴(성탄절·주말)라 반납이 12/28(월)에 도착해 기기가 그동안 묶이는 만큼 반영했어요. 당일·사무실 반납을 고르면 일반 1일 요금이에요."))), React.createElement("div", {
+  }, "✨ ", dateWarning)))), React.createElement("div", {
     id: "booking-model-section",
     className: "animate-fade-in pt-6 border-t border-gray-100",
     style: { order: 2 } // [NEW] 2026-11-02 일반 예약도 콘서트 패키지처럼 리뷰 할인을 먼저 고르고 대여 모델 선택
@@ -16261,7 +16245,7 @@ React.createElement("div", {
       className: "oh-st"
     }, "★ ", reviewCount > 0 && getModelRating(phone.name) || "신규"), reviewCount > 0 && getModelRating(phone.name) ? ` (${reviewCount.toLocaleString()})` : '')), React.createElement("div", {
       className: "pr"
-    }, displayOriginalPrice > currentDiscountPrice && React.createElement("s", null, displayOriginalPrice.toLocaleString(), "원"), React.createElement("em", null, isPackage || vpkB ? '패키지가' : isVivoDayPass(phone) ? '1일권' : t('discountPrice')), React.createElement("b", null, currentDiscountPrice.toLocaleString(), "원")), React.createElement("span", {
+    }, displayOriginalPrice > currentDiscountPrice && React.createElement("s", null, displayOriginalPrice.toLocaleString(), "원"), React.createElement("em", null, isPackage || vpkB ? '패키지가' : t('discountPrice')), React.createElement("b", null, currentDiscountPrice.toLocaleString(), "원")), React.createElement("span", {
       className: `oh-radio${isSel ? ' on' : ''}`
     }), blocked && React.createElement("span", {
       className: "soldout"
@@ -17256,7 +17240,7 @@ React.createElement("div", {
     className: "text-lg font-bold text-gray-800 mb-2"
   }, "겨울 패키지 전용 날짜예요"), React.createElement("p", {
     className: "text-sm text-gray-600 leading-relaxed mb-4"
-  }, pkgFmt(vivoPkgNotice.pkg._start), " 시작 비보 2일 이상 대여는", React.createElement("br", null), "겨울 패키지로 이용할 수 있어요. (하루만 쓰면 1일권)"), React.createElement("div", {
+  }, pkgFmt(vivoPkgNotice.pkg._start), " 시작 비보 2일 이상 대여는", React.createElement("br", null), "겨울 패키지로 이용할 수 있어요."), React.createElement("div", {
     className: "bg-sky-50 rounded-2xl p-4 mb-5"
   }, React.createElement("p", {
     className: "font-bold text-sky-600"
