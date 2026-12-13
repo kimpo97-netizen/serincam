@@ -16131,7 +16131,7 @@ React.createElement("div", {
   })), React.createElement("h2", {
     className: "text-2xl font-bold text-gray-800 leading-tight"
   }, isPackage ? (isVivoPkg ? '비보 겨울 패키지 예약' : '콘서트 패키지 예약') : t('step1Title'))), isPackage && renderPackagePicker(), (!isPackage || startDate && endDate) && React.createElement("div", {
-    // [CHANGED] 2026-12-12 일반 예약 순서: 리뷰 할인(order 1) → 대여모델(order 2) → 대여일수·달력(order 3). 패키지는 기존대로
+    // [CHANGED] 2026-12-13 일반 예약 순서: 대여모델(order 1) → 대여일수·달력(order 3) → 리뷰·팔로우 할인(order 4). 패키지는 기존대로
     className: "flex flex-col",
     style: { gap: 24 }
   }, !isPackage && React.createElement("div", {
@@ -16220,8 +16220,8 @@ React.createElement("div", {
     className: "text-blue-500 font-bold block break-keep"
   }, "✨ ", dateWarning)))), React.createElement("div", {
     id: "booking-model-section",
-    className: "animate-fade-in pt-6 border-t border-gray-100",
-    style: { order: 2 } // [NEW] 2026-11-02 일반 예약도 콘서트 패키지처럼 리뷰 할인을 먼저 고르고 대여 모델 선택
+    className: "animate-fade-in", // [CHANGED] 2026-12-13 일반·패키지 모두 대여모델이 맨 위
+    style: { order: isPackage ? 2 : 1 } // [NEW] 2026-11-02 일반 예약도 콘서트 패키지처럼 리뷰 할인을 먼저 고르고 대여 모델 선택
   }, React.createElement("h3", {
     className: "font-bold text-gray-800 flex items-center gap-2"
   }, React.createElement(Icons.Smartphone, {
@@ -16229,7 +16229,7 @@ React.createElement("div", {
     className: "text-blue-400"
   }), " ", t('whichModel')), React.createElement("p", {
     className: "text-[11px] mt-1 ml-[26px] mb-3 text-gray-500"
-  }, isVivoPkg ? "비보 겨울 패키지 전용 기종이에요" : "위에 리뷰 할인 혜택을 선택하면 할인가로 안내해드려요"), React.createElement("div", {
+  }, isVivoPkg ? "비보 겨울 패키지 전용 기종이에요" : isPackage ? "아래에서 리뷰·팔로우 할인을 선택하면 할인가로 안내해드려요" : "달력 아래에서 리뷰·팔로우 할인을 선택하면 할인가로 안내해드려요"), React.createElement("div", {
     className: "flex bg-gray-100 p-1 rounded-xl mb-3",
     style: isVivoPkg ? { display: 'none' } : undefined // [NEW] 2026-12-10 비보 겨울 패키지는 비보만
   }, React.createElement("button", {
@@ -16328,8 +16328,8 @@ React.createElement("div", {
   }))), React.createElement("b", null, o.short), React.createElement("span", {
     className: "pr" + (o.price === 0 ? " free" : "")
   }, o.price === 0 ? "기본 포함" : "+" + o.price.toLocaleString() + "원")))))), React.createElement("div", { // [CHANGED] 2026-11-17 패키지 리뷰 안내 박스(renderPackageReviewNote) 삭제 → 기한 안내는 리뷰 선택 시 작성 방법 아래로
-    className: isPackage ? "animate-fade-in pt-6 border-t border-gray-100" : "animate-fade-in", // [CHANGED] 2026-12-12 일반 예약은 맨 위라 구분선 없음
-    style: { order: 1 }
+    className: "animate-fade-in pt-6 border-t border-gray-100", // [CHANGED] 2026-12-13 일반 예약: 리뷰·팔로우 할인은 달력 밑
+    style: { order: 4 } // [CHANGED] 2026-12-13 패키지도 리뷰·팔로우 할인은 맨 아래
   }, React.createElement("button", {
     type: "button",
     className: `oh-dbar${reviewOpen || reviewError ? ' open' : ''}${!reviewOpen && !reviewError ? ' bob' : ''}`, // [CHANGED] 2026-12-10 모든 상품: 닫혀 있을 때 위아래 둥둥
