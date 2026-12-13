@@ -4474,12 +4474,15 @@ var PhoneRentalApp = () => {
   var [serviceConfirm, setServiceConfirm] = useState(null);
   var [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   var [currentReviewItem, setCurrentReviewItem] = useState(null);
+  var [reviewModelTab, setReviewModelTab] = useState('galaxy'); // [NEW] 2026-12-13 후기 작성: 기종 브랜드 탭
+  var [reviewVenueTab, setReviewVenueTab] = useState('Seoul'); // [NEW] 2026-12-13 후기 작성: 촬영 장소 지역 탭
   var [reviewForm, setReviewForm] = useState({
     rating: 5,
     text: '',
     image: null,
     name: '',
     model: '',
+    lens: '',
     venue: '',
     seat: '',
     isManualVenue: false,
@@ -5966,7 +5969,7 @@ var PhoneRentalApp = () => {
       var {
         data,
         error
-      } = await sb.from('reviews').select('id, category, model, rating, text, name, date, image, venue, seat, created_at').order('id', {
+      } = await sb.from('reviews').select('id, category, model, rating, text, name, date, image, venue, seat, lens, created_at').order('id', {
         ascending: false
       });
       if (error) throw error;
@@ -6671,14 +6674,49 @@ var PhoneRentalApp = () => {
     if (m.includes('300U')) return 'vivo X300 울트라';
     return '';
   };
+  // [NEW] 2026-12-13 후기 작성: 기종·촬영 장소를 홈페이지 카드(선택+체크) 방식으로, 비보는 렌즈까지
+  var REVIEW_MODEL_GROUPS = [
+    { key: 'galaxy', label: 'Galaxy', items: [['갤럭시 S23 울트라', '갤럭시 S23 울트라'], ['갤럭시 S24 울트라', '갤럭시 S24 울트라'], ['갤럭시 S25 울트라', '갤럭시 S25 울트라'], ['갤럭시 S26 울트라', '갤럭시 S26 울트라']] },
+    { key: 'iphone', label: 'iPhone', items: [['아이폰 17 프로', '아이폰 17 프로'], ['아이폰 17 프로맥스', '아이폰 17 프로맥스'], ['아이폰 18 프로', '아이폰 18 프로'], ['아이폰 18 프로맥스', '아이폰 18 프로맥스']] },
+    { key: 'vivo', label: 'vivo', items: [['vivo X300 울트라', '비보 X300 울트라']] }
+  ];
+  var REVIEW_LENS_OPTIONS = [['200mm', '200mm'], ['400mm', '400mm'], ['200+400mm', '200+400mm']];
+  var isReviewVivo = m => /X300/i.test(String(m || ''));
+  var getReviewModelGroup = m => { var g = REVIEW_MODEL_GROUPS.find(x => x.items.some(it => it[0] === m)); return g ? g.key : 'galaxy'; };
+  var getReviewLensFromMemo = memo => { var m = String(memo || '').match(/렌즈\s*(200mm\s*\+\s*400mm|200mm|400mm)/); return m ? (/\+/.test(m[1]) ? '200+400mm' : m[1]) : ''; };
+  var getReviewTagWithLens = r => { var t = getReviewTag(String(r.model || '')); return t && r.lens ? t + ' · ' + r.lens : t; };
+  var renderReviewPickCard = (key, label, selected, onClick, sub) => React.createElement("button", {
+    key,
+    type: "button",
+    onClick,
+    className: `relative p-3 rounded-xl transition-all flex flex-col justify-center text-center border-2 ${selected ? 'bg-blue-50 border-blue-400' : 'bg-gray-50 border-transparent hover:border-blue-200'}`
+  }, selected && React.createElement("div", {
+    className: "absolute top-1.5 right-1.5 text-blue-500"
+  }, React.createElement(Icons.CheckCircle, { size: 14 })), React.createElement("span", {
+    className: `text-[13px] font-bold break-keep leading-snug ${selected ? 'text-blue-600' : 'text-gray-700'}`
+  }, label), sub && React.createElement("span", {
+    className: `text-[10px] mt-0.5 ${selected ? 'text-blue-400' : 'text-gray-400'}`
+  }, sub));
+  var renderReviewTabs = (tabs, value, onChange) => React.createElement("div", {
+    className: "flex bg-gray-200/50 p-1 rounded-lg mb-2"
+  }, tabs.map(([k, l]) => React.createElement("button", {
+    key: k,
+    type: "button",
+    onClick: () => onChange(k),
+    className: `flex-1 py-1.5 rounded-md text-xs font-bold transition-all ${value === k ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
+  }, l)));
   var openReviewModal = (item = null) => {
     setCurrentReviewItem(item);
+    var rvModel = item ? getReviewModelFullName(item.model) : '';
+    setReviewModelTab(rvModel ? getReviewModelGroup(rvModel) : 'galaxy');
+    setReviewVenueTab('Seoul');
     setReviewForm({
       rating: 5,
       text: '',
       image: null,
-      name: '',
-      model: item ? getReviewModelFullName(item.model) : '',
+      name: getRandomNickname(), // [CHANGED] 2026-12-13 닉네임은 처음부터 자동 추천
+      model: rvModel,
+      lens: isReviewVivo(rvModel) ? getReviewLensFromMemo(item && item.memo) : '', // [NEW] 2026-12-13 비보는 예약한 렌즈 자동 선택
       venue: '',
       seat: '',
       isManualVenue: false,
@@ -6698,6 +6736,10 @@ var PhoneRentalApp = () => {
     }
   };
   var handleReviewSubmit = async () => {
+    if (isReviewVivo(reviewForm.model) && !reviewForm.lens) { // [NEW] 2026-12-13
+      alert("사용하신 렌즈를 선택해주세요!");
+      return;
+    }
     if (!reviewForm.model || !reviewForm.name.trim() || !reviewForm.venue.trim() || !reviewForm.seat.trim() || !reviewForm.text.trim() || !reviewForm.image) {
       alert("기종, 이름, 촬영 장소, 좌석 위치, 사진 첨부, 후기 내용을 모두 입력해주세요!");
       return;
@@ -6715,7 +6757,8 @@ var PhoneRentalApp = () => {
       date: formattedDate,
       image: reviewForm.image || '',
       venue: reviewForm.venue || '',
-      seat: reviewForm.seat || ''
+      seat: reviewForm.seat || '',
+      lens: isReviewVivo(reviewForm.model) ? reviewForm.lens || '' : '' // [NEW] 2026-12-13
     };
     try {
       var imageUrl = await uploadReviewImage(reviewForm.image);
@@ -6731,7 +6774,8 @@ var PhoneRentalApp = () => {
         date: new Date().toLocaleString('ko-KR'),
         image: imageUrl,
         venue: reviewForm.venue || '',
-        seat: reviewForm.seat || ''
+        seat: reviewForm.seat || '',
+        lens: isReviewVivo(reviewForm.model) ? reviewForm.lens || null : null // [NEW] 2026-12-13 비보 렌즈
       };
       var {
         error
@@ -11541,7 +11585,7 @@ React.createElement("div", {
       className: "oh-st"
     }, "★ ", r.rating, ".0"), getReviewTag(r.model) && React.createElement("span", {
       className: "oh-mb"
-    }, getReviewTag(r.model))))))), !list.length && React.createElement("p", {
+    }, getReviewTagWithLens(r))))))), !list.length && React.createElement("p", {
       className: "text-sm py-6 text-center",
       style: { color: '#828C94' }
     }, "아직 후기가 없어요"), React.createElement("button", {
@@ -14216,7 +14260,7 @@ React.createElement("div", {
       className: "tags"
     }, getReviewTag(review.model) && React.createElement("span", {
       className: "oh-mb"
-    }, getReviewTag(review.model)), (review.venue || review.seat) && React.createElement("span", null, "📍 ", review.venue, " ", review.seat)), review.image && React.createElement("button", {
+    }, getReviewTagWithLens(review)), (review.venue || review.seat) && React.createElement("span", null, "📍 ", review.venue, " ", review.seat)), review.image && React.createElement("button", {
       className: "ph",
       onClick: () => setSelectedImage(review.image)
     }, React.createElement("img", {
@@ -18479,42 +18523,22 @@ React.createElement("div", {
     className: "p-5 overflow-y-auto terms-scroll space-y-4"
   }, React.createElement("div", null, React.createElement("label", {
     className: "text-xs font-bold text-gray-600 mb-1.5 block"
-  }, "사용하신 기종"), React.createElement("div", {
-    className: "relative"
-  }, React.createElement("select", {
-    value: reviewForm.model || '',
-    onChange: e => setReviewForm({
-      ...reviewForm,
-      model: e.target.value
-    }),
-    className: "w-full p-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm font-bold text-gray-800 appearance-none focus:border-blue-400 focus:bg-white transition-all"
-  }, React.createElement("option", {
-    value: "",
-    disabled: true
-  }, "기종을 선택해주세요"), React.createElement("option", {
-    value: "갤럭시 S23 울트라"
-  }, "갤럭시 S23 울트라"), React.createElement("option", {
-    value: "갤럭시 S24 울트라"
-  }, "갤럭시 S24 울트라"), React.createElement("option", {
-    value: "갤럭시 S25 울트라"
-  }, "갤럭시 S25 울트라"), React.createElement("option", {
-    value: "갤럭시 S26 울트라"
-  }, "갤럭시 S26 울트라"), React.createElement("option", {
-    value: "아이폰 17 프로"
-  }, "아이폰 17 프로"), React.createElement("option", {
-    value: "아이폰 17 프로맥스"
-  }, "아이폰 17 프로맥스"), React.createElement("option", {
-    value: "아이폰 18 프로"
-  }, "아이폰 18 프로"), React.createElement("option", {
-    value: "아이폰 18 프로맥스"
-  }, "아이폰 18 프로맥스"), React.createElement("option", {
-    value: "vivo X300 울트라"
-  }, "비보 X300 울트라")), React.createElement("div", {
-    className: "absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400"
-  }, React.createElement(Icons.ChevronLeft, {
-    size: 16,
-    className: "-rotate-90"
-  })))), React.createElement("div", null, React.createElement("div", {
+  }, "사용하신 기종"), renderReviewTabs(REVIEW_MODEL_GROUPS.map(g => [g.key, g.label]), reviewModelTab, setReviewModelTab), React.createElement("div", {
+    className: "grid grid-cols-2 gap-2"
+  }, (REVIEW_MODEL_GROUPS.find(g => g.key === reviewModelTab) || REVIEW_MODEL_GROUPS[0]).items.map(([val, label]) => renderReviewPickCard(val, label, reviewForm.model === val, () => setReviewForm({
+    ...reviewForm,
+    model: val,
+    lens: isReviewVivo(val) ? reviewForm.lens : ''
+  })))), isReviewVivo(reviewForm.model) && React.createElement("div", {
+    className: "mt-3 animate-fade-in"
+  }, React.createElement("label", {
+    className: "text-xs font-bold text-gray-600 mb-1.5 block"
+  }, "사용하신 렌즈"), React.createElement("div", {
+    className: "grid grid-cols-3 gap-2"
+  }, REVIEW_LENS_OPTIONS.map(([val, label]) => renderReviewPickCard(val, label, reviewForm.lens === val, () => setReviewForm({
+    ...reviewForm,
+    lens: val
+  })))))), React.createElement("div", null, React.createElement("div", {
     className: "flex justify-between items-end mb-1.5"
   }, React.createElement("label", {
     className: "text-xs font-bold text-gray-600 block"
@@ -18536,59 +18560,42 @@ React.createElement("div", {
       name: e.target.value
     }),
     className: "w-full p-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm font-medium text-gray-800 focus:border-blue-400 focus:bg-white transition-all"
-  })), React.createElement("div", {
-    className: "grid grid-cols-2 gap-3"
-  }, React.createElement("div", null, React.createElement("label", {
-    className: "text-xs font-bold text-gray-600 mb-1.5 block"
-  }, "촬영 장소"), React.createElement("div", {
-    className: "relative"
-  }, React.createElement("select", {
-    value: reviewForm.selectedVenue || '',
-    onChange: e => {
-      var val = e.target.value;
-      if (val === 'direct') {
-        setReviewForm({
-          ...reviewForm,
-          isManualVenue: true,
-          selectedVenue: 'direct',
-          venue: ''
-        });
-      } else {
-        setReviewForm({
-          ...reviewForm,
-          isManualVenue: false,
-          selectedVenue: val,
-          venue: val
-        });
-      }
-    },
-    className: "w-full p-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm font-medium text-gray-800 appearance-none focus:border-blue-400 focus:bg-white transition-all"
-  }, React.createElement("option", {
-    value: "",
-    disabled: true
-  }, "공연장 선택"), React.createElement("optgroup", {
-    label: "서울"
-  }, venueList.Seoul.map(v => React.createElement("option", {
-    key: v.name,
-    value: v.name
-  }, v.name))), React.createElement("optgroup", {
-    label: "인천"
-  }, venueList.Incheon.map(v => React.createElement("option", {
-    key: v.name,
-    value: v.name
-  }, v.name))), React.createElement("optgroup", {
-    label: "경기"
-  }, venueList.Gyeonggi.map(v => React.createElement("option", {
-    key: v.name,
-    value: v.name
-  }, v.name))), React.createElement("option", {
-    value: "direct"
-  }, "직접 입력하기")), React.createElement("div", {
-    className: "absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400"
-  }, React.createElement(Icons.ChevronLeft, {
-    size: 16,
-    className: "-rotate-90"
-  })))), React.createElement("div", null, React.createElement("label", {
+  })), React.createElement("div", null, React.createElement("div", {
+    className: "flex justify-between items-end mb-1.5"
+  }, React.createElement("label", {
+    className: "text-xs font-bold text-gray-600 block"
+  }, "촬영 장소"), React.createElement("button", {
+    // [CHANGED] 2026-12-13 큰 '직접 입력하기' 카드 → 미니 버튼, 누르면 공연장 이름 입력칸 (다시 누르면 닫힘)
+    type: "button",
+    onClick: () => setReviewForm(reviewForm.isManualVenue ? {
+      ...reviewForm,
+      isManualVenue: false,
+      selectedVenue: '',
+      venue: ''
+    } : {
+      ...reviewForm,
+      isManualVenue: true,
+      selectedVenue: 'direct',
+      venue: ''
+    }),
+    className: `text-[10px] font-bold px-2 py-0.5 rounded-lg transition-colors shadow-sm ${reviewForm.isManualVenue ? 'text-white bg-blue-500' : 'text-blue-500 bg-blue-50 hover:bg-blue-100'}`
+  }, "촬영한 장소가 없나요?")), reviewForm.isManualVenue && React.createElement("input", {
+    type: "text",
+    placeholder: "공연장 이름을 직접 입력해주세요",
+    value: reviewForm.venue,
+    onChange: e => setReviewForm({
+      ...reviewForm,
+      venue: e.target.value
+    }),
+    className: "mb-2 w-full p-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm font-medium text-gray-800 focus:border-blue-400 focus:bg-white transition-all animate-fade-in"
+  }), renderReviewTabs([['Seoul', '서울'], ['Incheon', '인천'], ['Gyeonggi', '경기']], reviewVenueTab, setReviewVenueTab), React.createElement("div", {
+    className: "grid grid-cols-2 gap-2"
+  }, (venueList[reviewVenueTab] || []).map(v => renderReviewPickCard(v.name, v.name, !reviewForm.isManualVenue && reviewForm.venue === v.name, () => setReviewForm({
+    ...reviewForm,
+    isManualVenue: false,
+    selectedVenue: v.name,
+    venue: v.name
+  }))))), React.createElement("div", null, React.createElement("label", {
     className: "text-xs font-bold text-gray-600 mb-1.5 block"
   }, "좌석 위치"), React.createElement("input", {
     type: "text",
@@ -18597,17 +18604,6 @@ React.createElement("div", {
     onChange: e => setReviewForm({
       ...reviewForm,
       seat: e.target.value
-    }),
-    className: "w-full p-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm font-medium text-gray-800 focus:border-blue-400 focus:bg-white transition-all"
-  }))), reviewForm.isManualVenue && React.createElement("div", {
-    className: "animate-fade-in -mt-1"
-  }, React.createElement("input", {
-    type: "text",
-    placeholder: "공연장 이름을 직접 입력해주세요",
-    value: reviewForm.venue,
-    onChange: e => setReviewForm({
-      ...reviewForm,
-      venue: e.target.value
     }),
     className: "w-full p-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm font-medium text-gray-800 focus:border-blue-400 focus:bg-white transition-all"
   })), React.createElement("div", null, React.createElement("label", {
