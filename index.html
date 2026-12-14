@@ -3335,11 +3335,11 @@ var renderBannerEasy = () => [sbSparkles([[10.8, .8, .55, .2], [20.3, 6.9, .5, 1
 })))];
 // [NEW] 2026-12-14 갤럭시 1+1 이벤트: 2일 대여해도 1일 요금, 3일=2일 요금, 4일=3일 요금 … (갤럭시만). 끝나면 false
 var GALAXY_1PLUS1_ENABLED = true;
-var GALAXY_1PLUS1_BANNER = false;
+var GALAXY_1PLUS1_BANNER = false; // [NEW] 2026-12-14 1+1 홈 배너(A-1 달력)는 보류 — true로 바꾸면 맨 앞에 다시 나옴 (요금·뱃지는 GALAXY_1PLUS1_ENABLED)
 // [NEW] 2026-12-14 홈 '세린캠 인기 콘서트' 부제목 (시안 후보 2) — 이벤트 끝나면(GALAXY_1PLUS1_ENABLED=false) 원래 문구로
 var OH_G11_SUB = React.createElement(React.Fragment, null, React.createElement("b", {
   style: { color: '#FF5A5A', fontWeight: 800 }
-}, "한정수량 갤럭시 1+1"), " · 하루 더 무료로 빌려 가세요"); // [NEW] 2026-12-14 1+1 홈 배너(A-1 달력)는 보류 — true로 바꾸면 맨 앞에 다시 나옴 (요금·뱃지는 GALAXY_1PLUS1_ENABLED)
+}, "한정수량 갤럭시 1+1"), " · 하루 더 무료로 빌려 가세요");
 // [NEW] 2026-10-24 오늘의집 띠배너: 단색 배경 + 왼쪽 두 줄 문구 + 오른쪽 쿠폰/펭귄
 var renderOhBanner = (key, maxDiscount, phoneImg) => {
   // [NEW] 2026-12-14 갤럭시 1+1 이벤트 배너 — 2일 빌려도 1일 요금 (금액 숫자 없음)
