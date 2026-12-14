@@ -513,6 +513,18 @@
 .ohb-nw em{font-style:normal;font-size:.78em;font-weight:800;color:#fff;background:#4E9A2E;border-radius:1em;padding:.08em .55em;letter-spacing:.03em}
 .ohb-lens{display:flex;gap:.3em;margin-top:.45em}
 .ohb-lens span{font-size:.62em;font-weight:800;color:#3F7D24;background:#fff;border-radius:1em;padding:.2em .6em;box-shadow:0 .15em .4em -.2em rgba(63,125,36,.4)}
+.ohb-g11 em{background:#FF7777}
+.ohb-tx b em.ohb-g11hl{font-style:normal;color:#3D6FE0}
+.g11cal{position:absolute;right:1.9em;top:42%;transform:translateY(-50%);width:7em;height:4em;z-index:1}
+.g11cal .c{position:absolute;top:.3em;width:3em;height:3.4em;border-radius:.45em;background:#fff;overflow:hidden;box-shadow:0 .3em .8em -.4em rgba(61,111,224,.45);display:flex;flex-direction:column;align-items:center}
+.g11cal .c1{left:0}.g11cal .c2{left:3.95em}
+.g11cal .hd{width:100%;height:1.75em;background:#3D6FE0;color:#fff;font-size:.5em;font-weight:800;display:grid;place-items:center;letter-spacing:.04em}
+.g11cal b{font-size:1.15em;font-weight:900;letter-spacing:-0.04em;margin-top:.12em;line-height:1.1;color:#2F3438}
+.g11cal small{font-size:.5em;font-weight:800;color:#3D6FE0;margin-top:.05em}
+.g11cal .free .hd{background:#FF7777}.g11cal .free b{color:#FF7777}
+.g11cal .st{display:inline-block;margin-top:.15em;transform:rotate(-10deg);border:.12em solid #FF7777;color:#FF7777;border-radius:.25em;font-size:.5em;font-weight:900;padding:0 .3em;letter-spacing:.05em;line-height:1.3}
+.g11cal .plus{position:absolute;left:3.04em;top:1.6em;width:.82em;height:.82em;border-radius:50%;background:#2F3438;color:#fff;font-weight:900;display:grid;place-items:center;z-index:2;line-height:1}
+.g11cal .plus i{font-style:normal;font-size:.62em}
 .ohb-ph{position:absolute;right:2.2em;top:50%;transform:translateY(-50%) rotate(-8deg);width:4.8em;height:6em;z-index:1;background-repeat:no-repeat;background-size:9em 9em;background-position:-2.25em -1.5em;mix-blend-mode:multiply}
 </style>
 
@@ -773,6 +785,7 @@
 @keyframes ohmSp{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 /* 대여일수 팻말: 하늘색 */
 .oh-daysign{background:#13A8DE!important}.oh-daysign::after{border-top-color:#13A8DE!important}
+.oh-daysign.oh-daysign-ev{background:#FF7777!important}.oh-daysign.oh-daysign-ev::after{border-top-color:#FF7777!important}
 /* ===== 남은 옛 스타일 페이지 정리 (연장·변경·주소·방문택배·백업 신청, 예약조회, 완료, 추천 등) ===== */
 /* 마지막 카드 아래 회색 띠(잘린 것처럼 보임) 제거 */
 #root .oh-page .animate-slide-in>.bg-white:last-child,#root .oh-page .animate-slide-in>div:last-child>.bg-white:last-child{border-bottom:0!important}
@@ -3320,8 +3333,39 @@ var renderBannerEasy = () => [sbSparkles([[10.8, .8, .55, .2], [20.3, 6.9, .5, 1
   alt: "",
   draggable: false
 })))];
+// [NEW] 2026-12-14 갤럭시 1+1 이벤트: 2일 대여해도 1일 요금, 3일=2일 요금, 4일=3일 요금 … (갤럭시만). 끝나면 false
+var GALAXY_1PLUS1_ENABLED = true;
+var GALAXY_1PLUS1_BANNER = false; // [NEW] 2026-12-14 1+1 홈 배너(A-1 달력)는 보류 — true로 바꾸면 맨 앞에 다시 나옴 (요금·뱃지는 GALAXY_1PLUS1_ENABLED)
 // [NEW] 2026-10-24 오늘의집 띠배너: 단색 배경 + 왼쪽 두 줄 문구 + 오른쪽 쿠폰/펭귄
 var renderOhBanner = (key, maxDiscount, phoneImg) => {
+  // [NEW] 2026-12-14 갤럭시 1+1 이벤트 배너 — 2일 빌려도 1일 요금 (금액 숫자 없음)
+  if (key === 'g11') return React.createElement("div", {
+    className: "ohb",
+    style: { background: '#E3EBFD' }
+  }, React.createElement("span", {
+    className: "ohb-circle"
+  }), React.createElement("div", {
+    className: "ohb-tx"
+  }, React.createElement("small", {
+    className: "ohb-nw ohb-g11"
+  }, React.createElement("em", null, "EVENT"), "갤럭시 1+1"), React.createElement("b", null, "2일 빌려도 ", React.createElement("em", {
+    className: "ohb-g11hl"
+  }, "1일 요금!"))), React.createElement("div", { // [CHANGED] 2026-12-14 시안 A-1: 달력 두 장 DAY 1(1일 요금) + DAY 2(1일 FREE 도장)
+    className: "g11cal",
+    "aria-hidden": true
+  }, React.createElement("div", {
+    className: "c c1"
+  }, React.createElement("span", {
+    className: "hd"
+  }, "DAY 1"), React.createElement("b", null, "1일"), React.createElement("small", null, "요금")), React.createElement("span", {
+    className: "plus"
+  }, React.createElement("i", null, "+")), React.createElement("div", {
+    className: "c c2 free"
+  }, React.createElement("span", {
+    className: "hd"
+  }, "DAY 2"), React.createElement("b", null, "1일"), React.createElement("span", {
+    className: "st"
+  }, "FREE"))));
   // [NEW] 2026-12-04 vivo X300 울트라 출시 배너 — 연두 배경 + 제품 사진 + 렌즈 알약 (가격 없음)
   if (key === 'vivo') return React.createElement("div", {
     className: "ohb",
@@ -3371,7 +3415,7 @@ var renderOhBanner = (key, maxDiscount, phoneImg) => {
     className: "ohb-circle"
   }), React.createElement("div", {
     className: "ohb-tx"
-  }, React.createElement("small", null, "세린캠 인기 패키지"), React.createElement("b", null, "1일 가격으로 반납일까지!")), React.createElement("div", {
+  }, React.createElement("small", null, "세린캠 인기 콘서트"), React.createElement("b", null, "보러 가는 공연 바로 예약!")), React.createElement("div", {
     className: "ohm ohm-tk",
     "aria-hidden": true
   }, React.createElement("span", {
@@ -3620,9 +3664,15 @@ var HomeBannerSlider = ({
   onVenue,
   onPackage,
   onPhone,
-  phoneImg
+  phoneImg,
+  onGalaxy
 }) => {
-  var slides = [onPhone && {
+  var slides = [GALAXY_1PLUS1_ENABLED && GALAXY_1PLUS1_BANNER && {
+    key: 'g11',
+    label: '갤럭시 1+1 이벤트 — 2일 빌려도 1일 요금, 예약하기',
+    onClick: onGalaxy || onBook,
+    render: () => renderOhBanner('g11')
+  }, onPhone && {
     key: 'vivo',
     label: '비보 X300 울트라 출시 — 모델 보기',
     onClick: onPhone,
@@ -3639,7 +3689,7 @@ var HomeBannerSlider = ({
     render: () => renderOhBanner('venue')
   }, {
     key: 'easy',
-    label: '세린캠 인기 패키지 — 1일 가격으로 반납일까지',
+    label: '세린캠 인기 콘서트 — 콘서트 보기',
     onClick: onPackage || onBook,
     render: () => renderOhBanner('easy')
   }].filter(Boolean);
@@ -5480,7 +5530,7 @@ var PhoneRentalApp = () => {
   // 반납일 = 공연일 다음 날부터 가장 빠른 평일(공휴일 제외) → getReturnDate(공연일, 'post')와 동일
   // [NEW] 팔로우 할인 포함 — 리뷰 7,000 + 계좌이체 1,000 + 팔로우(X·인스타 각 FOLLOW_DISCOUNT)
   var PACKAGE_DISCOUNT = 8000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0); // 팔로우 할인 숨김 중이면 8,000원
-  var PACKAGE_VENUE_FEE = 3000; // [CHANGED] 2026-11-17 2,000 → 3,000
+  var PACKAGE_VENUE_FEE = 4000; // [CHANGED] 2026-12-14 패키지 공연장 수령비도 일반과 같이 4,000 (11-17 3,000)
   var PACKAGE_REVIEW_DAYS = 5;
   // [NEW] 2026-12-10 비보 겨울 패키지 2종 — 택배·사무실 수령 → 12/28(월) 우체국택배 반납, 고정가(수령비·계좌이체 할인·200mm 렌즈 포함, 리뷰 할인 없음)
   // 2차 입고(12/12 20:00) 전에는 홈 카드에 '오픈 예정'만 표시(누르면 안내), 수령일이 지나면 그 카드는 자동으로 사라짐
@@ -5855,7 +5905,7 @@ var PhoneRentalApp = () => {
     var retOpts = [{
       m: 'post',
       title: '우체국택배 반납',
-      hot: '기본',
+      hot: '인기', // [CHANGED] 2026-12-14 기본 → 인기
       sub: ret ? `${pkgFmt(ret)} 오후 4시까지 접수` : '공연 후 가장 빠른 평일',
       price: '고객부담',
       off: isPostReturnHolidayBlocked() || isVivoReturnClosed('post')
@@ -5874,7 +5924,7 @@ var PhoneRentalApp = () => {
     var opts = [{
       m: 'venue',
       title: '공연장 수령',
-      hot: getPackageVenueFee(selectedPhone) < 4000 ? '패키지 할인' : null,
+      hot: '인기', // [CHANGED] 2026-12-14 패키지 할인 → 인기 (수령비 4,000 동일)
       sub: startDate ? `${pkgFmt(startDate)} 공연장 픽업` : '공연장 픽업',
       off: isVenuePickupBlocked,
       offMsg: '해당 일자 공연장 수령 마감',
@@ -6360,6 +6410,7 @@ var PhoneRentalApp = () => {
   // [NEW] 2026-12-03 기종 요금 공용 계산 — multiDayPrice가 있으면 2일 이상은 하루 요금 × 일수
   var getModelFee = (phone, n) => {
     n = Math.max(1, Number(n) || 1);
+    if (GALAXY_1PLUS1_ENABLED && phone && String(phone.id || '').charAt(0) === 'g') n = Math.max(1, n - 1); // [NEW] 2026-12-14 갤럭시 1+1: 하루 덜 받음 (2일=1일 요금, 3일=2일 요금)
     if (phone.longDayPrice && n >= (phone.longDays || 4)) return phone.longDayPrice * n;
     if (phone.multiDayPrice && n >= 2) return phone.multiDayPrice * n;
     return n <= 1 ? phone.basePrice : phone.basePrice + (n - 1) * phone.addPrice;
@@ -7702,6 +7753,7 @@ var PhoneRentalApp = () => {
     for (var d = 1; d <= 60; d++) {
       var origModelFee = getModelFee(origPhone, d);
       if (origModelFee > oldPrice) break;
+      if (d > 1 && origModelFee === getModelFee(origPhone, d - 1)) continue; // [NEW] 2026-12-14 갤럭시 1+1로 요금이 같으면 짧은 쪽으로
       days = d;
     }
     var origModelPrice = getModelFee(origPhone, days);
@@ -11330,7 +11382,6 @@ React.createElement("div", {
   };
   var renderOhPkgCards = pkgList => {
     // 공연 종류 아이콘 · 얌전한 파스텔 → 누르면 그 공연 안내 후 패키지 예약
-    var minPkg = Math.min.apply(null, [].concat(phones.galaxy, phones.iphone).map(getPackagePrice));
     var SOFT = {
       'fa-heart': ['#FBE9EE', '#E58AA3'],
       'fa-trophy': ['#F8F1DD', '#D2AE52']
@@ -11359,9 +11410,7 @@ React.createElement("div", {
         className: "d"
       }, formatConcertRange(c)), React.createElement("span", {
         className: "v"
-      }, c.venue || '공연장 수령'), React.createElement("p", {
-        className: "pr"
-      }, minPkg.toLocaleString(), "원~"));
+      }, c.venue || '공연장 수령')); // [CHANGED] 2026-12-14 인기 콘서트: 일정 밑 대여요금 표시 안 함
     });
   };
   // [NEW] 2026-12-10 비보 겨울 패키지 카드 (홈 '세린캠 인기 패키지' 맨 앞 · 패키지 전체 보기) — 12/12 20:00 전에는 오픈 예정
@@ -11388,9 +11437,7 @@ React.createElement("div", {
     }, `${pkgFmt(x._start)} ~ ${pkgFmt(ret)}`), React.createElement("span", {
       className: "v",
       style: { whiteSpace: 'normal', wordBreak: 'keep-all' } // [CHANGED] 2026-12-10 설명 문구 변경 (두 줄까지 보이게)
-    }, "원하는 수령 및 반납"), React.createElement("p", {
-      className: "pr"
-    }, getVivoPkgMin(x).toLocaleString(), "원~")); // [CHANGED] 2026-12-10 최대 할인가
+    }, "원하는 수령 및 반납")); // [CHANGED] 2026-12-14 요금 표시 안 함
   });
   var renderOhDeal = () => {
     // [NEW] 2026-10-24 인기공연 패키지: 패키지 공연을 한 장씩 → 누르면 그 공연 패키지 예약
@@ -11414,7 +11461,7 @@ React.createElement("div", {
     }, restockLine) : null;
     return React.createElement("div", {
       className: "oh-sec"
-    }, restockLine, renderOhHead("세린캠 인기 패키지", React.createElement("button", {
+    }, restockLine, renderOhHead("세린캠 인기 콘서트", React.createElement("button", {
       onClick: () => setShowNoConcertModal(true),
       className: "text-[13px] font-semibold",
       style: { color: '#13A8DE', whiteSpace: 'nowrap' }
@@ -11426,7 +11473,7 @@ React.createElement("div", {
     }, renderOhVivoPkgCards(), renderOhPkgCards(pkgList)), React.createElement("button", {
       onClick: goOhPackageList,
       className: "oh-gbtn"
-    }, "패키지 공연 전체 보기"));
+    }, "인기 콘서트 전체 보기"));
   };
   // [NEW] 2026-10-31 '패키지 공연 전체 보기' 페이지 (예전 팝업 대신): 지금 예약 가능한 패키지 공연을 2열 카드로 모두
   var renderOhPackageListPage = () => {
@@ -11434,17 +11481,17 @@ React.createElement("div", {
     var vivoPkgN = getVivoPkgList().length; // [NEW] 2026-12-10 비보 겨울 패키지
     return React.createElement("div", {
       className: "animate-slide-in pb-10"
-    }, ohPageHead("세린캠 인기 패키지"), React.createElement("p", {
+    }, ohPageHead("세린캠 인기 콘서트"), React.createElement("p", {
       className: "oh-pkl-sub"
     }, "공연장·택배·사무실 중 편한 방법으로 받아 가세요"), pkgList.length + vivoPkgN ? React.createElement(React.Fragment, null, React.createElement("p", {
       className: "oh-pkl-cnt"
-    }, "예약 가능한 패키지 ", React.createElement("b", null, pkgList.length + vivoPkgN), "개"), React.createElement("div", {
+    }, "예약 가능한 콘서트 ", React.createElement("b", null, pkgList.length + vivoPkgN), "개"), React.createElement("div", {
       className: "oh-pkgrid"
     }, renderOhVivoPkgCards(), renderOhPkgCards(pkgList))) : React.createElement("div", {
       className: "oh-pkl-empty"
     }, React.createElement("i", {
       className: "fa-solid fa-microphone-lines"
-    }), React.createElement("p", null, "지금 예약 가능한 패키지 공연이 없어요")), React.createElement("button", {
+    }), React.createElement("p", null, "지금 예약 가능한 콘서트가 없어요")), React.createElement("button", {
       onClick: () => setShowNoConcertModal(true),
       className: "oh-pkl-more"
     }, React.createElement("span", null, "찾는 공연이 없나요?"), React.createElement("b", null, "원하는 공연도 예약할 수 있어요 ›")));
@@ -15913,6 +15960,7 @@ React.createElement("div", {
     onBook: () => handleRentalStart(),
     onVenue: () => { setViewMode('venuePickup'); updateURLForNav('venue-pickup'); },
     onPackage: goOhPackageList,
+    onGalaxy: () => { handleRentalStart(); setActiveTab('galaxy'); }, // [NEW] 2026-12-14 갤럭시 1+1 배너 → 예약하기(갤럭시 탭)
     // [NEW] 2026-12-04 300U 출시 배너 → 300U 상세 팝업
     phoneImg: PHONE_SPECS.v300u && PHONE_SPECS.v300u.image,
     onPhone: (() => {
@@ -16158,13 +16206,15 @@ React.createElement("div", {
     className: `flex-1 py-3.5 rounded-xl border-2 transition-all flex flex-col items-center justify-center ${usageDays === opt ? 'border-blue-400 bg-blue-50 shadow-sm' : 'border-white bg-white hover:border-blue-200 hover:bg-blue-50 shadow-sm'}`
   }, (opt === '2' || opt === '3') && React.createElement("span", {
     // [NEW] 2026-11-17 팻말: 1일 요금×일수 대비 최대 할인율 (기종을 고르면 그 기종, 아니면 현재 탭 기종 중 최대)
-    className: "oh-daysign"
-  }, "최대 ", (() => {
+    // [CHANGED] 2026-12-14 갤럭시 탭(또는 갤럭시 선택)의 2일 위는 '1+1 EVENT' (인기 뱃지 색 #FF7777), 3일 위는 그대로 '최대 N% 할인'
+    className: "oh-daysign" + (opt === '2' && GALAXY_1PLUS1_ENABLED && (selectedPhone ? String(selectedPhone.id || '').charAt(0) === 'g' : activeTab === 'galaxy') ? " oh-daysign-ev" : "")
+  }, (() => {
     var n = Number(opt);
+    if (n === 2 && GALAXY_1PLUS1_ENABLED && (selectedPhone ? String(selectedPhone.id || '').charAt(0) === 'g' : activeTab === 'galaxy')) return '1+1 EVENT';
     var list = selectedPhone ? [selectedPhone] : (phones[activeTab] || []);
     if (!list.length) list = [].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []);
-    return Math.max(0, ...list.map(p => Math.floor((1 - getModelFee(p, n) / (p.basePrice * n)) * 100)));
-  })(), "% 할인"), React.createElement("span", {
+    return '최대 ' + Math.max(0, ...list.map(p => Math.floor((1 - getModelFee(p, n) / (p.basePrice * n)) * 100))) + '% 할인';
+  })()), React.createElement("span", {
     className: `font-bold text-sm whitespace-nowrap ${usageDays === opt ? 'text-blue-600' : 'text-gray-700'}`
   }, opt === 'direct' ? t('directSelect') : `${opt}일`))))), React.createElement("div", {
     className: `transition-all duration-500 ${!usageDays ? 'opacity-40 grayscale-[30%]' : 'opacity-100'}`
@@ -18423,7 +18473,7 @@ React.createElement("div", {
     className: "font-bold text-rose-500 mb-1.5 text-sm"
   }, "제15조 (콘서트 패키지 특약) 🎁"), React.createElement("ul", {
     className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "콘서트 패키지는 홈페이지 '다가오는 공연'에 등록된 공연에만 적용되며, ", React.createElement("strong", null, "한정 수량"), "으로 진행됩니다."), React.createElement("li", null, "요금은 1일 요금에 공연장 수령비 3,000원을 더하고 계좌이체 할인 1,000원을 뺀 금액이며, 리뷰 할인(최대 7,000원)은 일반 예약과 같이 선택할 수 있습니다. 결제는 계좌이체로만 가능합니다."), React.createElement("li", null, "수령은 ", React.createElement("strong", null, "공연장 수령"), ", 반납은 ", React.createElement("strong", null, "우체국 택배 반납"), "이 기본이며 ", React.createElement("strong", null, "사무실 반납"), "도 선택할 수 있습니다. 일정명은 공연명으로 지정됩니다. 단, 공연장 수령 인원이 미달되면 택배 수령으로 변경될 수 있습니다."), React.createElement("li", null, "반납일은 우체국 택배 반납 시 마지막 공연일 다음 날부터 가장 빠른 평일(공휴일 제외), 사무실 반납 시 마지막 공연일 다음 날로 자동 설정됩니다."), React.createElement("li", null, React.createElement("span", {
+  }, React.createElement("li", null, "콘서트 패키지는 홈페이지 '다가오는 공연'에 등록된 공연에만 적용되며, ", React.createElement("strong", null, "한정 수량"), "으로 진행됩니다."), React.createElement("li", null, "요금은 1일 요금에 공연장 수령비 4,000원을 더하고 계좌이체 할인 1,000원을 뺀 금액이며, 리뷰 할인(최대 7,000원)은 일반 예약과 같이 선택할 수 있습니다. 결제는 계좌이체로만 가능합니다."), React.createElement("li", null, "수령은 ", React.createElement("strong", null, "공연장 수령"), ", 반납은 ", React.createElement("strong", null, "우체국 택배 반납"), "이 기본이며 ", React.createElement("strong", null, "사무실 반납"), "도 선택할 수 있습니다. 일정명은 공연명으로 지정됩니다. 단, 공연장 수령 인원이 미달되면 택배 수령으로 변경될 수 있습니다."), React.createElement("li", null, "반납일은 우체국 택배 반납 시 마지막 공연일 다음 날부터 가장 빠른 평일(공휴일 제외), 사무실 반납 시 마지막 공연일 다음 날로 자동 설정됩니다."), React.createElement("li", null, React.createElement("span", {
     className: "text-red-500 font-bold"
   }, "예약확정 안내를 받은 후에는 취소·환불이 불가합니다.")), React.createElement("li", null, "리뷰 할인을 선택한 경우 반납일로부터 5일 이내에 해당 리뷰를 작성해야 하며, 기한 내 미작성 시 할인받은 금액을 반환해야 합니다."), React.createElement("li", null, "우체국 방문이 어려운 경우 반납일 전날 22시까지 홈페이지에서 방문택배를 신청할 수 있습니다."), React.createElement("li", null, "그 밖의 사항은 이 약관의 일반 규정을 따릅니다."))), React.createElement("div", {
     id: "terms-t15"
