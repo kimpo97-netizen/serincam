@@ -3335,7 +3335,11 @@ var renderBannerEasy = () => [sbSparkles([[10.8, .8, .55, .2], [20.3, 6.9, .5, 1
 })))];
 // [NEW] 2026-12-14 갤럭시 1+1 이벤트: 2일 대여해도 1일 요금, 3일=2일 요금, 4일=3일 요금 … (갤럭시만). 끝나면 false
 var GALAXY_1PLUS1_ENABLED = true;
-var GALAXY_1PLUS1_BANNER = false; // [NEW] 2026-12-14 1+1 홈 배너(A-1 달력)는 보류 — true로 바꾸면 맨 앞에 다시 나옴 (요금·뱃지는 GALAXY_1PLUS1_ENABLED)
+var GALAXY_1PLUS1_BANNER = false;
+// [NEW] 2026-12-14 홈 '세린캠 인기 콘서트' 부제목 (시안 후보 2) — 이벤트 끝나면(GALAXY_1PLUS1_ENABLED=false) 원래 문구로
+var OH_G11_SUB = React.createElement(React.Fragment, null, React.createElement("b", {
+  style: { color: '#FF5A5A', fontWeight: 800 }
+}, "한정수량 갤럭시 1+1"), " · 하루 더 무료로 빌려 가세요"); // [NEW] 2026-12-14 1+1 홈 배너(A-1 달력)는 보류 — true로 바꾸면 맨 앞에 다시 나옴 (요금·뱃지는 GALAXY_1PLUS1_ENABLED)
 // [NEW] 2026-10-24 오늘의집 띠배너: 단색 배경 + 왼쪽 두 줄 문구 + 오른쪽 쿠폰/펭귄
 var renderOhBanner = (key, maxDiscount, phoneImg) => {
   // [NEW] 2026-12-14 갤럭시 1+1 이벤트 배너 — 2일 빌려도 1일 요금 (금액 숫자 없음)
@@ -11468,7 +11472,7 @@ React.createElement("div", {
     }, "찾는 공연이 없나요? ›"), goOhPackageList), React.createElement("p", {
       className: "text-[13px]",
       style: { color: '#828C94', margin: '-8px 0 12px' }
-    }, "공연장·택배·사무실 중 편한 방법으로 받아 가세요"), React.createElement("div", {
+    }, GALAXY_1PLUS1_ENABLED ? OH_G11_SUB : "공연장·택배·사무실 중 편한 방법으로 받아 가세요"), React.createElement("div", {
       className: "oh-pkrow"
     }, renderOhVivoPkgCards(), renderOhPkgCards(pkgList)), React.createElement("button", {
       onClick: goOhPackageList,
@@ -11483,7 +11487,7 @@ React.createElement("div", {
       className: "animate-slide-in pb-10"
     }, ohPageHead("세린캠 인기 콘서트"), React.createElement("p", {
       className: "oh-pkl-sub"
-    }, "공연장·택배·사무실 중 편한 방법으로 받아 가세요"), pkgList.length + vivoPkgN ? React.createElement(React.Fragment, null, React.createElement("p", {
+    }, GALAXY_1PLUS1_ENABLED ? OH_G11_SUB : "공연장·택배·사무실 중 편한 방법으로 받아 가세요"), pkgList.length + vivoPkgN ? React.createElement(React.Fragment, null, React.createElement("p", {
       className: "oh-pkl-cnt"
     }, "예약 가능한 콘서트 ", React.createElement("b", null, pkgList.length + vivoPkgN), "개"), React.createElement("div", {
       className: "oh-pkgrid"
