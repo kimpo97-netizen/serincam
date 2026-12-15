@@ -3823,6 +3823,7 @@ var PhoneRentalApp = () => {
   var PAGE_PARAM_MAP = {
     mypage: { activeNav: 'my', viewMode: 'myPage' },
     privacy: { activeNav: 'home', viewMode: 'privacyPage' }, // [NEW] 개인정보처리방침 전용 페이지
+    terms: { activeNav: 'home', viewMode: 'termsPage' }, // [NEW] 2026-12-15 이용약관 전용 페이지 (카카오 간편가입 약관 URL)
     lookup: { activeNav: 'mypage', viewMode: 'lookup' },
     qna: { activeNav: 'qna', viewMode: 'qna' },
     faq: { activeNav: 'qna', viewMode: 'qna' },
@@ -4365,7 +4366,8 @@ var PhoneRentalApp = () => {
   var scrollTermsTo = (e, id) => {
     var box = e.currentTarget.closest('.terms-scroll');
     var el = document.getElementById(id);
-    if (box && el) box.scrollTo({ top: el.offsetTop - box.offsetTop - 8, behavior: 'smooth' });
+    if (box && el && /auto|scroll/.test(getComputedStyle(box).overflowY)) box.scrollTo({ top: el.offsetTop - box.offsetTop - 8, behavior: 'smooth' });
+    else if (el) { el.style.scrollMarginTop = '84px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } // [NEW] 2026-12-15 약관 페이지에선 화면 스크롤
   };
   var [showPrivacy, setShowPrivacy] = useState(false);
   var [showDeliveryInfo, setShowDeliveryInfo] = useState(false);
@@ -8497,7 +8499,7 @@ var PhoneRentalApp = () => {
   };
   // [NEW] 2026-10-23 카카오 동의항목 승인. 로그인할 때는 이름·전화번호만 요청하고,
   // 배송지는 '이용 중 동의' 항목이라 택배 수령 고객이 [카카오 배송지 불러오기]를 누를 때만 추가로 요청한다.
-  var KAKAO_SCOPES = 'name phone_number';
+  var KAKAO_SCOPES = 'name phone_number plusfriends'; // [CHANGED] 2026-12-15 plusfriends 추가 → 카카오 로그인 동의 화면에 '세린 채널 추가' 표시 (대표 채널 세린 _kiQkG)
   var KAKAO_SHIPPING_SCOPE = 'shipping_address';
   // [NEW] 예약 도중 카카오 인증: 카카오에 다녀와도 고른 날짜·기종·옵션·입력값이 그대로 남도록 잠깐 저장했다가 되살림
   var BOOKING_RESUME_KEY = 'serincam-booking-resume';
@@ -13414,6 +13416,420 @@ React.createElement("div", {
     className: "text-[10px] text-gray-400 pt-2 border-t border-gray-100"
   }, "※ 귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으나, 거부 시 렌탈 서비스 이용이 제한될 수 있습니다."));
   // [NEW] 개인정보처리방침 전용 페이지 (serincam.com/?page=privacy) — 카카오 심사 등에 처리방침 주소로 안내
+  // [NEW] 2026-12-15 이용약관 본문 — 팝업과 전용 페이지(?page=terms, 카카오 간편가입 약관 URL)에서 같이 사용
+  var renderTermsContent = () => React.createElement(React.Fragment, null, React.createElement("div", {
+    className: "flex gap-1.5 overflow-x-auto no-scrollbar"
+  }, React.createElement("button", {
+    type: "button",
+    onClick: e => scrollTermsTo(e, "terms-t4"),
+    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-500"
+  }, "💰 요금"), React.createElement("button", {
+    type: "button",
+    onClick: e => scrollTermsTo(e, "terms-t8"),
+    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-500"
+  }, "↩️ 환불"), React.createElement("button", {
+    type: "button",
+    onClick: e => scrollTermsTo(e, "terms-t6"),
+    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-500"
+  }, "🛠 파손·배상"), React.createElement("button", {
+    type: "button",
+    onClick: e => scrollTermsTo(e, "terms-t9"),
+    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-500"
+  }, "⏰ 반납·연체"), React.createElement("button", {
+    type: "button",
+    onClick: e => scrollTermsTo(e, "terms-t11"),
+    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-600"
+  }, "📱 데이터")), React.createElement("div", {
+    id: "terms-t1"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제1조 (목적 및 정의)"), React.createElement("p", {
+    className: "mb-2"
+  }, "본 약관은 세린캠(이하 \"회사\")이 제공하는 스마트폰 렌탈 서비스 및 부가서비스의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정합니다."), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, React.createElement("strong", null, "이용자:"), " 홈페이지/카카오톡 채널을 통해 서비스를 신청한 고객"), React.createElement("li", null, React.createElement("strong", null, "렌탈 기기:"), " 회사가 대여하는 스마트폰(갤럭시·아이폰 등) 및 부속품(충전기, 보조배터리 등)"), React.createElement("li", null, React.createElement("strong", null, "대여기간:"), " 예약 시 선택한 실제 사용 시작일부터 마지막 사용일까지"), React.createElement("li", null, React.createElement("strong", null, "반납일:"), " 마지막 사용일의 다음 날 (당일 반납은 마지막 사용일 당일, 택배 반납일이 공휴일이면 다음 영업일)"), React.createElement("li", null, React.createElement("strong", null, "부가서비스:"), " 대여연장, 모델·주소 변경, 데이터 백업 대행, 방문택배 신청 등"), React.createElement("li", null, React.createElement("strong", null, "파손 보장 옵션:"), " 파손 시 이용자 부담 비율을 낮춰주는 회사 자체 보장 상품 (보험상품 아님)"))), React.createElement("div", {
+    id: "terms-t2"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제2조 (계약의 성립 및 결제)"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "약관 동의 후 예약을 신청하고 결제를 완료한 때 계약이 성립됩니다."), React.createElement("li", null, "결제는 계좌이체 또는 네이버 스토어 결제(카드·네이버페이 등)로 할 수 있습니다."), React.createElement("li", null, React.createElement("span", {
+    className: "text-red-500 font-bold"
+  }, "예약 신청 후 1시간 이내"), " 미결제 시 예약이 자동 취소될 수 있습니다."), React.createElement("li", null, "대여연장·백업 대행 등 부가서비스는 ", React.createElement("span", {
+    className: "text-red-500 font-bold"
+  }, "신청 후 30분 이내"), " 미입금 시 취소되거나 반영되지 않을 수 있습니다."), React.createElement("li", null, "본인 확인을 위해 신분증 사본을 요청할 수 있으며, 개인정보처리방침에 따라 관리됩니다."), React.createElement("li", null, "허위 예약이나 미결제 예약을 반복하면 서비스 이용이 제한될 수 있습니다."))), React.createElement("div", {
+    id: "terms-t3"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제3조 (미성년자의 이용)"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "만 19세 미만 이용자도 ", React.createElement("strong", null, "보호자(법정대리인) 동의 없이"), " 이용할 수 있습니다."), React.createElement("li", null, "미성년자 이용 시에도 본 약관의 대여기간·책임 및 배상·취소 및 환불 규정이 성인과 동일하게 적용됩니다."))), React.createElement("div", {
+    id: "terms-t4"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제4조 (대여요금 및 부가요금)"), React.createElement("p", {
+    className: "mb-2 text-[11px]"
+  }, "기기별 기본요금(1일)에 추가 일수 요금을 더해 계산하며, 선택한 방법·옵션에 따라 아래 요금이 추가됩니다."), React.createElement("table", {
+    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
+  }, React.createElement("thead", {
+    className: "bg-gray-100 font-bold text-gray-700"
+  }, React.createElement("tr", null, React.createElement("th", {
+    className: "p-1 border-r border-gray-200"
+  }, "항목"), React.createElement("th", {
+    className: "p-1"
+  }, "요금"))), React.createElement("tbody", null, React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "택배 · 공연장 수령"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "4,000원")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "퀵 수령"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "거리 비례 실비")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "사무실 수령 · 반납"), React.createElement("td", {
+    className: "p-1 font-bold text-blue-500"
+  }, "무료")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "우체국 택배 반납"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "택배비 고객 부담")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "당일 반납 (공연 종료 후)"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "5,000원")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "공연장 반납 (반납일)"), React.createElement("td", {
+    className: "p-1 font-bold text-blue-500"
+  }, "무료")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "파손 보장 옵션"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "3,000원 / 5,000원 (비보 10,000원 / 15,000원)")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "보조배터리"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "개당 3,000원")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "데이터 백업 대행"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "10,000원")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "대여연장 (1일)"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "갤럭시 15,000원", React.createElement("br", null), "아이폰 20,000원", React.createElement("br", null), "vivo 50,000원")))), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인(1,000원)"), "은 선착순 이벤트로 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "리뷰 할인"), "은 리뷰 작성을 조건으로 미리 적용되며, 반납일로부터 7일 이내 미작성 시 할인 금액을 청구할 수 있습니다. (콘서트 패키지는 제15조에 따릅니다.)"), React.createElement("li", null, React.createElement("strong", null, "팔로우 할인(X·인스타그램 각 " + FOLLOW_DISCOUNT.toLocaleString() + "원)"), "은 세린캠 공식 계정 팔로우를 조건으로 적용되며, 예약 확정 전 팔로우 여부를 확인합니다. 반납일 전에 팔로우를 취소한 경우 할인 금액을 청구할 수 있습니다."),React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("p", {
+    className: "text-[10px] text-gray-400 mt-1"
+  }, "* 요금은 변경될 수 있으며, 예약 시점에 홈페이지에 게시된 금액을 적용합니다.")), React.createElement("div", {
+    id: "terms-t5"
+  }, React.createElement("h4", {
+    className: "font-bold text-red-500 mb-1.5 text-sm"
+  }, "제5조 (대여기간의 준수) 🚨"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "대여기간은 ", React.createElement("strong", null, "실제 사용할 날짜"), " 기준으로 선택해야 합니다."), React.createElement("li", null, "대여 시작일 전에 받은 기기는 시작일 전에 사용할 수 없으며, 반납일 이후에도 사용할 수 없습니다. ", React.createElement("span", {
+    className: "text-blue-500 font-bold"
+  }, "(촬영본 백업은 괜찮아요)")), React.createElement("li", null, "일정이 늘어난 경우 사용 전에 대여연장을 신청해주세요.")), React.createElement("div", {
+    className: "bg-red-50 p-2.5 rounded-lg border border-red-100 mt-2"
+  }, React.createElement("p", {
+    className: "font-bold text-red-600 text-[11px] mb-1"
+  }, "📸 대여기간 외 사용 시"), React.createElement("p", {
+    className: "text-[11px] text-red-500 leading-snug"
+  }, "촬영 기록 등 사용 흔적 확인 시 계약 위반으로, 추가 사용 1일당 해당 기기 ", React.createElement("strong", null, "1일 대여요금의 2배"), "를 청구할 수 있습니다."))), React.createElement("div", {
+    id: "terms-t6"
+  }, React.createElement("h4", {
+    className: "font-bold text-red-500 mb-1.5 text-sm"
+  }, "제6조 (파손 보장 옵션)"), React.createElement("p", {
+    className: "mb-2 text-[11px]"
+  }, "예약 시 아래 옵션 중 하나를 선택하며, 파손 시 수리비의 일부만 부담합니다."), React.createElement("table", {
+    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
+  }, React.createElement("thead", {
+    className: "bg-gray-100 font-bold text-gray-700"
+  }, React.createElement("tr", null, React.createElement("th", {
+    className: "p-1 border-r border-gray-200"
+  }, "옵션"), React.createElement("th", {
+    className: "p-1 border-r border-gray-200"
+  }, "요금"), React.createElement("th", {
+    className: "p-1"
+  }, "파손 시 부담"))), React.createElement("tbody", null, React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "미가입"), React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "0원"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "수리비 100%")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "베이직"), React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "3,000원 (비보 10,000원)"), React.createElement("td", {
+    className: "p-1 font-bold text-blue-500"
+  }, "수리비 50%")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "프리미엄"), React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "5,000원 (비보 15,000원)"), React.createElement("td", {
+    className: "p-1 font-bold text-blue-500"
+  }, "수리비 30%")))), React.createElement("div", {
+    className: "bg-gray-100 p-2 rounded-lg text-[10px] text-gray-500"
+  }, React.createElement("p", {
+    className: "font-bold text-gray-600 mb-1"
+  }, "⚠️ 보장 제외"), " 분실 · 도난 · 침수 · 고의 또는 중대한 과실로 인한 파손은 옵션이 적용되지 않으며 제7조에 따라 배상합니다. 파손 보장 옵션은 회사 자체 상품으로 보험상품이 아닙니다.")), React.createElement("div", {
+    id: "terms-t7"
+  }, React.createElement("h4", {
+    className: "font-bold text-red-500 mb-1.5 text-sm flex items-center gap-1"
+  }, "제7조 (책임 및 배상) 🚨"), React.createElement("div", {
+    className: "bg-red-50 p-2.5 rounded-lg border border-red-100 mb-2"
+  }, React.createElement("p", {
+    className: "font-bold text-red-600 text-[11px] mb-1"
+  }, "🛠 파손 발생 시"), React.createElement("p", {
+    className: "text-[11px] text-red-500 leading-snug"
+  }, "제조사 공식 서비스센터 수리비 × 보장 옵션 부담 비율", React.createElement("br", null), "+ 휴업손해 (수리 기간 1일당 1일 대여요금, 최대 7일)", React.createElement("br", null), "※ 비보는 아래 비보 배상 기준을 따릅니다.")), React.createElement("p", {
+    className: "font-bold text-gray-700 mb-1 text-[11px]"
+  }, "💸 분실 · 도난 · 침수 (수리 불가) 시"), React.createElement("table", {
+    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
+  }, React.createElement("thead", {
+    className: "bg-gray-100 font-bold text-gray-700"
+  }, React.createElement("tr", null, React.createElement("th", {
+    className: "p-1 border-r border-gray-200"
+  }, "구분"), React.createElement("th", {
+    className: "p-1"
+  }, "배상금액"))), React.createElement("tbody", null, React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "출고 후 4개월 이내"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "출고가의 100%")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "출고 후 4개월 이후"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "출고가의 80%")))), /* [NEW] 2026-12-12 비보(vivo X300 울트라) 전용 정액 배상 기준 */ React.createElement("div", {
+    className: "bg-blue-50 p-2.5 rounded-lg border border-blue-100 mb-2"
+  }, React.createElement("p", {
+    className: "font-bold text-blue-600 text-[11px] mb-1.5"
+  }, "📷 비보(vivo X300 울트라) 배상 기준"), React.createElement("table", {
+    className: "w-full text-center text-[10px] border border-blue-100 bg-white mb-1.5"
+  }, React.createElement("thead", {
+    className: "bg-blue-100/60 font-bold text-gray-700"
+  }, React.createElement("tr", null, React.createElement("th", { className: "p-1 border-r border-blue-100" }, "항목"), React.createElement("th", { className: "p-1 border-r border-blue-100" }, "분실·도난·침수·수리 불가"), React.createElement("th", { className: "p-1" }, "파손"))), React.createElement("tbody", null, React.createElement("tr", { className: "border-t border-gray-200" }, React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold text-gray-700" }, "본체"), React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold" }, "2,000,000원"), React.createElement("td", { className: "p-1 font-bold" }, "600,000원")), React.createElement("tr", { className: "border-t border-gray-200" }, React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold text-gray-700" }, "200mm 렌즈"), React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold" }, "400,000원"), React.createElement("td", { className: "p-1 font-bold" }, "400,000원")), React.createElement("tr", { className: "border-t border-gray-200" }, React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold text-gray-700" }, "400mm 렌즈"), React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold" }, "750,000원"), React.createElement("td", { className: "p-1 font-bold" }, "750,000원")))), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-0.5 text-[10px] text-gray-600 leading-snug"
+  }, React.createElement("li", null, "비보는 국내 공식 서비스센터가 없어 수리비·출고가 대신 위 금액으로 배상합니다."), React.createElement("li", null, "본체 파손은 보장 옵션 부담 비율이 적용됩니다. (미가입 60만원 · 베이직 30만원 · 프리미엄 18만원)"), React.createElement("li", null, "분실·도난·침수·수리 불가, 렌즈 분실·파손은 보장 옵션이 적용되지 않습니다."), React.createElement("li", null, "본체 파손 시 휴업손해(수리 기간 1일당 1일 대여요금, 최대 7일)가 함께 청구됩니다."))), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500 mb-2"
+  }, React.createElement("li", null, "부속품(충전기, 보조배터리 등) 분실·파손 시 해당 부속품 정가를 배상합니다.")), React.createElement("div", {
+    className: "bg-gray-100 p-2 rounded-lg text-[10px] text-gray-500"
+  }, React.createElement("p", {
+    className: "font-bold text-gray-600 mb-1"
+  }, "⚠️ 보조배터리 및 부속품 사용 주의"), " 기기 손상, 화재 등 부속품 사용 중 발생한 사고의 책임은 이용자에게 있습니다. (단, 수령 24시간 내 초기 불량은 교환/환불 가능)")), React.createElement("div", {
+    id: "terms-t8"
+  }, React.createElement("h4", {
+    className: "font-bold text-blue-500 mb-1.5 text-sm"
+  }, "제8조 (취소 및 환불 규정)"), React.createElement("p", {
+    className: "mb-2 text-[11px]"
+  }, "100% 예약제로 운영되어 아래 위약금이 발생합니다."), React.createElement("table", {
+    className: "w-full text-center text-[10px] border border-gray-200"
+  }, React.createElement("thead", {
+    className: "bg-gray-100 font-bold text-gray-700"
+  }, React.createElement("tr", null, React.createElement("th", {
+    className: "p-1 border-r border-gray-200"
+  }, "신청 시점"), React.createElement("th", {
+    className: "p-1"
+  }, "환불금액"))), React.createElement("tbody", null, React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "결제 24시간 이내"), React.createElement("td", {
+    className: "p-1 font-bold text-blue-500"
+  }, "100% 환불")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "결제 24시간 이후"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "위약금 1만원 차감")), React.createElement("tr", {
+    className: "border-t border-gray-200 bg-red-50 text-red-600"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-red-100 font-bold"
+  }, "대여일 2일 전 ~"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "환불 불가 (0%)")))), React.createElement("p", {
+    className: "text-[10px] text-gray-400 mt-1"
+  }, "* 대여일 2일 전부터 · 택배 발송 후 · 당일 예약은 결제 24시간 이내라도 환불 불가"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500 mt-2"
+  }, React.createElement("li", null, "계좌이체는 입력하신 계좌로, 네이버 스토어 결제는 결제 취소로 환불되며 ", React.createElement("strong", null, "영업일 기준 3~5일"), " 소요됩니다."), React.createElement("li", null, "회사 사정으로 대여가 어려운 경우 전액 환불합니다."), React.createElement("li", null, "수령 방법 변경 안내에 동의하지 않으시면 전액 환불 후 해지합니다."), React.createElement("li", null, "콘서트 패키지는 예약확정 안내 후 취소·환불이 불가합니다. (제15조)"))), React.createElement("div", {
+    id: "terms-t9"
+  }, React.createElement("h4", {
+    className: "font-bold text-red-500 mb-1.5 text-sm"
+  }, "제9조 (반납 및 연체 규정)"), React.createElement("table", {
+    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
+  }, React.createElement("thead", {
+    className: "bg-gray-100 font-bold text-gray-700"
+  }, React.createElement("tr", null, React.createElement("th", {
+    className: "p-1 border-r border-gray-200"
+  }, "반납 방법"), React.createElement("th", {
+    className: "p-1"
+  }, "반납 기한"))), React.createElement("tbody", null, React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "우체국 창구 접수"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "반납일 오후 4시 전")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "우체국 방문택배"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "반납일 전날 22시까지 신청")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "사무실 반납"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "반납일 오전 10시까지")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "당일 반납"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "공연 종료 후 30분 이내")), React.createElement("tr", {
+    className: "border-t border-gray-200"
+  }, React.createElement("td", {
+    className: "p-1 border-r border-gray-200"
+  }, "공연장 반납"), React.createElement("td", {
+    className: "p-1 font-bold"
+  }, "공연 시작 2~3시간 전")))), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500 mb-2"
+  }, React.createElement("li", null, "택배 반납은 ", React.createElement("strong", null, "우체국 택배만"), " 가능하며, 협의 없이 타 택배사를 이용해 생긴 지연·파손·분실은 이용자가 책임집니다."), React.createElement("li", null, "회사는 반납 기기 수령 후 3일 이내에 파손·누락을 알려드리며, 이 기간 안에 연락이 없으면 정상 반납으로 처리됩니다.")), React.createElement("p", {
+    className: "mb-2 text-[11px]"
+  }, "당사와 협의 없이 무단으로 반납이 지연되는 경우 연체로 간주합니다."), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-600 font-bold"
+  }, React.createElement("li", null, "연체료: 1일당 50,000원 부과"), React.createElement("li", null, "고지 후 6시간 내 미납 시 법적 조치 진행")), React.createElement("div", {
+    className: "bg-gray-50 p-2 mt-2 rounded text-[10px] text-gray-500"
+  }, "* 택배: 마감시간 이후 접수 / 방문택배 미수거 포함", React.createElement("br", null), "* 현장: 약속 시간 30분 이상 초과 시")), React.createElement("div", {
+    id: "terms-t10"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제10조 (대여연장 및 예약 변경)"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, React.createElement("strong", null, "대여연장"), "은 다음 예약 일정이 비어 있을 때만 가능하며, 신청 후 30분 이내 입금해야 반영됩니다."), React.createElement("li", null, React.createElement("strong", null, "대여모델 변경 · 배송지 주소 변경"), "은 대여 시작일 전까지만 신청할 수 있습니다."), React.createElement("li", null, "모델 변경으로 요금이 달라지면 차액을 추가 결제하거나 환불합니다."), React.createElement("li", null, "변경 신청은 회사가 확인 후 안내한 때에 반영됩니다."))), React.createElement("div", {
+    id: "terms-t11"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제11조 (데이터 및 계정 관리) 📱"), React.createElement("div", {
+    className: "bg-red-50 p-2.5 rounded-lg border border-red-100 mb-2"
+  }, React.createElement("p", {
+    className: "font-bold text-red-600 text-[11px] mb-1"
+  }, "🔐 반납 전 꼭 해주세요"), React.createElement("p", {
+    className: "text-[11px] text-red-500 leading-snug"
+  }, "① 사진·영상 백업  ② 모든 계정 로그아웃", React.createElement("br", null), "반납된 기기는 개인정보 보호를 위해 초기화되며, ", React.createElement("strong", null, "초기화된 데이터는 복구할 수 없습니다."))), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "데이터 백업은 이용자의 책임이며, 백업하지 않아 생긴 데이터 손실은 회사가 책임지지 않습니다."), React.createElement("li", null, "로그아웃하지 않아 생긴 계정 도용·개인정보 노출 피해는 회사가 책임지지 않습니다."), React.createElement("li", null, "본인 계정으로 설치한 앱과 앱 내 결제는 이용자의 책임입니다."), React.createElement("li", null, "단, 회사의 고의 또는 과실로 데이터가 손실된 경우에는 회사가 책임집니다.")), React.createElement("div", {
+    className: "bg-gray-50 p-2 mt-2 rounded text-[10px] text-gray-500"
+  }, React.createElement("p", {
+    className: "font-bold text-gray-600 mb-1"
+  }, "☁️ 데이터 백업 대행 이용 시"), " 네이버 마이박스로 진행되며, 대여폰에 마이박스 로그인과 충분한 용량 확보가 필요합니다. 백업 완료 4시간 뒤 대여폰은 자동 초기화되며 마이박스 데이터는 유지됩니다. 용량 미확보로 5시간 이상 지연 시 연장 비용이 추가됩니다.")), React.createElement("div", {
+    id: "terms-t12"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제12조 (이용자의 의무)"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "공연장 촬영 규정과 저작권·초상권 등 관련 법령을 지켜야 하며, 위반으로 생긴 분쟁과 손해는 이용자가 책임집니다."), React.createElement("li", null, "렌탈 기기를 다른 사람에게 양도·재대여하거나 담보로 제공할 수 없습니다."), React.createElement("li", null, "기기를 분해·개조하거나 루팅·탈옥 등 소프트웨어를 임의로 변경할 수 없습니다."))), React.createElement("div", {
+    id: "terms-t13"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제13조 (계약 해지)"), React.createElement("p", {
+    className: "text-[11px] text-gray-500"
+  }, "허위 정보, 심사 미달, 연락 두절, 폭언/협박, 결제 기한 미이행 등의 경우 회사는 계약을 해지할 수 있습니다.")), React.createElement("div", {
+    id: "terms-t14"
+  }, React.createElement("h4", {
+    className: "font-bold text-purple-600 mb-1.5 text-sm"
+  }, "제14조 (공연장 수령/반납 특약)"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "신청 인원 5명 이하 시 수령 방법이 변경될 수 있습니다."), React.createElement("li", null, React.createElement("span", {
+    className: "text-red-500 font-bold"
+  }, "지각비: 10분당 2,000원"), " (30분 초과 시 노쇼 간주)"), React.createElement("li", null, "임의로 장소를 변경하거나 시간을 준수하지 않아 발생하는 불이익은 회사가 책임지지 않습니다."))), React.createElement("div", {
+    id: "terms-pkg"
+  }, React.createElement("h4", {
+    className: "font-bold text-rose-500 mb-1.5 text-sm"
+  }, "제15조 (콘서트 패키지 특약) 🎁"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "콘서트 패키지는 홈페이지 '다가오는 공연'에 등록된 공연에만 적용되며, ", React.createElement("strong", null, "한정 수량"), "으로 진행됩니다."), React.createElement("li", null, "요금은 1일 요금에 공연장 수령비 4,000원을 더하고 계좌이체 할인 1,000원을 뺀 금액이며, 리뷰 할인(최대 7,000원)은 일반 예약과 같이 선택할 수 있습니다. 결제는 계좌이체로만 가능합니다."), React.createElement("li", null, "수령은 ", React.createElement("strong", null, "공연장 수령"), ", 반납은 ", React.createElement("strong", null, "우체국 택배 반납"), "이 기본이며 ", React.createElement("strong", null, "사무실 반납"), "도 선택할 수 있습니다. 일정명은 공연명으로 지정됩니다. 단, 공연장 수령 인원이 미달되면 택배 수령으로 변경될 수 있습니다."), React.createElement("li", null, "반납일은 우체국 택배 반납 시 마지막 공연일 다음 날부터 가장 빠른 평일(공휴일 제외), 사무실 반납 시 마지막 공연일 다음 날로 자동 설정됩니다."), React.createElement("li", null, React.createElement("span", {
+    className: "text-red-500 font-bold"
+  }, "예약확정 안내를 받은 후에는 취소·환불이 불가합니다.")), React.createElement("li", null, "리뷰 할인을 선택한 경우 반납일로부터 5일 이내에 해당 리뷰를 작성해야 하며, 기한 내 미작성 시 할인받은 금액을 반환해야 합니다."), React.createElement("li", null, "우체국 방문이 어려운 경우 반납일 전날 22시까지 홈페이지에서 방문택배를 신청할 수 있습니다."), React.createElement("li", null, "그 밖의 사항은 이 약관의 일반 규정을 따릅니다."))), React.createElement("div", {
+    id: "terms-t15"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제16조 (배송 및 지연 책임)"), React.createElement("p", {
+    className: "text-[11px] text-gray-500 mb-1"
+  }, "모든 택배 배송은 ", React.createElement("strong", null, "우체국 택배"), "를 통해 이루어집니다."), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "우체국(택배사)의 사정(천재지변, 파업, 물량 폭주, 오배송 등)으로 인한 배송 지연 시, 회사는 이에 대한 책임을 지지 않습니다."), React.createElement("li", null, "위와 같은 사유로 기기를 제때 수령하지 못하여 발생한 일정 변경이나 사용 불가에 대한 환불 및 보상은 어렵습니다."), React.createElement("li", null, "단, 발송 누락이나 기재 오류 등 ", React.createElement("strong", null, "회사의 명백한 과실"), "로 인한 피해는 예외로 하며, 문제 시 전액 보상합니다."))), React.createElement("div", {
+    id: "terms-t16"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제17조 (면책)"), React.createElement("p", {
+    className: "text-[11px] text-gray-500"
+  }, "천재지변 등 불가항력적 사유로 인한 서비스 불가 시 회사는 책임을 지지 않습니다.")), React.createElement("div", {
+    id: "terms-t17"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제18조 (약관의 변경)"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "약관 변경 시 시행일 7일 전(이용자에게 불리한 변경은 30일 전)부터 홈페이지에 공지합니다."), React.createElement("li", null, "변경 전에 체결된 계약에는 변경 전 약관을 적용합니다."))), React.createElement("div", {
+    id: "terms-t18"
+  }, React.createElement("h4", {
+    className: "font-bold text-gray-800 mb-1.5 text-sm"
+  }, "제19조 (분쟁 해결 및 관할)"), React.createElement("ul", {
+    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
+  }, React.createElement("li", null, "분쟁 발생 시 회사와 이용자는 성실히 협의하며, 해결되지 않으면 소비자분쟁조정위원회 등에 조정을 신청할 수 있습니다."), React.createElement("li", null, "소송이 필요한 경우 관할 법원은 민사소송법에 따릅니다.")), React.createElement("p", {
+    className: "text-[10px] text-gray-400 mt-2"
+  }, "이 약관은 2026년 9월 28일부터 시행합니다.")));
+  var renderTermsPage = () => React.createElement("div", {
+    className: "animate-slide-in space-y-6"
+  }, React.createElement("div", {
+    className: "flex items-center gap-3 mb-6"
+  }, React.createElement("button", {
+    onClick: () => { setViewMode('dashboard'); updateURLForNav('home'); },
+    className: "p-2 bg-white rounded-full shadow-sm"
+  }, React.createElement(Icons.ChevronLeft, {
+    className: "w-5 h-5 text-gray-600"
+  })), React.createElement("div", null, React.createElement("h2", {
+    className: "text-xl font-bold text-gray-800"
+  }, "이용약관"), React.createElement("p", {
+    className: "text-[11px] text-gray-400 mt-0.5"
+  }, "세린캠 · 시행일 2026년 9월 28일"))), React.createElement("div", {
+    className: "bg-white p-5 rounded-3xl shadow-sm border border-gray-100 text-xs text-gray-600 leading-relaxed space-y-5 terms-scroll"
+  }, renderTermsContent()), React.createElement("p", {
+    className: "text-[11px] text-gray-400 text-center leading-relaxed"
+  }, "세린캠 · 대표 한승윤 · 사업자등록번호 396-12-02483", React.createElement("br", null), "인천광역시 검단구 이음4로6, KR법조타워 710호"));
   var renderPrivacyPage = () => React.createElement("div", {
     className: "animate-slide-in space-y-6"
   }, React.createElement("div", {
@@ -16085,7 +16501,7 @@ React.createElement("div", {
   }, React.createElement("p", null, "대표: 한승윤 | 사업자등록번호: 396-12-02483"), React.createElement("p", null, "주소: 인천광역시 검단구 이음4로6, KR법조타워 710호"), React.createElement("p", null, "고객센터: 0507-1484-2386 (평일 10:00 - 17:00)"), React.createElement("p", null, "개인정보보호책임자: 한승윤 (seungvery@naver.com)")), React.createElement("div", {
     className: "flex justify-center gap-4 mt-5 mb-3"
   }, React.createElement("button", {
-    onClick: () => setShowTerms(true),
+    onClick: () => { setViewMode('termsPage'); updateURLForNav('terms'); window.scrollTo(0, 0); }, // [CHANGED] 2026-12-15 팝업 → 이용약관 페이지
     className: "hover:text-gray-600 transition-colors"
   }, "이용약관"), React.createElement("span", {
     className: "w-px h-3 bg-gray-300 self-center"
@@ -16131,7 +16547,9 @@ React.createElement("div", {
     className: "oh-page"
   }, renderLogoutGuidePage()), viewMode === 'privacyPage' && React.createElement("div", {
     className: "oh-page"
-  }, renderPrivacyPage()), viewMode === 'venuePickup' && React.createElement("div", {
+  }, renderPrivacyPage()), viewMode === 'termsPage' && React.createElement("div", {
+    className: "oh-page"
+  }, renderTermsPage()), viewMode === 'venuePickup' && React.createElement("div", {
     className: "oh-page"
   }, renderVenuePickupPage()), viewMode === 'packageList' && React.createElement("div", {
     className: "oh-page"
@@ -18113,401 +18531,7 @@ React.createElement("div", {
     size: 24
   }))), React.createElement("div", {
     className: "overflow-y-auto flex-1 text-xs text-gray-600 leading-relaxed space-y-5 pr-2 terms-scroll"
-  }, React.createElement("div", {
-    className: "flex gap-1.5 overflow-x-auto no-scrollbar"
-  }, React.createElement("button", {
-    type: "button",
-    onClick: e => scrollTermsTo(e, "terms-t4"),
-    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-500"
-  }, "💰 요금"), React.createElement("button", {
-    type: "button",
-    onClick: e => scrollTermsTo(e, "terms-t8"),
-    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-500"
-  }, "↩️ 환불"), React.createElement("button", {
-    type: "button",
-    onClick: e => scrollTermsTo(e, "terms-t6"),
-    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-500"
-  }, "🛠 파손·배상"), React.createElement("button", {
-    type: "button",
-    onClick: e => scrollTermsTo(e, "terms-t9"),
-    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-500"
-  }, "⏰ 반납·연체"), React.createElement("button", {
-    type: "button",
-    onClick: e => scrollTermsTo(e, "terms-t11"),
-    className: "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-600"
-  }, "📱 데이터")), React.createElement("div", {
-    id: "terms-t1"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제1조 (목적 및 정의)"), React.createElement("p", {
-    className: "mb-2"
-  }, "본 약관은 세린캠(이하 \"회사\")이 제공하는 스마트폰 렌탈 서비스 및 부가서비스의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정합니다."), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, React.createElement("strong", null, "이용자:"), " 홈페이지/카카오톡 채널을 통해 서비스를 신청한 고객"), React.createElement("li", null, React.createElement("strong", null, "렌탈 기기:"), " 회사가 대여하는 스마트폰(갤럭시·아이폰 등) 및 부속품(충전기, 보조배터리 등)"), React.createElement("li", null, React.createElement("strong", null, "대여기간:"), " 예약 시 선택한 실제 사용 시작일부터 마지막 사용일까지"), React.createElement("li", null, React.createElement("strong", null, "반납일:"), " 마지막 사용일의 다음 날 (당일 반납은 마지막 사용일 당일, 택배 반납일이 공휴일이면 다음 영업일)"), React.createElement("li", null, React.createElement("strong", null, "부가서비스:"), " 대여연장, 모델·주소 변경, 데이터 백업 대행, 방문택배 신청 등"), React.createElement("li", null, React.createElement("strong", null, "파손 보장 옵션:"), " 파손 시 이용자 부담 비율을 낮춰주는 회사 자체 보장 상품 (보험상품 아님)"))), React.createElement("div", {
-    id: "terms-t2"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제2조 (계약의 성립 및 결제)"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "약관 동의 후 예약을 신청하고 결제를 완료한 때 계약이 성립됩니다."), React.createElement("li", null, "결제는 계좌이체 또는 네이버 스토어 결제(카드·네이버페이 등)로 할 수 있습니다."), React.createElement("li", null, React.createElement("span", {
-    className: "text-red-500 font-bold"
-  }, "예약 신청 후 1시간 이내"), " 미결제 시 예약이 자동 취소될 수 있습니다."), React.createElement("li", null, "대여연장·백업 대행 등 부가서비스는 ", React.createElement("span", {
-    className: "text-red-500 font-bold"
-  }, "신청 후 30분 이내"), " 미입금 시 취소되거나 반영되지 않을 수 있습니다."), React.createElement("li", null, "본인 확인을 위해 신분증 사본을 요청할 수 있으며, 개인정보처리방침에 따라 관리됩니다."), React.createElement("li", null, "허위 예약이나 미결제 예약을 반복하면 서비스 이용이 제한될 수 있습니다."))), React.createElement("div", {
-    id: "terms-t3"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제3조 (미성년자의 이용)"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "만 19세 미만 이용자도 ", React.createElement("strong", null, "보호자(법정대리인) 동의 없이"), " 이용할 수 있습니다."), React.createElement("li", null, "미성년자 이용 시에도 본 약관의 대여기간·책임 및 배상·취소 및 환불 규정이 성인과 동일하게 적용됩니다."))), React.createElement("div", {
-    id: "terms-t4"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제4조 (대여요금 및 부가요금)"), React.createElement("p", {
-    className: "mb-2 text-[11px]"
-  }, "기기별 기본요금(1일)에 추가 일수 요금을 더해 계산하며, 선택한 방법·옵션에 따라 아래 요금이 추가됩니다."), React.createElement("table", {
-    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
-  }, React.createElement("thead", {
-    className: "bg-gray-100 font-bold text-gray-700"
-  }, React.createElement("tr", null, React.createElement("th", {
-    className: "p-1 border-r border-gray-200"
-  }, "항목"), React.createElement("th", {
-    className: "p-1"
-  }, "요금"))), React.createElement("tbody", null, React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "택배 · 공연장 수령"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "4,000원")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "퀵 수령"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "거리 비례 실비")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "사무실 수령 · 반납"), React.createElement("td", {
-    className: "p-1 font-bold text-blue-500"
-  }, "무료")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "우체국 택배 반납"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "택배비 고객 부담")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "당일 반납 (공연 종료 후)"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "5,000원")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "공연장 반납 (반납일)"), React.createElement("td", {
-    className: "p-1 font-bold text-blue-500"
-  }, "무료")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "파손 보장 옵션"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "3,000원 / 5,000원 (비보 10,000원 / 15,000원)")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "보조배터리"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "개당 3,000원")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "데이터 백업 대행"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "10,000원")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "대여연장 (1일)"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "갤럭시 15,000원", React.createElement("br", null), "아이폰 20,000원", React.createElement("br", null), "vivo 50,000원")))), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인(1,000원)"), "은 선착순 이벤트로 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "리뷰 할인"), "은 리뷰 작성을 조건으로 미리 적용되며, 반납일로부터 7일 이내 미작성 시 할인 금액을 청구할 수 있습니다. (콘서트 패키지는 제15조에 따릅니다.)"), React.createElement("li", null, React.createElement("strong", null, "팔로우 할인(X·인스타그램 각 " + FOLLOW_DISCOUNT.toLocaleString() + "원)"), "은 세린캠 공식 계정 팔로우를 조건으로 적용되며, 예약 확정 전 팔로우 여부를 확인합니다. 반납일 전에 팔로우를 취소한 경우 할인 금액을 청구할 수 있습니다."),React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("p", {
-    className: "text-[10px] text-gray-400 mt-1"
-  }, "* 요금은 변경될 수 있으며, 예약 시점에 홈페이지에 게시된 금액을 적용합니다.")), React.createElement("div", {
-    id: "terms-t5"
-  }, React.createElement("h4", {
-    className: "font-bold text-red-500 mb-1.5 text-sm"
-  }, "제5조 (대여기간의 준수) 🚨"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "대여기간은 ", React.createElement("strong", null, "실제 사용할 날짜"), " 기준으로 선택해야 합니다."), React.createElement("li", null, "대여 시작일 전에 받은 기기는 시작일 전에 사용할 수 없으며, 반납일 이후에도 사용할 수 없습니다. ", React.createElement("span", {
-    className: "text-blue-500 font-bold"
-  }, "(촬영본 백업은 괜찮아요)")), React.createElement("li", null, "일정이 늘어난 경우 사용 전에 대여연장을 신청해주세요.")), React.createElement("div", {
-    className: "bg-red-50 p-2.5 rounded-lg border border-red-100 mt-2"
-  }, React.createElement("p", {
-    className: "font-bold text-red-600 text-[11px] mb-1"
-  }, "📸 대여기간 외 사용 시"), React.createElement("p", {
-    className: "text-[11px] text-red-500 leading-snug"
-  }, "촬영 기록 등 사용 흔적 확인 시 계약 위반으로, 추가 사용 1일당 해당 기기 ", React.createElement("strong", null, "1일 대여요금의 2배"), "를 청구할 수 있습니다."))), React.createElement("div", {
-    id: "terms-t6"
-  }, React.createElement("h4", {
-    className: "font-bold text-red-500 mb-1.5 text-sm"
-  }, "제6조 (파손 보장 옵션)"), React.createElement("p", {
-    className: "mb-2 text-[11px]"
-  }, "예약 시 아래 옵션 중 하나를 선택하며, 파손 시 수리비의 일부만 부담합니다."), React.createElement("table", {
-    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
-  }, React.createElement("thead", {
-    className: "bg-gray-100 font-bold text-gray-700"
-  }, React.createElement("tr", null, React.createElement("th", {
-    className: "p-1 border-r border-gray-200"
-  }, "옵션"), React.createElement("th", {
-    className: "p-1 border-r border-gray-200"
-  }, "요금"), React.createElement("th", {
-    className: "p-1"
-  }, "파손 시 부담"))), React.createElement("tbody", null, React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "미가입"), React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "0원"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "수리비 100%")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "베이직"), React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "3,000원 (비보 10,000원)"), React.createElement("td", {
-    className: "p-1 font-bold text-blue-500"
-  }, "수리비 50%")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "프리미엄"), React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "5,000원 (비보 15,000원)"), React.createElement("td", {
-    className: "p-1 font-bold text-blue-500"
-  }, "수리비 30%")))), React.createElement("div", {
-    className: "bg-gray-100 p-2 rounded-lg text-[10px] text-gray-500"
-  }, React.createElement("p", {
-    className: "font-bold text-gray-600 mb-1"
-  }, "⚠️ 보장 제외"), " 분실 · 도난 · 침수 · 고의 또는 중대한 과실로 인한 파손은 옵션이 적용되지 않으며 제7조에 따라 배상합니다. 파손 보장 옵션은 회사 자체 상품으로 보험상품이 아닙니다.")), React.createElement("div", {
-    id: "terms-t7"
-  }, React.createElement("h4", {
-    className: "font-bold text-red-500 mb-1.5 text-sm flex items-center gap-1"
-  }, "제7조 (책임 및 배상) 🚨"), React.createElement("div", {
-    className: "bg-red-50 p-2.5 rounded-lg border border-red-100 mb-2"
-  }, React.createElement("p", {
-    className: "font-bold text-red-600 text-[11px] mb-1"
-  }, "🛠 파손 발생 시"), React.createElement("p", {
-    className: "text-[11px] text-red-500 leading-snug"
-  }, "제조사 공식 서비스센터 수리비 × 보장 옵션 부담 비율", React.createElement("br", null), "+ 휴업손해 (수리 기간 1일당 1일 대여요금, 최대 7일)", React.createElement("br", null), "※ 비보는 아래 비보 배상 기준을 따릅니다.")), React.createElement("p", {
-    className: "font-bold text-gray-700 mb-1 text-[11px]"
-  }, "💸 분실 · 도난 · 침수 (수리 불가) 시"), React.createElement("table", {
-    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
-  }, React.createElement("thead", {
-    className: "bg-gray-100 font-bold text-gray-700"
-  }, React.createElement("tr", null, React.createElement("th", {
-    className: "p-1 border-r border-gray-200"
-  }, "구분"), React.createElement("th", {
-    className: "p-1"
-  }, "배상금액"))), React.createElement("tbody", null, React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "출고 후 4개월 이내"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "출고가의 100%")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "출고 후 4개월 이후"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "출고가의 80%")))), /* [NEW] 2026-12-12 비보(vivo X300 울트라) 전용 정액 배상 기준 */ React.createElement("div", {
-    className: "bg-blue-50 p-2.5 rounded-lg border border-blue-100 mb-2"
-  }, React.createElement("p", {
-    className: "font-bold text-blue-600 text-[11px] mb-1.5"
-  }, "📷 비보(vivo X300 울트라) 배상 기준"), React.createElement("table", {
-    className: "w-full text-center text-[10px] border border-blue-100 bg-white mb-1.5"
-  }, React.createElement("thead", {
-    className: "bg-blue-100/60 font-bold text-gray-700"
-  }, React.createElement("tr", null, React.createElement("th", { className: "p-1 border-r border-blue-100" }, "항목"), React.createElement("th", { className: "p-1 border-r border-blue-100" }, "분실·도난·침수·수리 불가"), React.createElement("th", { className: "p-1" }, "파손"))), React.createElement("tbody", null, React.createElement("tr", { className: "border-t border-gray-200" }, React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold text-gray-700" }, "본체"), React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold" }, "2,000,000원"), React.createElement("td", { className: "p-1 font-bold" }, "600,000원")), React.createElement("tr", { className: "border-t border-gray-200" }, React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold text-gray-700" }, "200mm 렌즈"), React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold" }, "400,000원"), React.createElement("td", { className: "p-1 font-bold" }, "400,000원")), React.createElement("tr", { className: "border-t border-gray-200" }, React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold text-gray-700" }, "400mm 렌즈"), React.createElement("td", { className: "p-1 border-r border-gray-200 font-bold" }, "750,000원"), React.createElement("td", { className: "p-1 font-bold" }, "750,000원")))), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-0.5 text-[10px] text-gray-600 leading-snug"
-  }, React.createElement("li", null, "비보는 국내 공식 서비스센터가 없어 수리비·출고가 대신 위 금액으로 배상합니다."), React.createElement("li", null, "본체 파손은 보장 옵션 부담 비율이 적용됩니다. (미가입 60만원 · 베이직 30만원 · 프리미엄 18만원)"), React.createElement("li", null, "분실·도난·침수·수리 불가, 렌즈 분실·파손은 보장 옵션이 적용되지 않습니다."), React.createElement("li", null, "본체 파손 시 휴업손해(수리 기간 1일당 1일 대여요금, 최대 7일)가 함께 청구됩니다."))), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500 mb-2"
-  }, React.createElement("li", null, "부속품(충전기, 보조배터리 등) 분실·파손 시 해당 부속품 정가를 배상합니다.")), React.createElement("div", {
-    className: "bg-gray-100 p-2 rounded-lg text-[10px] text-gray-500"
-  }, React.createElement("p", {
-    className: "font-bold text-gray-600 mb-1"
-  }, "⚠️ 보조배터리 및 부속품 사용 주의"), " 기기 손상, 화재 등 부속품 사용 중 발생한 사고의 책임은 이용자에게 있습니다. (단, 수령 24시간 내 초기 불량은 교환/환불 가능)")), React.createElement("div", {
-    id: "terms-t8"
-  }, React.createElement("h4", {
-    className: "font-bold text-blue-500 mb-1.5 text-sm"
-  }, "제8조 (취소 및 환불 규정)"), React.createElement("p", {
-    className: "mb-2 text-[11px]"
-  }, "100% 예약제로 운영되어 아래 위약금이 발생합니다."), React.createElement("table", {
-    className: "w-full text-center text-[10px] border border-gray-200"
-  }, React.createElement("thead", {
-    className: "bg-gray-100 font-bold text-gray-700"
-  }, React.createElement("tr", null, React.createElement("th", {
-    className: "p-1 border-r border-gray-200"
-  }, "신청 시점"), React.createElement("th", {
-    className: "p-1"
-  }, "환불금액"))), React.createElement("tbody", null, React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "결제 24시간 이내"), React.createElement("td", {
-    className: "p-1 font-bold text-blue-500"
-  }, "100% 환불")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "결제 24시간 이후"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "위약금 1만원 차감")), React.createElement("tr", {
-    className: "border-t border-gray-200 bg-red-50 text-red-600"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-red-100 font-bold"
-  }, "대여일 2일 전 ~"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "환불 불가 (0%)")))), React.createElement("p", {
-    className: "text-[10px] text-gray-400 mt-1"
-  }, "* 대여일 2일 전부터 · 택배 발송 후 · 당일 예약은 결제 24시간 이내라도 환불 불가"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500 mt-2"
-  }, React.createElement("li", null, "계좌이체는 입력하신 계좌로, 네이버 스토어 결제는 결제 취소로 환불되며 ", React.createElement("strong", null, "영업일 기준 3~5일"), " 소요됩니다."), React.createElement("li", null, "회사 사정으로 대여가 어려운 경우 전액 환불합니다."), React.createElement("li", null, "수령 방법 변경 안내에 동의하지 않으시면 전액 환불 후 해지합니다."), React.createElement("li", null, "콘서트 패키지는 예약확정 안내 후 취소·환불이 불가합니다. (제15조)"))), React.createElement("div", {
-    id: "terms-t9"
-  }, React.createElement("h4", {
-    className: "font-bold text-red-500 mb-1.5 text-sm"
-  }, "제9조 (반납 및 연체 규정)"), React.createElement("table", {
-    className: "w-full text-center text-[10px] border border-gray-200 mb-2"
-  }, React.createElement("thead", {
-    className: "bg-gray-100 font-bold text-gray-700"
-  }, React.createElement("tr", null, React.createElement("th", {
-    className: "p-1 border-r border-gray-200"
-  }, "반납 방법"), React.createElement("th", {
-    className: "p-1"
-  }, "반납 기한"))), React.createElement("tbody", null, React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "우체국 창구 접수"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "반납일 오후 4시 전")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "우체국 방문택배"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "반납일 전날 22시까지 신청")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "사무실 반납"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "반납일 오전 10시까지")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "당일 반납"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "공연 종료 후 30분 이내")), React.createElement("tr", {
-    className: "border-t border-gray-200"
-  }, React.createElement("td", {
-    className: "p-1 border-r border-gray-200"
-  }, "공연장 반납"), React.createElement("td", {
-    className: "p-1 font-bold"
-  }, "공연 시작 2~3시간 전")))), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500 mb-2"
-  }, React.createElement("li", null, "택배 반납은 ", React.createElement("strong", null, "우체국 택배만"), " 가능하며, 협의 없이 타 택배사를 이용해 생긴 지연·파손·분실은 이용자가 책임집니다."), React.createElement("li", null, "회사는 반납 기기 수령 후 3일 이내에 파손·누락을 알려드리며, 이 기간 안에 연락이 없으면 정상 반납으로 처리됩니다.")), React.createElement("p", {
-    className: "mb-2 text-[11px]"
-  }, "당사와 협의 없이 무단으로 반납이 지연되는 경우 연체로 간주합니다."), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-600 font-bold"
-  }, React.createElement("li", null, "연체료: 1일당 50,000원 부과"), React.createElement("li", null, "고지 후 6시간 내 미납 시 법적 조치 진행")), React.createElement("div", {
-    className: "bg-gray-50 p-2 mt-2 rounded text-[10px] text-gray-500"
-  }, "* 택배: 마감시간 이후 접수 / 방문택배 미수거 포함", React.createElement("br", null), "* 현장: 약속 시간 30분 이상 초과 시")), React.createElement("div", {
-    id: "terms-t10"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제10조 (대여연장 및 예약 변경)"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, React.createElement("strong", null, "대여연장"), "은 다음 예약 일정이 비어 있을 때만 가능하며, 신청 후 30분 이내 입금해야 반영됩니다."), React.createElement("li", null, React.createElement("strong", null, "대여모델 변경 · 배송지 주소 변경"), "은 대여 시작일 전까지만 신청할 수 있습니다."), React.createElement("li", null, "모델 변경으로 요금이 달라지면 차액을 추가 결제하거나 환불합니다."), React.createElement("li", null, "변경 신청은 회사가 확인 후 안내한 때에 반영됩니다."))), React.createElement("div", {
-    id: "terms-t11"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제11조 (데이터 및 계정 관리) 📱"), React.createElement("div", {
-    className: "bg-red-50 p-2.5 rounded-lg border border-red-100 mb-2"
-  }, React.createElement("p", {
-    className: "font-bold text-red-600 text-[11px] mb-1"
-  }, "🔐 반납 전 꼭 해주세요"), React.createElement("p", {
-    className: "text-[11px] text-red-500 leading-snug"
-  }, "① 사진·영상 백업  ② 모든 계정 로그아웃", React.createElement("br", null), "반납된 기기는 개인정보 보호를 위해 초기화되며, ", React.createElement("strong", null, "초기화된 데이터는 복구할 수 없습니다."))), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "데이터 백업은 이용자의 책임이며, 백업하지 않아 생긴 데이터 손실은 회사가 책임지지 않습니다."), React.createElement("li", null, "로그아웃하지 않아 생긴 계정 도용·개인정보 노출 피해는 회사가 책임지지 않습니다."), React.createElement("li", null, "본인 계정으로 설치한 앱과 앱 내 결제는 이용자의 책임입니다."), React.createElement("li", null, "단, 회사의 고의 또는 과실로 데이터가 손실된 경우에는 회사가 책임집니다.")), React.createElement("div", {
-    className: "bg-gray-50 p-2 mt-2 rounded text-[10px] text-gray-500"
-  }, React.createElement("p", {
-    className: "font-bold text-gray-600 mb-1"
-  }, "☁️ 데이터 백업 대행 이용 시"), " 네이버 마이박스로 진행되며, 대여폰에 마이박스 로그인과 충분한 용량 확보가 필요합니다. 백업 완료 4시간 뒤 대여폰은 자동 초기화되며 마이박스 데이터는 유지됩니다. 용량 미확보로 5시간 이상 지연 시 연장 비용이 추가됩니다.")), React.createElement("div", {
-    id: "terms-t12"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제12조 (이용자의 의무)"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "공연장 촬영 규정과 저작권·초상권 등 관련 법령을 지켜야 하며, 위반으로 생긴 분쟁과 손해는 이용자가 책임집니다."), React.createElement("li", null, "렌탈 기기를 다른 사람에게 양도·재대여하거나 담보로 제공할 수 없습니다."), React.createElement("li", null, "기기를 분해·개조하거나 루팅·탈옥 등 소프트웨어를 임의로 변경할 수 없습니다."))), React.createElement("div", {
-    id: "terms-t13"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제13조 (계약 해지)"), React.createElement("p", {
-    className: "text-[11px] text-gray-500"
-  }, "허위 정보, 심사 미달, 연락 두절, 폭언/협박, 결제 기한 미이행 등의 경우 회사는 계약을 해지할 수 있습니다.")), React.createElement("div", {
-    id: "terms-t14"
-  }, React.createElement("h4", {
-    className: "font-bold text-purple-600 mb-1.5 text-sm"
-  }, "제14조 (공연장 수령/반납 특약)"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "신청 인원 5명 이하 시 수령 방법이 변경될 수 있습니다."), React.createElement("li", null, React.createElement("span", {
-    className: "text-red-500 font-bold"
-  }, "지각비: 10분당 2,000원"), " (30분 초과 시 노쇼 간주)"), React.createElement("li", null, "임의로 장소를 변경하거나 시간을 준수하지 않아 발생하는 불이익은 회사가 책임지지 않습니다."))), React.createElement("div", {
-    id: "terms-pkg"
-  }, React.createElement("h4", {
-    className: "font-bold text-rose-500 mb-1.5 text-sm"
-  }, "제15조 (콘서트 패키지 특약) 🎁"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "콘서트 패키지는 홈페이지 '다가오는 공연'에 등록된 공연에만 적용되며, ", React.createElement("strong", null, "한정 수량"), "으로 진행됩니다."), React.createElement("li", null, "요금은 1일 요금에 공연장 수령비 4,000원을 더하고 계좌이체 할인 1,000원을 뺀 금액이며, 리뷰 할인(최대 7,000원)은 일반 예약과 같이 선택할 수 있습니다. 결제는 계좌이체로만 가능합니다."), React.createElement("li", null, "수령은 ", React.createElement("strong", null, "공연장 수령"), ", 반납은 ", React.createElement("strong", null, "우체국 택배 반납"), "이 기본이며 ", React.createElement("strong", null, "사무실 반납"), "도 선택할 수 있습니다. 일정명은 공연명으로 지정됩니다. 단, 공연장 수령 인원이 미달되면 택배 수령으로 변경될 수 있습니다."), React.createElement("li", null, "반납일은 우체국 택배 반납 시 마지막 공연일 다음 날부터 가장 빠른 평일(공휴일 제외), 사무실 반납 시 마지막 공연일 다음 날로 자동 설정됩니다."), React.createElement("li", null, React.createElement("span", {
-    className: "text-red-500 font-bold"
-  }, "예약확정 안내를 받은 후에는 취소·환불이 불가합니다.")), React.createElement("li", null, "리뷰 할인을 선택한 경우 반납일로부터 5일 이내에 해당 리뷰를 작성해야 하며, 기한 내 미작성 시 할인받은 금액을 반환해야 합니다."), React.createElement("li", null, "우체국 방문이 어려운 경우 반납일 전날 22시까지 홈페이지에서 방문택배를 신청할 수 있습니다."), React.createElement("li", null, "그 밖의 사항은 이 약관의 일반 규정을 따릅니다."))), React.createElement("div", {
-    id: "terms-t15"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제16조 (배송 및 지연 책임)"), React.createElement("p", {
-    className: "text-[11px] text-gray-500 mb-1"
-  }, "모든 택배 배송은 ", React.createElement("strong", null, "우체국 택배"), "를 통해 이루어집니다."), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "우체국(택배사)의 사정(천재지변, 파업, 물량 폭주, 오배송 등)으로 인한 배송 지연 시, 회사는 이에 대한 책임을 지지 않습니다."), React.createElement("li", null, "위와 같은 사유로 기기를 제때 수령하지 못하여 발생한 일정 변경이나 사용 불가에 대한 환불 및 보상은 어렵습니다."), React.createElement("li", null, "단, 발송 누락이나 기재 오류 등 ", React.createElement("strong", null, "회사의 명백한 과실"), "로 인한 피해는 예외로 하며, 문제 시 전액 보상합니다."))), React.createElement("div", {
-    id: "terms-t16"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제17조 (면책)"), React.createElement("p", {
-    className: "text-[11px] text-gray-500"
-  }, "천재지변 등 불가항력적 사유로 인한 서비스 불가 시 회사는 책임을 지지 않습니다.")), React.createElement("div", {
-    id: "terms-t17"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제18조 (약관의 변경)"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "약관 변경 시 시행일 7일 전(이용자에게 불리한 변경은 30일 전)부터 홈페이지에 공지합니다."), React.createElement("li", null, "변경 전에 체결된 계약에는 변경 전 약관을 적용합니다."))), React.createElement("div", {
-    id: "terms-t18"
-  }, React.createElement("h4", {
-    className: "font-bold text-gray-800 mb-1.5 text-sm"
-  }, "제19조 (분쟁 해결 및 관할)"), React.createElement("ul", {
-    className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "분쟁 발생 시 회사와 이용자는 성실히 협의하며, 해결되지 않으면 소비자분쟁조정위원회 등에 조정을 신청할 수 있습니다."), React.createElement("li", null, "소송이 필요한 경우 관할 법원은 민사소송법에 따릅니다.")), React.createElement("p", {
-    className: "text-[10px] text-gray-400 mt-2"
-  }, "이 약관은 2026년 9월 28일부터 시행합니다."))), React.createElement("div", {
+  }, renderTermsContent()), React.createElement("div", {
     className: "mt-4 pt-3 border-t border-gray-100"
   }, React.createElement("button", {
     onClick: () => setShowTerms(false),
