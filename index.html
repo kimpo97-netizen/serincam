@@ -8422,9 +8422,9 @@ var PhoneRentalApp = () => {
     }
   };
   // [NEW] 2026-11-04 공연장 수령 시간 조사 — 보기는 DB 함수(register_pickup_time)와 같아야 저장된다
-  // 11:00 ~ 18:00, 30분 간격 15개 + '시간 상관없어요' (저장 값은 24시간제 '13:30'), 최대 2개 선택
+  // 11:00 ~ 19:00, 30분 간격 17개 + '시간 상관없어요' (저장 값은 24시간제 '13:30'), 최대 2개 선택
   var PICKUP_TIME_MAX = 2;
-  var PICKUP_TIME_OPTIONS = Array.from({ length: 15 }, (_, i) => ({ v: `${11 + Math.floor(i / 2)}:${i % 2 ? '30' : '00'}` }))
+  var PICKUP_TIME_OPTIONS = Array.from({ length: 17 }, (_, i) => ({ v: `${11 + Math.floor(i / 2)}:${i % 2 ? '30' : '00'}` }))
     .concat([{ v: '시간 상관없어요', d: '세린캠이 정한 시간에 맞출게요' }]);
   // '13:30' → '1:30' (12시간제, 오전/오후 없이)
   var ptRangeLabel = t => t.replace(/\d+(?=:)/g, h => (+h > 12 ? +h - 12 : +h));
