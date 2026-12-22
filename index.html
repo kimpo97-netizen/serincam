@@ -1607,7 +1607,8 @@ var uploadReviewImage = async dataUrl => {
   var {
     error
   } = await sb.storage.from('review-images').upload(path, blob, {
-    contentType: blob.type
+    contentType: blob.type,
+    cacheControl: '31536000' // [NEW] 2026-12-22 파일 이름이 매번 달라 바뀔 일이 없으니 1년 동안 브라우저에 저장 (전송량 줄이기)
   });
   if (error) throw error;
   return sb.storage.from('review-images').getPublicUrl(path).data.publicUrl;
@@ -6020,16 +6021,19 @@ var PhoneRentalApp = () => {
       style: { color: '#828C94' }
     }, "공연장 수령 인원이 부족하면 택배수령으로 바뀌며, 공연 전날 도착하게 보내드려요."));
   };
+  // [NEW] 2026-12-22 전송량 줄이기: 후기 목록을 이 브라우저에 저장해 두고,
+  // 10분 안에 다시 오면 서버에 묻지 않고, 그 뒤에는 새 후기만 받아요. 하루에 한 번은 전체를 다시 받아요(삭제·수정 반영).
+  var REVIEWS_CACHE_KEY = 'sc_reviews_cache_v1';
+  var REVIEWS_FRESH_MS = 10 * 60 * 1000;
+  var REVIEWS_FULL_MS = 24 * 60 * 60 * 1000;
+  var REVIEW_COLS = 'id, category, model, rating, text, name, date, image, venue, seat, lens, created_at';
+  // 서버 시각 '2026-12-21T13:39:20.819327+00:00' → 밀리초 (일부 브라우저가 소수점 6자리를 못 읽어 3자리로 자름)
+  var parseServerTime = v => {
+    var t = Date.parse(String(v || '').replace(' ', 'T').replace(/(\.\d{3})\d+/, '$1'));
+    return isNaN(t) ? 0 : t;
+  };
   var fetchReviews = async () => {
-    try {
-      var {
-        data,
-        error
-      } = await sb.from('reviews').select('id, category, model, rating, text, name, date, image, venue, seat, lens, created_at').order('id', {
-        ascending: false
-      });
-      if (error) throw error;
-      var serverReviews = data || [];
+    var applyServerReviews = serverReviews => {
       var serverIds = serverReviews.map(r => r.id);
       setReviews(prev => {
         var saved = localStorage.getItem('pink_my_reviews');
@@ -6037,6 +6041,47 @@ var PhoneRentalApp = () => {
         var uniqueMyReviews = currentMyReviews.filter(mr => !serverIds.includes(mr.id));
         return [...uniqueMyReviews, ...serverReviews, ...INITIAL_REVIEWS];
       });
+    };
+    var saveCache = v => {
+      try { localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify(v)); } catch (e) { /* 저장 공간이 없으면 다음에 다시 받음 */ }
+    };
+    var cache = null;
+    try { cache = JSON.parse(localStorage.getItem(REVIEWS_CACHE_KEY) || 'null'); } catch (e) { cache = null; }
+    if (!cache || !Array.isArray(cache.rows)) cache = null;
+    if (cache) applyServerReviews(cache.rows);
+    var now = Date.now();
+    try {
+      if (cache && now - (cache.checkedAt || 0) < REVIEWS_FRESH_MS) return;
+      if (cache && now - (cache.fullAt || 0) < REVIEWS_FULL_MS) {
+        // 후기 번호(id)는 손님 휴대폰 시계로 만들어져 순서가 틀릴 수 있어, 서버가 기록한 작성 시각(created_at)으로 새 후기를 찾아요
+        var maxCreated = cache.rows.reduce((m, r) => Math.max(m, parseServerTime(r.created_at) || 0), 0);
+        if (maxCreated) {
+          var {
+            data: newRows,
+            error: newErr
+          } = await sb.from('reviews').select(REVIEW_COLS).gte('created_at', new Date(maxCreated - 2 * 60 * 1000).toISOString()).order('id', {
+            ascending: false
+          });
+          if (newErr) throw newErr;
+          newRows = newRows || [];
+          var knownIds = new Set(cache.rows.map(r => r.id));
+          var newIds = new Set(newRows.map(r => r.id));
+          var merged = newRows.concat(cache.rows.filter(r => !newIds.has(r.id))).sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+          saveCache({ fullAt: cache.fullAt, checkedAt: now, rows: merged });
+          if (newRows.some(r => !knownIds.has(r.id))) applyServerReviews(merged);
+          return;
+        }
+      }
+      var {
+        data,
+        error
+      } = await sb.from('reviews').select(REVIEW_COLS).order('id', {
+        ascending: false
+      });
+      if (error) throw error;
+      var serverReviews = data || [];
+      saveCache({ fullAt: now, checkedAt: now, rows: serverReviews });
+      applyServerReviews(serverReviews);
     } catch (e) {
       console.log("리뷰 로딩 실패 (Supabase 연동 전이거나 네트워크 오류):", e);
     }
