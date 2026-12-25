@@ -390,6 +390,21 @@
 .oh-vslide .ic{width:32px;height:32px;border-radius:10px;font-size:14px}
 .oh-vslide button.on{border-color:#13A8DE;background:#F2FAFE}
 .oh-vslide b{overflow:visible;text-overflow:clip;padding-right:2px}
+/* [NEW] 2026-12-25 공연장 픽업존 검색창 */
+.oh-vsearch{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;margin-bottom:12px;border:1px solid transparent;border-radius:10px;background:#F5F7F8}
+.oh-vsearch:focus-within{background:#fff;border-color:#13A8DE}
+.oh-vsearch>i{color:#828C94;font-size:15px}
+.oh-vsearch input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;color:#2F3438;-webkit-appearance:none;appearance:none}
+.oh-vsearch input:focus,.oh-vsearch input:focus-visible{outline:0!important;box-shadow:none!important;border:0!important}
+.oh-vsearch input::placeholder{color:#828C94;font-size:14px}
+.oh-vsearch input::-webkit-search-cancel-button{display:none}
+.oh-vsearch button{width:32px;height:32px;margin-right:-8px;color:#A5ADB3;font-size:16px;display:grid;place-items:center;flex-shrink:0}
+.oh-vsres{margin-bottom:14px}
+.oh-vsres button{width:100%;display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #F1F3F5;text-align:left}
+.oh-vsres .ic{width:36px;height:36px;border-radius:10px;background:#E7F6FC;color:#13A8DE;display:grid;place-items:center;flex-shrink:0;font-size:15px}
+.oh-vsres b{display:block;font-size:14px;font-weight:600;color:#2F3438}
+.oh-vsres span{font-size:12px;color:#828C94}
+.oh-vsres .none{padding:22px 0;text-align:center;font-size:13px;line-height:1.6;color:#828C94}
 .oh-vbadge{font-size:12px;color:#828C94;font-weight:500}
 .oh-sns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .oh-sns button{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;transition:transform .12s}
@@ -4481,8 +4496,55 @@ var PhoneRentalApp = () => {
   })), React.createElement("div", {
     className: "min-w-0"
   }, React.createElement("b", null, "세린캠 사무실"), React.createElement("span", null, "정보보기 ›")));
+  // [NEW] 2026-12-25 공연장 픽업존 검색 — 공연장 이름·별칭·수령 장소(역 이름)·지역으로 찾고, 고르면 지도가 그 위치로 이동
+  var [pickupQuery, setPickupQuery] = useState('');
+  var PICKUP_REGION_LABEL = { Seoul: '서울', Incheon: '인천', Gyeonggi: '경기' };
+  var PICKUP_ALIASES = { // 고객이 자주 부르는 다른 이름
+    '고척 스카이돔': '고척돔 gocheok 구일역', '티켓링크 아레나': '티켓링크 라이브 아레나 핸드볼경기장 올림픽공원 올공 sk핸드볼', '블루스퀘어': 'blue square 마스터카드홀 솔트래블홀',
+    '잠실 실내체육관': '잠실체육관 종합운동장', 'KSPO DOME': '케이스포돔 체조경기장 올림픽체조경기장 올림픽공원 올공', '고려대 화정체육관': '고려대학교 고대 화정', '장충체육관': '동국대',
+    '예스24 라이브': 'yes24 라이브홀 livehall', '코엑스': 'coex 삼성동', 'KBS아레나': '케이비에스 88체육관', '광운대학교 동해문화예술관': '광운대 동해문화예술회관 노원 월계',
+    '인스파이어 아레나': 'inspire 영종도', '아시아드 주경기장': '인천아시아드', '문학경기장': 'ssg랜더스필드 인천문학 문학야구장', '송도컨벤시아': 'songdo convensia',
+    '고양 종합운동장': '고양운동장 일산', '킨텍스': 'kintex 일산 고양', '세린캠 사무실': '검단 아라역 방문수령'
+  };
+  var pickupNorm = t => String(t || '').toLowerCase().replace(/[\s·.,()\-]/g, '');
+  var pickupSearchList = () => {
+    var words = pickupQuery.trim().split(/\s+/).map(pickupNorm).filter(Boolean);
+    if (!words.length) return [];
+    var all = OH_PICKUP_REGIONS.flatMap(r => (venueList[r] || []).map((v, i) => ({ v: v, region: r, gi: pickupGlobalIdx(r, i), name: v.name, place: (v.info && v.info.place) || '', detail: (v.info && v.info.placeDetail) || '' })))
+      .concat([{ v: null, region: 'Incheon', gi: pickupOfficeIdx(), name: '세린캠 사무실', place: SERINCAM_OFFICE_SPOT.sub, detail: '' }]);
+    var nameHit = x => pickupNorm(x.name).includes(words.join('')) ? 0 : 1; // 이름이 맞는 곳을 먼저
+    return all.filter(x => {
+      var hay = pickupNorm([x.name, PICKUP_ALIASES[x.name], x.place, x.detail, PICKUP_REGION_LABEL[x.region]].join(' '));
+      return words.every(w => hay.includes(w));
+    }).sort((a, b) => nameHit(a) - nameHit(b));
+  };
+  var pickupSearchPick = x => {
+    setPickupQuery('');
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); // 휴대폰 키보드 닫기
+    setVenueTab(x.region);
+    if (pickupMapReady) {
+      setPickupMapIdx(x.gi);
+      setTimeout(() => pickupMapRef.current && pickupMapRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+    } else if (x.v && x.v.info) { setSelectedVenue(x.v); setShowVenueInfoModal(true); }
+    else if (!x.v) { setOhGuideTab(Object.assign({}, ohGuideTab, { pickup: 3 })); setViewMode('pickupGuide'); updateURLForNav('pickup'); window.scrollTo(0, 0); }
+  };
+  var renderPickupSearch = () => React.createElement("form", {
+    className: "oh-vsearch", role: "search", action: "#",
+    onSubmit: e => { e.preventDefault(); var r = pickupSearchList(); if (r.length) pickupSearchPick(r[0]); }
+  }, React.createElement("i", { className: "fa-solid fa-magnifying-glass" }), React.createElement("input", {
+    type: "search", value: pickupQuery, onChange: e => setPickupQuery(e.target.value),
+    placeholder: "공연장 이름이나 역 이름으로 검색", "aria-label": "공연장 검색", autoComplete: "off", enterKeyHint: "search"
+  }), pickupQuery && React.createElement("button", { type: "button", "aria-label": "검색어 지우기", onClick: () => setPickupQuery('') }, React.createElement("i", { className: "fa-solid fa-circle-xmark" })));
+  var renderPickupSearchResult = () => {
+    var list = pickupSearchList();
+    return React.createElement("div", { className: "oh-vsres" }, list.length ? list.map(x => React.createElement("button", {
+      key: x.gi, type: "button", onClick: () => pickupSearchPick(x)
+    }, React.createElement("div", { className: "ic" }, React.createElement("i", { className: "fa-solid fa-location-dot" })), React.createElement("div", { className: "min-w-0" },
+      React.createElement("b", null, x.name), React.createElement("span", null, PICKUP_REGION_LABEL[x.region], x.place ? ' · ' + x.place : '')))) :
+      React.createElement("p", { className: "none" }, "'", pickupQuery.trim(), "' 검색 결과가 없어요.", React.createElement("br"), "공연장 이름이나 가까운 역 이름으로 다시 찾아보세요."));
+  };
   // 화면(홈↔픽업존)이 바뀌면 지도는 새로 그려지니 수도권 전체부터 다시 시작
-  React.useEffect(() => { setPickupMapIdx(-1); setPickupMapReady(false); }, [viewMode]);
+  React.useEffect(() => { setPickupMapIdx(-1); setPickupMapReady(false); setPickupQuery(''); }, [viewMode]);
   var getVenueView = v => {
     var vi = (v && v.info) || {};
     var spots = Array.isArray(vi.spots) && vi.spots.length ? vi.spots : null;
@@ -14417,7 +14479,7 @@ React.createElement("div", {
     className: "ohg-note"
   }, "보통 공연 2시간 전쯤 공연장 근처에서 전해드려요. 정확한 장소·시간은 ", React.createElement("b", null, "대여 하루 전 알림톡"), "으로 안내해요.")), React.createElement("div", {
     className: "ohg-sec last"
-  }, React.createElement("div", {
+  }, renderPickupSearch(), pickupQuery.trim() ? renderPickupSearchResult() : null, !pickupQuery.trim() && React.createElement("div", {
     className: "ohg-tabs"
   }, ['Seoul', 'Incheon', 'Gyeonggi'].map(region => React.createElement("button", {
     key: region,
@@ -14425,7 +14487,7 @@ React.createElement("div", {
     onClick: () => setVenueTab(region)
   }, region === 'Seoul' ? '서울' : region === 'Incheon' ? '인천' : '경기', React.createElement("span", {
     style: { fontSize: 12, color: venueTab === region ? '#13A8DE' : '#A5ADB3', marginLeft: 3, fontWeight: 500 }
-  }, pickupRegionCount(region))))), renderPickupVenueSlide(), renderPickupMap(400), React.createElement("button", {
+  }, pickupRegionCount(region))))), !pickupQuery.trim() && renderPickupVenueSlide(), renderPickupMap(400), React.createElement("button", {
     onClick: () => handleRentalStart('venue'),
     className: "ohg-btn s"
   }, "공연장 수령으로 예약하기"))));
