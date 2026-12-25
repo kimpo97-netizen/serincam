@@ -1669,10 +1669,11 @@ var kmapVenueSpot = (name, vi) => {
   var many = !!list && list.every(q => q.lat && q.lng);
   var sp = many ? list[0] : ((vi.spots && vi.spots[0]) || vi);
   var mid = many ? [list.reduce((a, q) => a + q.lat, 0) / list.length, list.reduce((a, q) => a + q.lng, 0) / list.length] : null;
-  return { label: name, tag: many ? (sp.label || sp.place) : null, more: many ? list.slice(1).map(q => ({ label: q.label || q.place, lat: q.lat, lng: q.lng })) : null, view: mid, sub: vi.place, place: sp.place || vi.place || name, mapQuery: sp.mapQuery || vi.mapQuery || sp.place || name, lat: sp.lat, lng: sp.lng, path: sp.path };
+  // [CHANGED] 2026-12-25 사용자 요청: 핀 이름표는 공연장 이름이 아니라 실제 수령 장소(예: 광운대역 3번출구)로
+  return { label: name, tag: many ? (sp.label || sp.place) : (sp.place || vi.place || null), more: many ? list.slice(1).map(q => ({ label: q.label || q.place, lat: q.lat, lng: q.lng })) : null, view: mid, sub: vi.place, place: sp.place || vi.place || name, mapQuery: sp.mapQuery || vi.mapQuery || sp.place || name, lat: sp.lat, lng: sp.lng, path: sp.path };
 };
 var kmapRouteUrl = (sp, pos) => pos
-  ? `https://map.kakao.com/link/map/${encodeURIComponent(sp.label || sp.place || '수령 위치')},${pos.lat},${pos.lng}`
+  ? `https://map.kakao.com/link/map/${encodeURIComponent(sp.tag || sp.label || sp.place || '수령 위치')},${pos.lat},${pos.lng}`
   : `https://map.kakao.com/link/search/${encodeURIComponent(kmapQueryOf(sp))}`;
 // tagsAll=false: 선택한 핀에만 이름표 (공연장이 많은 픽업존 지도용) · active<0: 모든 핀이 보이게 / onOpen: 선택 장소 [자세히 보기] / onReady: 지도 준비 알림
 var VenueKakaoMap = ({ spots, active, onSelect, hidePins, tagsAll = true, onOpen, onReady, height, allLabel, hint }) => {
@@ -5229,6 +5230,14 @@ var PhoneRentalApp = () => {
       info: {
         place: 'KBS아레나 주차장', lat: 37.5567587, lng: 126.8479626, // [NEW] 11-23 카카오맵 핀 좌표
         placeDetail: '서울 강서구 화곡로 376 KBS아레나 주차장',
+        time: '사운드체크 1시간전 또는 공연시작 2시간전 예정',
+        note: '당일 현장 상황에 따라 장소 및 시간은 변경될 수 있어요.'
+      }
+    }, {
+      name: '광운대학교 동해문화예술관',
+      info: {
+        place: '광운대역 3번출구', lat: 37.6228607, lng: 127.0617578, // [NEW] 12-25 카카오맵 '광운대역 1호선 3번출구' 좌표
+        placeDetail: '3번출구 지상 입구쪽',
         time: '사운드체크 1시간전 또는 공연시작 2시간전 예정',
         note: '당일 현장 상황에 따라 장소 및 시간은 변경될 수 있어요.'
       }
