@@ -1483,6 +1483,15 @@
 .oh-cs .row .v{font-size:14px;font-weight:700;margin-top:1px;word-break:keep-all}
 .oh-cs .row .s{font-size:12px;color:#5E666C;margin-top:3px;line-height:1.45;white-space:pre-line}
 .oh-cs .row .map{font-size:12px;font-weight:600;color:#13A8DE;margin-top:6px;display:inline-flex;align-items:center;gap:4px}
+.oh-pt-ask{display:inline-block;font-size:12px;line-height:1.5;color:#5E666C;margin-top:6px;text-align:left;word-break:keep-all}
+.oh-pt-ask u{color:#13A8DE;font-weight:600;text-underline-offset:2px}
+.oh-ptn{border:1px solid #CDEBF7;background:#F4FBFE;border-radius:10px;padding:14px}
+.oh-ptn .t{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:#2F3438}
+.oh-ptn .t i{color:#13A8DE}
+.oh-ptn .it{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #DFF1F9}
+.oh-ptn .it b{display:block;font-size:14px;font-weight:700;color:#2F3438;word-break:keep-all}
+.oh-ptn .it span{display:block;font-size:12px;color:#5E666C;margin-top:2px;line-height:1.45;word-break:keep-all}
+.oh-ptn .it em{flex:0 1 auto;max-width:48%;font-style:normal;font-size:15px;font-weight:800;color:#0A8CBC;text-align:right;word-break:keep-all}
 .oh-cs .note{font-size:12px;color:#FF7777;background:#FFF5F5;border-radius:6px;padding:9px 11px;margin-top:4px}
 .oh-cs .ft{border-top:1px solid #F1F3F5;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
 .oh-cs .ft .go{flex:1;background:#13A8DE;color:#fff;border-radius:6px;padding:14px;font-size:15px;font-weight:700;line-height:1.2}
@@ -5480,6 +5489,32 @@ var PhoneRentalApp = () => {
       return `${s} ~ ${c._end.getMonth() + 1}/${c._end.getDate()}(${CONCERT_WEEKDAYS[c._end.getDay()]})`;
     }
     return s;
+  };
+  // ===== [NEW] 2026-12-25 공연장 수령 시간 공지 : admin_settings.pickup_time_notices =====
+  // 관리자 [공연장 수령 시간 공지] 버튼에서 패키지를 골라 올린 날짜별 수령 시간. 지난 날짜는 숨김
+  var getPickupNotices = () => {
+    var raw = remoteSettings && remoteSettings.pickup_time_notices;
+    if (!raw || typeof raw !== 'object') return [];
+    var today = getKSTToday();
+    return Object.keys(raw).map(k => raw[k]).filter(n => n && n.time && n.artist).map(n => Object.assign({}, n, { _d: parseConcertKey(n.date) }))
+      .filter(n => n._d && n._d.getTime() >= today.getTime()).sort((a, b) => a._d - b._d || String(a.artist).localeCompare(String(b.artist)));
+  };
+  var pickupNoticesOf = c => !c || !c._start ? [] : getPickupNotices().filter(n => n.artist === c.artist && (!c.venue || n.venue === c.venue) && n._d >= c._start && n._d <= (c._end || c._start));
+  var pickupNoticeDay = n => `${n._d.getMonth() + 1}/${n._d.getDate()}(${CONCERT_WEEKDAYS[n._d.getDay()]})`;
+  var renderPickupAsk = () => React.createElement("button", {
+    type: "button",
+    className: "oh-pt-ask",
+    onClick: () => window.open(KAKAO_CHAT_URL, '_blank')
+  }, "시간 조정이 필요하다면 ", React.createElement("u", null, "카카오톡으로 문의"), "해주세요");
+  var renderPickupNoticeBox = () => {
+    var list = getPickupNotices();
+    if (!list.length) return null;
+    return React.createElement("div", { className: "oh-ptn", style: { marginTop: 12 } }, React.createElement("p", { className: "t" }, React.createElement("i", {
+      className: "fa-solid fa-clock"
+    }), "공연장 수령 시간 안내"), list.map(n => React.createElement("div", {
+      key: n.date + n.venue + n.artist,
+      className: "it"
+    }, React.createElement("div", { className: "min-w-0" }, React.createElement("b", null, n.artist), React.createElement("span", null, pickupNoticeDay(n), n.venue ? " · " + n.venue : ""), n.place ? React.createElement("span", null, n.place) : null), React.createElement("em", null, n.time))), renderPickupAsk());
   };
   // 홈 그리드용 공연 카드 1개 렌더 (날짜 1줄 · 장소 1줄)
   var renderConcertCard = (c, i) => {
@@ -14477,7 +14512,7 @@ React.createElement("div", {
     className: "ohg-sec"
   }, React.createElement("p", {
     className: "ohg-note"
-  }, "보통 공연 2시간 전쯤 공연장 근처에서 전해드려요. 정확한 장소·시간은 ", React.createElement("b", null, "대여 하루 전 알림톡"), "으로 안내해요.")), React.createElement("div", {
+  }, "보통 공연 2시간 전쯤 공연장 근처에서 전해드려요. 정확한 장소·시간은 ", React.createElement("b", null, "대여 하루 전 알림톡"), "으로 안내해요."), renderPickupNoticeBox()), React.createElement("div", {
     className: "ohg-sec last"
   }, renderPickupSearch(), pickupQuery.trim() ? renderPickupSearchResult() : null, !pickupQuery.trim() && React.createElement("div", {
     className: "ohg-tabs"
@@ -18205,6 +18240,7 @@ React.createElement("div", {
   }, "이 공연장으로 선택하기")))), showConcertModal && selectedConcert && (() => {
     // [NEW] 공연 안내 — 오늘의집 톤 바텀시트: 공연 정보 → 공연장 수령 안내 → 하단 [닫기] [다음]
     var c = selectedConcert;
+    var notices = pickupNoticesOf(c); // [NEW] 2026-12-25 관리자가 보낸 수령 시간 공지
     var info = findVenueInfo(c.venue);
     var timeText = c.pickupTime && c.pickupTime.trim() ? c.pickupTime.trim() : info ? info.time : '';
     var placeMain = info ? info.place : c.venue || '';
@@ -18279,7 +18315,13 @@ React.createElement("div", {
       className: "k"
     }, "수령 시간"), React.createElement("p", {
       className: "v"
-    }, timeText || '사운드체크 1시간 전 또는 공연 시작 2시간 전'))), noteText ? React.createElement("p", {
+    }, notices.length ? notices.map(n => React.createElement("span", {
+      key: n.date,
+      style: { display: 'block' }
+    }, pickupNoticeDay(n), " ", n.time, n.place ? React.createElement("span", {
+      className: "s",
+      style: { display: 'block', fontWeight: 400, margin: '1px 0 4px' }
+    }, n.place) : null)) : timeText || '사운드체크 1시간 전 또는 공연 시작 2시간 전'), notices.length ? renderPickupAsk() : null)), noteText ? React.createElement("p", {
       className: "note"
     }, noteText) : null), React.createElement("div", {
       className: "ft"
