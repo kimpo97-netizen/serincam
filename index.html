@@ -6937,7 +6937,6 @@ var PhoneRentalApp = () => {
   var getResModelText = item => [getResModelName(item), getResLens(item)].filter(Boolean).join(' ');
   var renderResModel = item => renderPhoneName(getResModelName(item), getResLens(item));
   var getReviewLensFromMemo = memo => { var m = String(memo || '').match(/렌즈\s*(200mm\s*\+\s*400mm|200mm|400mm)/); return m ? (/\+/.test(m[1]) ? '200+400mm' : m[1]) : ''; };
-  var getReviewTagWithLens = r => { var t = getReviewTag(String(r.model || '')); return t && r.lens ? t + ' · ' + r.lens : t; };
   var renderReviewPickCard = (key, label, selected, onClick, sub) => React.createElement("button", {
     key,
     type: "button",
@@ -11805,7 +11804,7 @@ React.createElement("div", {
       }, discount.toLocaleString(), "원~"));
     })));
   };
-  // [NEW] 2026-12-26 홈 후기용 대여모델 풀네임 (18PM → 아이폰 18 프로맥스, 비보는 렌즈까지)
+  // [NEW] 2026-12-26 홈·대여 후기 페이지용 대여모델 풀네임 (18PM → 아이폰 18 프로맥스, 비보는 렌즈까지)
   var getReviewFullName = r => {
     var tag = getReviewTag(String(r.model || ''));
     var n = (tag && getReviewModelFullName(tag) || String(r.model || '')).replace('vivo', '비보');
@@ -14941,9 +14940,9 @@ React.createElement("div", {
       className: "oh-st"
     }, starRow(Number(review.rating) || 0)), String(review.date || '').replace(/\s*(오전|오후).*$/, '')))), React.createElement("div", {
       className: "tags"
-    }, getReviewTag(review.model) && React.createElement("span", {
+    }, getReviewFullName(review) && React.createElement("span", {
       className: "oh-mb"
-    }, getReviewTagWithLens(review)), (review.venue || review.seat) && React.createElement("span", null, "📍 ", review.venue, " ", review.seat)), review.image && React.createElement("button", {
+    }, getReviewFullName(review)), (review.venue || review.seat) && React.createElement("span", null, "📍 ", review.venue, " ", review.seat)), review.image && React.createElement("button", {
       className: "ph",
       onClick: () => setSelectedImage(review.image)
     }, React.createElement("img", {
