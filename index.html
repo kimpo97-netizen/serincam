@@ -1516,6 +1516,12 @@
 .oh-cs .row .v{font-size:14px;font-weight:700;margin-top:1px;word-break:keep-all}
 .oh-cs .row .s{font-size:12px;color:#5E666C;margin-top:3px;line-height:1.45;white-space:pre-line}
 .oh-cs .row .map{font-size:12px;font-weight:600;color:#13A8DE;margin-top:6px;display:inline-flex;align-items:center;gap:4px}
+/* [NEW] 2026-12-27 공연장 수령 시간 조사: 제출 → 완료 화면 전환 */
+@keyframes ohVtNext{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes ohVtPop{0%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+.oh-vt-next{animation:ohVtNext .4s cubic-bezier(.22,.8,.3,1) both}
+.oh-vt-pop{animation:ohVtPop .45s ease-out .15s both}
+@media (prefers-reduced-motion:reduce){.oh-vt-next,.oh-vt-pop{animation:none}}
 .oh-pt-ask{display:inline-block;font-size:12px;line-height:1.5;color:#5E666C;margin-top:6px;text-align:left;word-break:keep-all}
 .oh-pt-ask u{color:#13A8DE;font-weight:600;text-underline-offset:2px}
 .oh-ptn{border:1px solid #CDEBF7;background:#F4FBFE;border-radius:10px;padding:14px}
@@ -16287,20 +16293,25 @@ React.createElement("div", {
     // 3) 저장 완료
     if (form && form.done) {
       var rest = list.filter(r => r.id !== form.id);
+      // 이미 수령 장소·시간 알림톡을 보낸 예약에는 '아직 확정된 시간이 아니에요'라고 하지 않는다
+      var guided = !!(sel && sel.venueGuideSentAt);
       return React.createElement("div", {
         className: "animate-slide-in"
-      }, head, sec(React.createElement("div", {
+      }, head, React.createElement("div", {
+        key: "done",
+        className: "oh-vt-next"
+      }, sec(React.createElement("div", {
         className: "text-center",
         style: { padding: '10px 0' }
       }, React.createElement("div", {
-        className: "flex justify-center mb-3"
+        className: "flex justify-center mb-3 oh-vt-pop"
       }, ohIll('clock', 64)), React.createElement("p", {
         className: "text-[17px] font-bold mb-1",
         style: { color: '#2F3438' }
-      }, "희망 수령 시간을 받았어요"), React.createElement("p", {
+      }, guided ? "수령 시간을 이미 안내드렸어요" : React.createElement(React.Fragment, null, "투표는 완료되었지만,", React.createElement("br", null), "아직 확정된 시간이 아니에요!")), React.createElement("p", {
         className: "text-[13px] mb-4 break-keep",
         style: { color: '#828C94' }
-      }, "정확한 장소와 시간은 대여 시작일 1일 전에 알림톡으로 안내해드릴게요"), React.createElement("div", {
+      }, guided ? "카톡으로 받은 시간을 확인해주세요" : "정확한 장소와 시간은 대여 시작일 1일 전에 알림톡으로 안내해드릴게요"), React.createElement("div", {
         className: "text-[14px]",
         style: { background: '#F7F9FA', borderRadius: 8, padding: 12, color: '#2F3438' }
       }, sel && React.createElement("p", {
@@ -16312,15 +16323,19 @@ React.createElement("div", {
       }, form.note)))), React.createElement("div", {
         className: "flex gap-2",
         style: { marginTop: 14 }
-      }, rest.length > 0 && React.createElement("button", {
-        onClick: () => pickPickupTime(rest.find(r => !r.pickupTimePref) || rest[0]),
+      }, React.createElement("button", {
+        onClick: () => { setPickupTime(Object.assign({}, form, { done: false, from: 'back' })); window.scrollTo(0, 0); },
         className: "ohg-btn g flex-1",
         style: { padding: 13 }
-      }, "다른 예약도 답하기"), React.createElement("button", {
+      }, "다시 투표하기"), React.createElement("button", {
         onClick: goMy,
         className: "ohg-btn o flex-1",
         style: { padding: 13 }
-      }, "마이페이지로")));
+      }, "마이페이지")), rest.length > 0 && React.createElement("button", {
+        onClick: () => { setPickupTime(Object.assign(pickupTimeFormFor(rest.find(r => !r.pickupTimePref) || rest[0]), { from: 'next' })); window.scrollTo(0, 0); },
+        className: "ohg-btn g w-full",
+        style: { padding: 13, marginTop: 8 }
+      }, "다른 예약도 답하기")));
     }
 
     // 4) 예약 선택 → 희망 시간(여러 개 선택 가능) + 요청사항
@@ -16336,7 +16351,10 @@ React.createElement("div", {
     var valid = !!form && prefs.length > 0;
     return React.createElement("div", {
       className: "animate-slide-in"
-    }, head, intro, sec(React.createElement(React.Fragment, null, secTitle("공연장 수령 예약"), React.createElement("div", {
+    }, head, React.createElement("div", {
+      key: "vote",
+      className: form && form.from ? 'oh-vt-next' : undefined
+    }, intro, sec(React.createElement(React.Fragment, null, secTitle("공연장 수령 예약"), React.createElement("div", {
       className: "space-y-1.5"
     }, list.map(r => {
       var on = form && r.id === form.id;
@@ -16406,7 +16424,7 @@ React.createElement("div", {
       disabled: !valid || form.saving,
       className: `w-full text-white font-bold text-[16px] ${!valid || form.saving ? 'opacity-40' : ''}`,
       style: { marginTop: 14, padding: 15, borderRadius: 8, background: '#13A8DE' }
-    }, form.saving ? '저장 중...' : sel && sel.pickupTimePref ? '수정하기' : '제출하기'));
+    }, form.saving ? '저장 중...' : sel && sel.pickupTimePref ? '수정하기' : '제출하기')));
   };
   var renderEventsPage = () => React.createElement("div", null, ohPageHead("이벤트"), React.createElement("div", {
     className: "oh-evlead"
