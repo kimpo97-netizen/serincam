@@ -1329,6 +1329,50 @@
 .oh-ref-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:8px;background:#E7F6FC}
 .oh-ref-code b{font-size:22px;font-weight:800;letter-spacing:.1em;color:#0A8CBC}
 .oh-ref-code button{flex-shrink:0;padding:9px 14px;border-radius:8px;background:#13A8DE;color:#fff;font-size:13px;font-weight:700}
+/* [NEW] 2027-01-01 포인트 페이지 */
+.oh-pt-go{display:flex;align-items:center;gap:8px;width:100%;text-align:left;color:#2F3438}
+.oh-pt-go span{flex:1;font-size:17px;font-weight:700}
+.oh-pt-go small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#828C94}
+.oh-pt-go b{font-size:20px;font-weight:800;color:#0A8CBC}
+.oh-msec .oh-pt-box{margin-top:16px}
+.oh-pt h3{margin:28px 0 10px;font-size:17px;font-weight:700;color:#2F3438}
+.oh-pt-bal{margin-top:12px;padding:20px;border-radius:12px;background:#13A8DE;color:#fff}
+.oh-pt-bal span,.oh-pt-bal small{display:block;font-size:13px}
+.oh-pt-bal b{display:block;margin:4px 0 8px;font-size:32px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.oh-pt-box{margin-top:10px;padding:16px;border:1px solid #EAEDEF;border-radius:12px;background:#fff}
+.oh-pt-t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#2F3438}
+.oh-pt-t b{margin-left:auto;color:#0A8CBC;font-weight:800;white-space:nowrap}
+.oh-pt-t b.off{color:#828C94;font-size:13px;font-weight:600}
+.oh-pt-box .oh-ref-code{margin-top:12px}
+.oh-pt-box a{color:#0A8CBC;font-weight:700}
+.oh-pt-r{font-size:15px;font-weight:700;color:#2F3438}
+.oh-pt-r small{margin-left:8px;font-size:13px;font-weight:400;color:#828C94}
+.oh-pt-g{margin-top:12px;padding-top:12px;border-top:1px solid #EAEDEF}
+.oh-pt-btns{display:flex;gap:8px;margin-top:10px}
+.oh-pt-btns button{flex:1;min-height:44px;border:1.5px solid #DADDE0;border-radius:8px;background:#fff;font-size:14px;font-weight:700;color:#2F3438}
+.oh-pt-btns button.on{border-color:#13A8DE;background:#E7F6FC;color:#0A8CBC}
+.oh-pt-row input{text-transform:none;letter-spacing:0;font-weight:500}
+.oh-pt-form{margin-top:12px;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
+.oh-pt-form a{display:inline-block;margin-top:6px}
+.oh-pt-form input[type=url]{width:100%;height:46px;margin-top:10px;padding:0 14px;border:1.5px solid #DADDE0;border-radius:8px;font-size:16px;color:#2F3438}
+.oh-pt-file{display:flex;align-items:center;justify-content:center;min-height:72px;margin-top:10px;border:1.5px dashed #C2C8CC;border-radius:8px;font-size:14px;font-weight:700;color:#0A8CBC;cursor:pointer;overflow:hidden}
+.oh-pt-file img{max-height:220px}
+.oh-pt-file input{position:absolute;width:1px;height:1px;opacity:0}
+.oh-pt-file:focus-within{border-color:#13A8DE}
+.oh-pt-btn{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:8px;background:#13A8DE;color:#fff;font-size:15px;font-weight:700}
+.oh-pt-btn:disabled{background:#C2C8CC}
+.oh-pt-empty{padding:48px 0;text-align:center;font-size:15px;color:#5A646B}
+.oh-pt-tabs{display:flex;gap:6px;margin-bottom:4px}
+.oh-pt-tabs button{min-height:36px;padding:0 14px;border-radius:18px;background:#F1F3F5;font-size:13px;font-weight:700;color:#5A646B}
+.oh-pt-tabs button.on{background:#2F3438;color:#fff}
+.oh-pt-log li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #EAEDEF;font-size:15px;color:#2F3438}
+.oh-pt-log small{display:block;margin-top:2px;font-size:13px;color:#828C94}
+.oh-pt-log b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.oh-pt-log b.in{color:#0A8CBC}
+.oh-pt-none{padding:28px 0;text-align:center;font-size:14px;color:#828C94}
+.oh-pt-note{margin-top:20px;padding-left:16px;list-style:disc;font-size:13px;line-height:1.6;color:#828C94;word-break:keep-all}
+.oh-pt-info{padding:16px;border-radius:12px;background:#E7F6FC;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
+.oh-pt-info b{display:block;margin-bottom:2px;font-size:15px;color:#2F3438}
 .oh-ref-bal{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:#828C94}
 .oh-ref-bal b{color:#2F3438;font-weight:700}
 .oh-final{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--oh-line);margin-top:10px;padding-top:14px;font-size:18px;font-weight:800}
@@ -3519,9 +3563,9 @@ var renderOhBanner = (key, maxDiscount, phoneImg) => {
     style: { background: '#D6F0FA' }
   }, React.createElement("div", {
     className: "ohb-tx"
-  }, React.createElement("small", null, "리뷰·팔로우만 하면 누구나"), React.createElement("b", null, "예약할 때 바로 할인!")), React.createElement("div", {
+  }, React.createElement("small", null, "리뷰·팔로우만 하면 누구나"), React.createElement("b", null, "포인트를 드려요!")), React.createElement("div", {
     className: "ohb-coupon"
-  }, React.createElement("small", null, "최대 할인"), React.createElement("b", null, maxDiscount.toLocaleString(), React.createElement("i", null, "원"))));
+  }, React.createElement("small", null, "최대 적립"), React.createElement("b", null, maxDiscount.toLocaleString(), React.createElement("i", null, "P"))));
   if (key === 'venue') return React.createElement("div", {
     className: "ohb",
     style: { background: '#D9F3E7' }
@@ -3564,7 +3608,7 @@ var renderOhBanner = (key, maxDiscount, phoneImg) => {
 // [NEW] 2026-10-24 홈 맨 위로 버튼 (스크롤을 내리면 나타남)
 // [NEW] 2026-10-24 팔로우 확인 진행바(A안): 확인 중엔 시간에 맞춰 차오르며 문구가 바뀌고, 결과가 나오면 색으로 끝까지 참
 var OH_FOLLOW_BAR = { checking: ['#13A8DE', '#CDEFFB'], ok: ['#2EAA78', '#D5F0E5'], notfound: ['#F04452', '#FDE2E4'], pending: ['#E8820C', '#FFEBD2'] };
-// [NEW] 2027-01-01 추천 코드 — 입력한 손님은 이번 예약, 추천한 손님은 (그 예약 반납완료 후) 다음 예약에서 할인. 금액은 서버 referral_amount() 와 같아야 함
+// [NEW] 2027-01-01 추천 코드 — 입력한 손님은 이번 예약, 추천한 손님은 (그 예약이 확정되면) 다음 예약에서 할인. 금액은 서버 referral_amount() 와 같아야 함
 var REFERRAL_DISCOUNT = 3000;
 var fetchMyReferral = async (name, phone) => {
   try {
@@ -3574,7 +3618,19 @@ var fetchMyReferral = async (name, phone) => {
     return null;
   }
 };
-var OhReferralCard = ({ name, phone, toast }) => {
+// [NEW] 2027-01-01 포인트 — 리뷰·팔로우 즉시 할인 대신 포인트로 지급 (금액은 서버 point_amount() 와 같아야 함)
+var POINTS = { simple: 2000, sns: 5000, follow: 2000 };
+var POINT_MAX = POINTS.simple + POINTS.sns + POINTS.follow * 2;
+var ptNum = n => Number(n || 0).toLocaleString() + 'P';
+var fetchMyPoints = async (name, phone) => {
+  try {
+    var { data, error } = await sb.rpc('get_my_points', { p_name: name, p_phone: phone });
+    return error ? { error: true } : data || { empty: true };
+  } catch (e) {
+    return { error: true };
+  }
+};
+var OhReferralCard = ({ name, phone, toast, onPoints }) => {
   var [info, setInfo] = useState(null);
   useEffect(() => {
     var alive = true;
@@ -3582,10 +3638,19 @@ var OhReferralCard = ({ name, phone, toast }) => {
     if (name && phone) fetchMyReferral(name, phone).then(d => { if (alive) setInfo(d); });
     return () => { alive = false; };
   }, [name, phone]);
-  if (!info || !info.code) return null; // 예약 이력이 없거나 서버 준비 전이면 숨김
-  var won = REFERRAL_DISCOUNT.toLocaleString() + '원';
+  return React.createElement("div", {
+    className: "oh-msec"
+  }, React.createElement("button", {
+    type: "button",
+    className: "oh-pt-go",
+    onClick: onPoints
+  }, React.createElement("span", null, "내 포인트", React.createElement("small", null, "받기 · 내역 보기")), React.createElement("b", null, info ? ptNum(info.balance) : ''), React.createElement(Icons.ChevronRight, {
+    size: 18
+  })), info && info.code && React.createElement(OhReferralCode, { code: info.code, toast }));
+};
+var OhReferralCode = ({ code, toast }) => {
   var share = async () => {
-    var text = `세린캠에서 예약할 때 추천 코드 ${info.code} 를 입력하면 ${won} 할인돼요!\nhttps://serincam.com`;
+    var text = `세린캠에서 예약할 때 추천 코드 ${code} 를 입력하면 ${REFERRAL_DISCOUNT.toLocaleString()}원 할인돼요!\nhttps://serincam.com`;
     if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
       try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
@@ -3597,19 +3662,262 @@ var OhReferralCard = ({ name, phone, toast }) => {
     }
   };
   return React.createElement("div", {
-    className: "oh-msec"
+    className: "oh-pt-box"
   }, React.createElement("p", {
-    className: "hd"
-  }, "친구 추천"), React.createElement("div", {
+    className: "oh-pt-t"
+  }, "친구 추천", React.createElement("b", null, ptNum(REFERRAL_DISCOUNT))), React.createElement("div", {
     className: "oh-ref-code"
-  }, React.createElement("b", null, info.code), React.createElement("button", {
+  }, React.createElement("b", null, code), React.createElement("button", {
     type: "button",
     onClick: share
-  }, "공유하기")), React.createElement("div", {
-    className: "oh-ref-bal"
-  }, React.createElement("span", null, "사용할 수 있는 적립금"), React.createElement("b", null, Number(info.balance || 0).toLocaleString(), "원")), React.createElement("p", {
+  }, "공유하기")), React.createElement("p", {
     className: "oh-ref-msg"
-  }, `친구가 내 코드로 예약하면 친구는 바로 ${won} 할인, 나는 친구가 반납을 마치면 ${won}이 적립돼요. 적립금은 다음 예약 결제 단계에서 쓸 수 있어요.`));
+  }, `친구는 예약할 때 바로 ${REFERRAL_DISCOUNT.toLocaleString()}원 할인, 나는 친구 예약이 확정되면 ${ptNum(REFERRAL_DISCOUNT)}를 받아요. 친구 예약이 취소·환불되면 아직 쓰지 않은 포인트는 빠져요.`));
+};
+// 리뷰 인증 (카카오맵·X·블로그)
+var PT_CHANNELS = {
+  kakao: { group: 'simple', label: '카카오맵', guide: "카카오맵에서 '세린캠'을 검색해 사진과 별점 리뷰를 남긴 뒤, 리뷰 화면을 캡처해서 올려주세요.", url: 'https://kko.to/dWVAAUgIPZ' },
+  x: { group: 'sns', label: 'X(트위터)', guide: '사진과 해시태그 #세린울트라대여 #울트라대여 를 넣어 전체 공개로 올린 뒤, 게시물 링크를 붙여 넣어주세요.', ph: 'https://x.com/아이디/status/…' },
+  blog: { group: 'sns', label: '네이버 블로그', guide: "장소에 '세린캠'을 추가하고 사진과 후기를 전체 공개로 쓴 뒤, 글 링크를 붙여 넣어주세요.", ph: 'https://blog.naver.com/…' }
+};
+var OhPointClaim = ({ channel, resId, name, phone, compress, toast, onDone }) => {
+  var ch = PT_CHANNELS[channel];
+  var [link, setLink] = useState('');
+  var [img, setImg] = useState('');
+  var [busy, setBusy] = useState(false);
+  var [err, setErr] = useState('');
+  var submit = async () => {
+    setErr('');
+    if (ch.ph ? !link.trim() : !img) return setErr(ch.ph ? '게시물 링크를 붙여 넣어주세요' : '리뷰 캡처를 올려주세요');
+    setBusy(true);
+    var st = 'error';
+    try {
+      var path = null;
+      if (!ch.ph) {
+        path = `claims/${Date.now()}_${Math.random().toString(36).slice(2, 10)}.jpg`;
+        var blob = await (await fetch(img)).blob();
+        var up = await sb.storage.from('point-proofs').upload(path, blob, { contentType: 'image/jpeg' });
+        if (up.error) throw up.error;
+      }
+      var { data, error } = await sb.rpc('submit_point_claim', { p_name: name, p_phone: phone, p_reservation_id: resId, p_channel: channel, p_link: ch.ph ? link.trim() : null, p_proof: path });
+      if (!error && data) st = data;
+    } catch (e) {
+      console.error('리뷰 인증 신청 실패:', e);
+    }
+    setBusy(false);
+    if (st === 'ok') {
+      toast(ch.ph ? '신청했어요. 게시물을 확인하고 있어요' : '신청했어요. 세린캠이 확인하면 포인트를 드려요');
+      return onDone(ch.ph ? resId : null);
+    }
+    setErr({ invalid: ch.label + ' 게시물 링크가 맞는지 확인해주세요', notfound: '포인트를 받을 수 있는 예약이 아니에요', duplicate: '이미 신청했거나 포인트를 받은 예약이에요', used_link: '이미 사용한 링크예요' }[st] || '신청하지 못했어요. 잠시 후 다시 시도해주세요');
+  };
+  return React.createElement("div", {
+    className: "oh-pt-form"
+  }, React.createElement("p", null, ch.guide), ch.url && React.createElement("a", {
+    href: ch.url,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "카카오맵 열기 ↗"), ch.ph ? React.createElement("input", {
+    type: "url",
+    size: 1,
+    value: link,
+    "aria-label": ch.label + ' 링크',
+    placeholder: ch.ph,
+    onChange: e => setLink(e.target.value)
+  }) : React.createElement("label", {
+    className: "oh-pt-file"
+  }, img ? React.createElement("img", { src: img, alt: "올릴 캡처" }) : "캡처 사진 고르기", React.createElement("input", {
+    type: "file",
+    accept: "image/*",
+    onChange: e => { if (e.target.files[0]) compress(e.target.files[0], (s, hd) => setImg(hd)); }
+  })), err && React.createElement("p", {
+    className: "oh-ref-msg no",
+    role: "alert"
+  }, err), React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn",
+    disabled: busy,
+    onClick: submit
+  }, busy ? '신청하는 중' : '포인트 신청하기'));
+};
+var OhPointFollow = ({ k, acc, done, mine, icon, name, phone, customer, onDone }) => {
+  var [id, setId] = useState('');
+  var [st, setSt] = useState('idle');
+  var alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  var check = async () => {
+    if (!id.trim()) return setSt('invalid');
+    setSt('checking');
+    var r = null;
+    try {
+      var { data, error } = await sb.rpc('claim_follow_points', { p_name: name, p_phone: phone, p_platform: k, p_handle: id });
+      if (!error) r = data;
+    } catch (e) {}
+    if (!alive.current) return;
+    if (!r) return setSt('error');
+    if (r.status === 'done') return onDone();
+    if (r.status !== 'pending' || !r.id) return setSt(r.status === 'notfound' ? 'nores' : r.status);
+    // 매장 PC 확인 결과를 기다림. 화면을 닫아도 확인되면 서버가 자동으로 지급
+    for (var end = Date.now() + 120000; Date.now() < end;) {
+      await new Promise(res => setTimeout(res, 1500));
+      if (!alive.current) return;
+      try {
+        var q = await sb.rpc('get_follow_check', { p_id: r.id });
+        if (q.data === 'ok') return onDone();
+        if (q.data === 'notfound') return setSt('notfound');
+      } catch (e) {}
+    }
+    if (alive.current) setSt('later');
+  };
+  var msg = { checking: '팔로우를 확인하고 있어요', invalid: '아이디를 확인해주세요', used: '이미 포인트를 받은 아이디예요', nores: '예약이 확정된 뒤에 받을 수 있어요', notfound: '팔로우를 찾지 못했어요. 팔로우했는지, 아이디가 맞는지 확인해주세요', later: '확인이 늦어지고 있어요. 확인되면 자동으로 포인트를 드려요', busy: '지금은 확인이 몰려 있어요. 잠시 후 다시 시도해주세요', error: '확인하지 못했어요. 잠시 후 다시 시도해주세요' }[st];
+  return React.createElement("div", {
+    className: "oh-pt-box"
+  }, React.createElement("p", {
+    className: "oh-pt-t"
+  }, icon, k === 'x' ? 'X 팔로우' : '인스타그램 팔로우', React.createElement("b", {
+    className: done ? 'off' : ''
+  }, mine && mine.revoked ? '회수됐어요' : done ? '받았어요' : ptNum(POINTS.follow))), done && mine && React.createElement("p", {
+    className: "oh-ref-msg",
+    style: { overflowWrap: 'anywhere' }
+  }, React.createElement("b", null, '@' + mine.id), mine.revoked ? ' 계정의 팔로우 포인트가 회수됐어요' : ` 계정으로 ${ptNum(POINTS.follow)}를 받았어요`), !done && React.createElement(React.Fragment, null, React.createElement("p", {
+    className: "oh-ref-msg"
+  }, React.createElement("a", {
+    href: acc.url,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, acc.handle + ' 열기 ↗'), customer ? ' 팔로우한 뒤 내 아이디를 적어주세요' : ' 예약이 확정되면 받을 수 있어요'), customer && React.createElement("div", {
+    className: "oh-ref-row oh-pt-row"
+  }, React.createElement("input", {
+    type: "text",
+    size: 1,
+    autoCapitalize: "none",
+    "aria-label": acc.label + ' 아이디',
+    placeholder: "내 아이디 (예: serin_fan)",
+    value: id,
+    readOnly: st === 'checking',
+    onChange: e => { setId(e.target.value); setSt('idle'); },
+    onKeyDown: e => { if (e.key === 'Enter' && st !== 'checking') check(); }
+  }), React.createElement("button", {
+    type: "button",
+    disabled: st === 'checking',
+    onClick: check
+  }, st === 'checking' ? '확인 중' : '확인')), msg && React.createElement("p", {
+    className: "oh-ref-msg" + (['checking', 'later'].includes(st) ? '' : ' no'),
+    "aria-live": "polite"
+  }, msg)));
+};
+var PT_STATE = { done: '받았어요', pending: '확인 중', discounted: '할인 받은 예약' };
+var OhPointPage = ({ name, phone, tick, toast, compress, modelName, accounts, followIcon, onReview, onLogin }) => {
+  var [info, setInfo] = useState(null);
+  var [n, setN] = useState(0);
+  var [open, setOpen] = useState('');
+  var [tab, setTab] = useState('all');
+  useEffect(() => {
+    var alive = true;
+    if (name && phone) fetchMyPoints(name, phone).then(d => { if (alive) setInfo(d); });
+    return () => { alive = false; };
+  }, [name, phone, tick, n]);
+  var [watch, setWatch] = useState(null); // 자동 검사 결과를 기다리는 예약
+  var reload = id => { setOpen(''); setN(v => v + 1); if (id && typeof id === 'number') setWatch({ id, left: 6 }); };
+  useEffect(() => {
+    if (!watch) return;
+    var t = setTimeout(async () => {
+      var d = await fetchMyPoints(name, phone);
+      var r = d && d.reviews && d.reviews.find(v => v.id === watch.id);
+      if (r) setInfo(d);
+      if (r && r.sns === 'done') {
+        toast(ptNum(POINTS.sns) + '를 받았어요');
+        return setWatch(null);
+      }
+      if (watch.left > 1) return setWatch({ id: watch.id, left: watch.left - 1 });
+      toast('세린캠이 직접 확인한 뒤 포인트를 드릴게요');
+      setWatch(null);
+    }, 3000);
+    return () => clearTimeout(t);
+  }, [watch]);
+  var got = p => { toast(ptNum(p) + '를 받았어요'); reload(); };
+  if (!name || !phone) return React.createElement("div", {
+    className: "oh-pt-empty"
+  }, React.createElement("p", null, "예약을 조회하면 내 포인트를 볼 수 있어요"), React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn",
+    onClick: onLogin
+  }, "내 예약 조회하기"));
+  if (!info) return React.createElement("p", { className: "oh-pt-empty" }, "포인트를 불러오고 있어요");
+  if (info.error || info.empty) return React.createElement("div", {
+    className: "oh-pt-empty"
+  }, React.createElement("p", null, info.error ? "포인트를 불러오지 못했어요" : "예약하면 포인트를 받을 수 있어요"), info.error && React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn",
+    onClick: reload
+  }, "다시 불러오기"));
+  var log = (info.log || []).filter(l => tab === 'all' || (tab === 'in' ? l.amount > 0 : l.amount < 0));
+  var day = v => { var d = new Date(v); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
+  var short = v => { var m = String(v || '').match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${+m[1]}/${+m[2]}` : ''; };
+  var group = (r, g, title, btns) => {
+    var st = r[g];
+    return React.createElement("div", {
+      className: "oh-pt-g"
+    }, React.createElement("p", {
+      className: "oh-pt-t"
+    }, title, React.createElement("b", {
+      className: PT_STATE[st] ? 'off' : ''
+    }, PT_STATE[st] || ptNum(POINTS[g]))), !PT_STATE[st] && React.createElement(React.Fragment, null, st === 'rejected' && React.createElement("p", {
+      className: "oh-ref-msg no"
+    }, "리뷰를 확인하지 못했어요. 내용을 확인하고 다시 신청해주세요."), React.createElement("div", {
+      className: "oh-pt-btns"
+    }, btns.map(([c, label]) => React.createElement("button", {
+      key: c,
+      type: "button",
+      "aria-expanded": c === 'home' ? undefined : open === r.id + c,
+      className: open === r.id + c ? 'on' : '',
+      onClick: () => c === 'home' ? onReview(r) : setOpen(o => o === r.id + c ? '' : r.id + c)
+    }, label))), btns.map(([c]) => c !== 'home' && open === r.id + c && React.createElement(OhPointClaim, {
+      key: c,
+      channel: c,
+      resId: r.id,
+      name, phone, compress, toast,
+      onDone: reload
+    }))));
+  };
+  return React.createElement("div", {
+    className: "oh-pt"
+  }, React.createElement("div", {
+    className: "oh-pt-bal"
+  }, React.createElement("span", null, "사용할 수 있는 포인트"), React.createElement("b", null, ptNum(info.balance)), React.createElement("small", null, "1P = 1원 · 다음 예약 결제 단계에서 쓸 수 있어요")), React.createElement("h3", null, "포인트 받기"), info.reviews.length === 0 && React.createElement("div", {
+    className: "oh-pt-box"
+  }, React.createElement("p", {
+    className: "oh-pt-t"
+  }, "리뷰 쓰기", React.createElement("b", null, '최대 ' + ptNum(POINTS.simple + POINTS.sns))), React.createElement("p", {
+    className: "oh-ref-msg"
+  }, "대여를 시작한 날부터 반납일 후 30일까지 리뷰를 쓰고 받을 수 있어요.")), info.reviews.map(r => React.createElement("div", {
+    key: r.id,
+    className: "oh-pt-box"
+  }, React.createElement("p", {
+    className: "oh-pt-r"
+  }, modelName(r.model), React.createElement("small", null, `${short(r.startDate)} ~ ${short(r.endDate)}`)), group(r, 'simple', '간편 리뷰', [['home', '홈페이지'], ['kakao', '카카오맵']]), group(r, 'sns', 'SNS 리뷰', [['x', 'X(트위터)'], ['blog', '네이버 블로그']]))), ['x', 'insta'].map(k => React.createElement(OhPointFollow, {
+    key: k,
+    k, acc: accounts[k], done: info.follow[k], mine: (info.accounts || {})[k], icon: followIcon(k), name, phone, customer: info.customer,
+    onDone: () => got(POINTS.follow)
+  })), info.code && React.createElement(OhReferralCode, { code: info.code, toast }), React.createElement("h3", null, "포인트 내역"), React.createElement("div", {
+    className: "oh-pt-tabs"
+  }, [['all', '전체'], ['in', '받음'], ['out', '나감']].map(([k, l]) => React.createElement("button", {
+    key: k,
+    type: "button",
+    "aria-pressed": tab === k,
+    className: tab === k ? 'on' : '',
+    onClick: () => setTab(k)
+  }, l))), log.length === 0 ? React.createElement("p", {
+    className: "oh-pt-none"
+  }, "아직 내역이 없어요") : React.createElement("ul", {
+    className: "oh-pt-log"
+  }, log.map((l, i) => React.createElement("li", {
+    key: i
+  }, React.createElement("span", null, l.label, React.createElement("small", null, day(l.at))), React.createElement("b", {
+    className: l.amount > 0 ? 'in' : ''
+  }, (l.amount > 0 ? '+' : '-') + ptNum(Math.abs(l.amount)))))), React.createElement("ul", {
+    className: "oh-pt-note"
+  }, React.createElement("li", null, "홈페이지 리뷰는 등록하면 바로, X·블로그 리뷰는 게시물이 확인되면 바로 드려요. 카카오맵 리뷰와 자동으로 확인되지 않는 글은 세린캠이 직접 확인해요."), React.createElement("li", null, "간편 리뷰와 SNS 리뷰는 예약마다 각각 한 번, 팔로우는 계정마다 한 번 받을 수 있어요."), React.createElement("li", null, "포인트를 쓴 예약을 취소하면 쓴 포인트를 돌려드려요.")));
 };
 var OhFollowProgress = ({ st, handle, cls, msg }) => {
   var [k, setK] = React.useState(0);
@@ -3843,7 +4151,8 @@ var HomeBannerSlider = ({
   onPackage,
   onPhone,
   phoneImg,
-  onGalaxy
+  onGalaxy,
+  onPoint
 }) => {
   var slides = [GALAXY_1PLUS1_ENABLED && GALAXY_1PLUS1_BANNER && {
     key: 'g11',
@@ -3857,8 +4166,8 @@ var HomeBannerSlider = ({
     render: () => renderOhBanner('vivo', 0, phoneImg)
   }, {
     key: 'follow',
-    label: '팔로우·리뷰 이벤트 최대 ' + maxDiscount.toLocaleString() + '원 할인 — 예약하기',
-    onClick: onBook,
+    label: '팔로우·리뷰하면 최대 ' + maxDiscount.toLocaleString() + ' 포인트 — 포인트 보기',
+    onClick: onPoint || onBook,
     render: () => renderOhBanner('follow', maxDiscount)
   }, {
     key: 'venue',
@@ -3997,6 +4306,7 @@ var PhoneRentalApp = () => {
   var PAGE_PARAM_MAP = {
     mypage: { activeNav: 'my', viewMode: 'myPage' },
     privacy: { activeNav: 'home', viewMode: 'privacyPage' }, // [NEW] 개인정보처리방침 전용 페이지
+    points: { activeNav: 'my', viewMode: 'points' }, // [NEW] 2027-01-01 포인트
     terms: { activeNav: 'home', viewMode: 'termsPage' }, // [NEW] 2026-12-15 이용약관 전용 페이지 (카카오 간편가입 약관 URL)
     lookup: { activeNav: 'mypage', viewMode: 'lookup' },
     qna: { activeNav: 'qna', viewMode: 'qna' },
@@ -4253,7 +4563,7 @@ var PhoneRentalApp = () => {
   var [followIds, setFollowIds] = useState({ x: '', insta: '' });
   var FOLLOW_DISCOUNT = 2000; // 2026-10-18 4,000원 → 2,000원으로 조정
   // [NEW] 팔로우 할인 공개 여부 (2026-10-14 숨김 → 2026-10-18 다시 공개). false 로 바꾸면 예약 1단계 팔로우 할인·모델 카드 최대 할인가·패키지 가격에서 빠짐
-  var FOLLOW_DISCOUNT_ENABLED = true;
+  var FOLLOW_DISCOUNT_ENABLED = false; // [CHANGED] 2027-01-01 즉시 할인 → 포인트
   // [NEW] 2026-10-24 홈 상단 '이벤트' 탭 노출 여부 (이벤트 페이지·팔로우 인증·파트너스는 만들어 둔 상태, true 로 바꾸면 바로 보임)
   var OH_EVENTS_ENABLED = false;
   var FOLLOW_ACCOUNTS = {
@@ -4518,6 +4828,7 @@ var PhoneRentalApp = () => {
   var REFERRAL_EMPTY = { code: '', status: 'idle', phone: '' };
   var [referral, setReferral] = useState(REFERRAL_EMPTY);
   var [refCredit, setRefCredit] = useState({ balance: 0, phone: '', use: false });
+  var [pointTick, setPointTick] = useState(0); // [NEW] 후기를 쓰면 포인트 페이지를 다시 불러옴
   var resetReferral = () => {
     setReferral(REFERRAL_EMPTY);
     setRefCredit({ balance: 0, phone: '', use: false });
@@ -4609,7 +4920,7 @@ var PhoneRentalApp = () => {
     }, refCredit.use && React.createElement(Icons.Check, {
       size: 14,
       className: "text-white"
-    })), "추천 적립금 사용", React.createElement("b", null, refCredit.balance.toLocaleString(), "원")));
+    })), "포인트 사용", React.createElement("b", null, ptNum(refCredit.balance))));
   };
   var [showWhyVerify, setShowWhyVerify] = useState(false); // [NEW] '왜 인증해야 하나요?' 안내 팝업 // 연결된 예약자 정보 { name, phone(숫자만) }
   var [kakaoLinkOpen, setKakaoLinkOpen] = useState(false); // 첫 로그인 시 예약자 정보 연결 팝업
@@ -5888,7 +6199,7 @@ var PhoneRentalApp = () => {
   // 화면에 보이는 '최대 할인가'(getPackagePrice)는 리뷰·팔로우 할인을 모두 받았을 때 = 1일 요금 − 12,000원 + 공연장 수령비 3,000원
   // 반납일 = 공연일 다음 날부터 가장 빠른 평일(공휴일 제외) → getReturnDate(공연일, 'post')와 동일
   // [NEW] 팔로우 할인 포함 — 리뷰 7,000 + 계좌이체 1,000 + 팔로우(X·인스타 각 FOLLOW_DISCOUNT)
-  var PACKAGE_DISCOUNT = 8000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0); // 팔로우 할인 숨김 중이면 8,000원
+  var PACKAGE_DISCOUNT = 1000; // [CHANGED] 2027-01-01 계좌이체 할인만 (리뷰·팔로우는 포인트)
   var PACKAGE_VENUE_FEE = 4000; // [CHANGED] 2026-12-14 패키지 공연장 수령비도 일반과 같이 4,000 (11-17 3,000)
   var PACKAGE_REVIEW_DAYS = 5;
   // [NEW] 2026-12-10 비보 겨울 패키지 2종 — 택배·사무실 수령 → 12/28(월) 우체국택배 반납, 고정가(수령비·계좌이체 할인·200mm 렌즈 포함, 리뷰 할인 없음)
@@ -5915,7 +6226,7 @@ var PhoneRentalApp = () => {
   var getVivoPkgList = () => VIVO_POST_PKGS.filter(x => getKSTToday().getTime() <= x._start.getTime());
   var getVivoPkgRegular = (phone, x) => getModelFee(phone, x.days) + 4000 - 1000; // 같은 기간 일반 예약(택배 수령·계좌이체) 금액
   // [CHANGED] 2026-12-10 리뷰·팔로우 할인 적용 → 카드·안내는 최대 할인가(리뷰 7,000 + 팔로우)로 표시
-  var getVivoPkgMin = x => x.price - 7000 - (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0);
+  var getVivoPkgMin = x => x.price; // [CHANGED] 2027-01-01
   var sameDayD = (a, b) => !!(a && b) && new Date(a).setHours(0, 0, 0, 0) === new Date(b).setHours(0, 0, 0, 0);
   // [NEW] 2026-12-10 예약하기에서 비보 + 패키지 날짜(수령일~마지막 사용일)가 정확히 같으면 크리스마스 패키지로 적용, 더 길거나 짧으면 일반 요금
   // [CHANGED] 2026-12-10 시작일이 12/24·12/25이고 마지막 사용일이 패키지(12/27)와 같거나 더 길면 패키지 적용 — 더 긴 날은 1일 40,000원씩 추가
@@ -6123,9 +6434,9 @@ var PhoneRentalApp = () => {
       style: { color: '#FF7777' }
     }, "우체국 택배"))), React.createElement("p", {
       className: "oh-pk-note"
-    }, `* ${pkgFmt(c._start)}부터 ${pkgFmt(c.useEnd)}까지 ${c.days}일 쓰고 ${pkgFmt(ret)}에 우체국택배로 반납해요. 패키지가 ${c.extraDays ? `${c.basePrice.toLocaleString()}원 + ${c.extraDays}일 연장 ${(c.extraDays * VIVO_PKG_EXTRA_DAY).toLocaleString()}원 = ` : ""}${c.price.toLocaleString()}원에 수령비·계좌이체 할인·200mm 렌즈가 포함되고, 리뷰·팔로우 할인을 모두 받으면 ${getVivoPkgMin(c).toLocaleString()}원이에요.`), React.createElement("p", {
+    }, `* ${pkgFmt(c._start)}부터 ${pkgFmt(c.useEnd)}까지 ${c.days}일 쓰고 ${pkgFmt(ret)}에 우체국택배로 반납해요. 패키지가 ${c.extraDays ? `${c.basePrice.toLocaleString()}원 + ${c.extraDays}일 연장 ${(c.extraDays * VIVO_PKG_EXTRA_DAY).toLocaleString()}원 = ` : ""}${c.price.toLocaleString()}원에 수령비·계좌이체 할인·200mm 렌즈가 포함돼요. 보유한 포인트는 결제 단계에서 쓸 수 있어요.`), React.createElement("p", {
       className: "oh-pk-note"
-    }, "* 수령 방법(공연장·택배·사무실)은 다음 단계에서 고를 수 있어요. 리뷰·팔로우 할인은 아래에서 고를 수 있어요.")));
+    }, "* 수령 방법(공연장·택배·사무실)은 다음 단계에서 고를 수 있어요.")));
   };
   // 1단계: 공연 날짜 선택 + 반납일 자동 + 이용 방법 모션그래픽
   var renderPackagePicker = () => {
@@ -7064,7 +7375,7 @@ var PhoneRentalApp = () => {
       activeNav: setActiveNav, viewMode: setViewMode, step: setStep, activeTab: setActiveTab, selectedPhone: setSelectedPhone,
       startDate: setStartDate, endDate: setEndDate, usageDays: setUsageDays, concertDateHint: setConcertDateHint,
       insurance: setInsurance, batteryCount: setBatteryCount, lensOption: setLensOption, deliveryMethod: setDeliveryMethod, returnMethod: setReturnMethod,
-      dataBackup: setDataBackup, discounts: setDiscounts, follows: setFollows, followIds: setFollowIds, paymentMethod: setPaymentMethod,
+      dataBackup: setDataBackup, paymentMethod: setPaymentMethod,
       userInfo: setUserInfo, quickFeeAddress: setQuickFeeAddress, quickFeeResult: setQuickFeeResult, agreements: setAgreements,
       selectedVenue: setSelectedVenue, selectedConcert: setSelectedConcert, isPackage: setIsPackage, packageConcert: setPackageConcert, packageDates: setPackageDates,
       currentMonth: setCurrentMonth, isManualAddress: setIsManualAddress
@@ -7263,10 +7574,21 @@ var PhoneRentalApp = () => {
         seat: reviewForm.seat || '',
         lens: isReviewVivo(reviewForm.model) ? reviewForm.lens || null : null // [NEW] 2026-12-13 비보 렌즈
       };
-      var {
-        error
-      } = await sb.from('reviews').insert(reviewData);
-      if (error) throw error;
+      // [NEW] 2027-01-01 내 예약에서 쓴 후기는 서버가 저장하면서 포인트를 바로 지급 (실패하면 후기만 저장)
+      var gotPoint = -1;
+      if (currentReviewItem && currentReviewItem.id) {
+        var pr = await sb.rpc('submit_homepage_review', {
+          p_name: kakaoProfile ? kakaoProfile.name : lookupName,
+          p_phone: lookupPhone || (kakaoProfile ? formatPhone(kakaoProfile.phone) : ''),
+          p_reservation_id: currentReviewItem.id,
+          p_review: reviewData
+        });
+        if (!pr.error) gotPoint = Number(pr.data) || 0;
+      }
+      if (gotPoint < 0) {
+        var { error } = await sb.from('reviews').insert(reviewData);
+        if (error) throw error;
+      } else setPointTick(n => n + 1);
       var displayReview = {
         ...newReviewForDisplay,
         image: imageUrl
@@ -7275,7 +7597,7 @@ var PhoneRentalApp = () => {
       setMyReviews(updatedMyReviews);
       localStorage.setItem('pink_my_reviews', JSON.stringify(updatedMyReviews));
       setReviews(prev => [displayReview, ...prev]);
-      alert("소중한 후기가 등록되었습니다! 💖");
+      alert("소중한 후기가 등록되었습니다! 💖" + (gotPoint > 0 ? `\n${ptNum(gotPoint)}를 받았어요.` : ""));
       setIsReviewModalOpen(false);
     } catch (error) {
       console.error("리뷰 전송 실패:", error);
@@ -8607,7 +8929,7 @@ var PhoneRentalApp = () => {
       if (/REFERRAL_/.test(String(error && error.message || ''))) { // [NEW] 2027-01-01
         resetReferral();
         fetchMyReferral(userInfo.name, userInfo.phone).then(d => setRefCredit({ balance: Number(d && d.balance) || 0, phone: userInfo.phone, use: false }));
-        alert('추천 코드 또는 적립금을 사용할 수 없어 할인을 해제했어요. 금액을 확인하고 다시 예약해주세요.');
+        alert('추천 코드 또는 포인트를 사용할 수 없어 할인을 해제했어요. 금액을 확인하고 다시 예약해주세요.');
         setIsSubmitting(false);
         return;
       }
@@ -9590,6 +9912,12 @@ var PhoneRentalApp = () => {
   useEffect(() => {
     if (viewMode === 'dashboard' && activeNav !== 'home') setActiveNav('home');
   }, [viewMode, activeNav]);
+  var goPoints = () => { // [NEW] 2027-01-01
+    setActiveNav('my');
+    setViewMode('points');
+    updateURLForNav('points');
+    window.scrollTo(0, 0);
+  };
   var handleNavChange = nav => {
     setActiveNav(nav);
     setFaqSearchQuery('');
@@ -10361,7 +10689,8 @@ React.createElement("div", {
     }, "전체보기"))), renderOhNowCard(ohNowItem)), loggedIn && React.createElement(OhReferralCard, {
       name: kakaoProfile ? kakaoProfile.name : lookupName,
       phone: lookupPhone,
-      toast: showAppToast
+      toast: showAppToast,
+      onPoints: goPoints
     }), React.createElement("div", {
       className: "oh-msec",
       style: { padding: '8px 0' }
@@ -10834,7 +11163,7 @@ React.createElement("div", {
       var isLookupInquiry = false;
       if (!foundAnswer) {
         if (query.includes('안녕') || query.includes('반갑')) foundAnswer = '안녕하세요! 세린캠 AI 챗봇입니다 🤖\n무엇을 도와드릴까요?';else if (query.includes('고마워') || query.includes('감사') || query.includes('최고')) foundAnswer = '도움이 되셨다니 정말 다행이에요! ✨\n더 궁금하신 점이 있다면 언제든 물어보세요.';else if (query.includes('상담') || query.includes('사람') || query.includes('직원') || query.includes('카톡')) foundAnswer = '자세한 상담이 필요하신가요?\n아래 버튼을 눌러 카카오톡 채널로 문의해주시면 직원이 직접 친절하게 답변해 드릴게요! 💬';else if (query.includes('가격') || query.includes('요금') || query.includes('얼마') || query.includes('비용') || query.includes('금액')) {
-          foundAnswer = '대여 요금은 선택하시는 대여 기종, 사용 일수, 리뷰 할인 혜택, 수령/반납 방법에 따라 금액이 모두 다르게 책정됩니다! 💸\n\n정확한 대여 금액은 아래 예약하기 버튼을 눌러 원하시는 옵션을 선택하시면 결제 전에 바로 확인하실 수 있어요!';
+          foundAnswer = '대여 요금은 선택하시는 대여 기종, 사용 일수, 수령/반납 방법에 따라 금액이 모두 다르게 책정됩니다! 💸\n\n정확한 대여 금액은 아래 예약하기 버튼을 눌러 원하시는 옵션을 선택하시면 결제 전에 바로 확인하실 수 있어요!';
           isRentalInquiry = true;
         } else if (query.includes('대여가능') || query.includes('예약가능') || (query.includes('대여') || query.includes('예약')) && (query.includes('가능') || query.includes('있나') || query.includes('되나')) || /\d+월/.test(query) && (query.includes('가능') || query.includes('있나') || query.includes('되나'))) {
           foundAnswer = '원하시는 날짜의 대여 가능 여부는 예약 화면에서 날짜와 기종을 선택하시면 실시간 마감 여부를 바로 확인하실 수 있어요! 📅\n\n아래 예약하기 버튼을 눌러 지금 바로 확인해 보세요!';
@@ -11648,7 +11977,9 @@ React.createElement("div", {
     }, phoneDetailModal.currentDiscountPrice.toLocaleString(), "원"));
     var priceBoxEl = React.createElement("div", {
       className: "flex flex-col px-3 py-2 rounded-xl bg-blue-50"
-    }, priceRow1El, priceRow2El);
+    }, priceRow1El, priceRow2El, React.createElement("p", {
+      className: "text-[11px] text-gray-500 mt-1 text-right"
+    }, "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + " 적립"));
     var imageEl = spec.image && React.createElement("div", { className: "oh-lenswrap" + (phone.lensKey ? " haslens" : "") }, React.createElement("img", {
       src: phone.lensKey ? VIVO_CUT_IMG : spec.image,
       alt: phone.name,
@@ -11690,7 +12021,7 @@ React.createElement("div", {
     opts = opts || {};
     var spec = PHONE_SPECS[phone.id] || {};
     var original = phone.basePrice + 15000;
-    var maxDiscount = 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0); // 리뷰 2개(간편+SNS 2,000+5,000) + 팔로우 2개(X·인스타) — 2026-11-02 예약 1단계 기종 가격과 같게 계좌이체 1,000원은 제외
+    var maxDiscount = 0; // [CHANGED] 2027-01-01 리뷰·팔로우는 포인트 → 실제 가격 표시
     var discount = Math.max(0, phone.basePrice - maxDiscount);
     var percent = Math.round((original - discount) / original * 100);
     var reviewCount = phone.reviews + myReviews.filter(r => r.model === phone.name || r.model === MODEL_NAME_ALIAS[phone.name]).length;
@@ -11738,7 +12069,7 @@ React.createElement("div", {
       className: "text-[14px] font-extrabold text-gray-800"
     }, discount.toLocaleString(), "원")), React.createElement("p", {
       className: "text-[10px] text-gray-400 leading-snug mt-1"
-    }, "💡 최대 할인 적용 가격")));
+    }, "최대 " + ptNum(POINT_MAX) + " 적립")));
   };
   // [NEW] 대여모델 전체보기 페이지 (그리드로 전체 모델 나열)
   var renderAllModelsPage = () => {
@@ -12132,7 +12463,7 @@ React.createElement("div", {
   };
   var renderOhModels = () => {
     var all = toLensProducts([].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []));
-    var maxDiscount = 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0); // 홈 배너 '최대 할인'과 같은 계산
+    var maxDiscount = 0; // [CHANGED] 2027-01-01 리뷰·팔로우는 포인트 → 실제 가격 표시
     return React.createElement("div", {
       className: "oh-sec"
     }, renderOhHead("대여모델 찾기", React.createElement("button", {
@@ -12142,7 +12473,7 @@ React.createElement("div", {
     }, "전체보기"), () => { setViewMode('allModels'); updateURLForNav('models'); }), React.createElement("p", {
       className: "text-[13px] font-semibold",
       style: { color: '#FF7777', margin: '-8px 0 12px' }
-    }, "최대 ", maxDiscount.toLocaleString(), "원 할인 가격"), React.createElement("div", {
+    }, "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + " 적립"), React.createElement("div", {
       className: "oh-models"
     }, all.map(phone => {
       var spec = PHONE_SPECS[phone.id] || {};
@@ -12270,7 +12601,7 @@ React.createElement("div", {
     }
     var refCuts = getReferralCuts(calculateBaseTotal()); // [NEW] 2027-01-01
     if (refCuts.code) rows.push([referralStatus() === 'admin' ? '관리자 코드 할인' : '추천 코드 할인', -refCuts.code]);
-    if (refCuts.credit) rows.push(['추천 적립금 사용', -refCuts.credit]);
+    if (refCuts.credit) rows.push(['포인트 사용', -refCuts.credit]);
     return rows;
   };
   var renderOhOrderItem = collapsible => selectedPhone && startDate && endDate ? React.createElement("div", {
@@ -12586,7 +12917,7 @@ React.createElement("div", {
   var findPhoneByTag = tag => [].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []).find(p => p.tag === tag);
   var renderOhSeatRec = () => {
     var tier = OH_SEAT_TIERS.find(t => t.key === ohRecTier) || OH_SEAT_TIERS[1];
-    var maxDiscount = 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0);
+    var maxDiscount = 0; // [CHANGED] 2027-01-01 리뷰·팔로우는 포인트 → 실제 가격 표시
     var openPhone = phone => phone && setPhoneDetailModal({
       phone,
       currentDays: 1,
@@ -14130,7 +14461,7 @@ React.createElement("div", {
     className: "p-1 font-bold"
   }, "홈페이지 표시 금액")))), React.createElement("ul", {
     className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인과 이벤트 할인(갤럭시 1+1 등)"), "은 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "리뷰 할인"), "은 리뷰 작성을 조건으로 미리 적용되며, 반납일로부터 5일 이내 미작성 시 할인 금액을 청구할 수 있습니다. (콘서트 패키지는 제15조에 따릅니다.)"), React.createElement("li", null, React.createElement("strong", null, "팔로우 할인(X·인스타그램)"), "은 세린캠 공식 계정 팔로우를 조건으로 적용되며, 예약 확정 전 팔로우 여부를 확인합니다. 반납일 전에 팔로우를 취소한 경우 할인 금액을 청구할 수 있습니다."),React.createElement("li", null, "당일 반납은 이용자가 직접 백업을 마치고 반납하면 5,000원이며, 현장에서 데이터 백업을 함께 이용하면 백업 요금 10,000원이 추가되어 총 15,000원입니다."), React.createElement("li", null, "퀵 요금은 홈페이지의 예상 금액과 실제 요금이 다를 수 있으며, 실제 요금을 기준으로 합니다."), React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("div", {
+  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인과 이벤트 할인(갤럭시 1+1 등)"), "은 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "포인트"), "는 리뷰 작성, 세린캠 공식 계정 팔로우, 친구 추천으로 받을 수 있으며, 다음 예약을 결제할 때 1P를 1원으로 사용할 수 있습니다. 현금으로 바꾸거나 다른 사람에게 넘길 수 없습니다."), React.createElement("li", null, "포인트를 사용한 예약을 취소하면 사용한 포인트를 돌려드립니다. 추천한 예약이 취소·환불되거나, 포인트를 받은 뒤 리뷰를 삭제·비공개로 바꾸거나 팔로우를 취소하거나, 부정한 방법으로 받은 포인트는 회수할 수 있습니다."), React.createElement("li", null, "이미 리뷰·팔로우 할인을 적용받은 예약은 기존 조건에 따릅니다. 반납일로부터 5일 이내에 리뷰를 작성하지 않거나 반납일 전에 팔로우를 취소하면 할인 금액을 청구할 수 있습니다."), React.createElement("li", null, "당일 반납은 이용자가 직접 백업을 마치고 반납하면 5,000원이며, 현장에서 데이터 백업을 함께 이용하면 백업 요금 10,000원이 추가되어 총 15,000원입니다."), React.createElement("li", null, "퀵 요금은 홈페이지의 예상 금액과 실제 요금이 다를 수 있으며, 실제 요금을 기준으로 합니다."), React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("div", {
     className: "bg-blue-50 border-blue-100 p-2.5 rounded-lg border mt-2 text-[11px] text-gray-600"
   }, "수령·반납·대여연장·옵션 요금과 할인 금액은 변동될 수 있으며, ", React.createElement("strong", null, "예약 또는 신청할 때 홈페이지에 표시된 금액"), "을 적용합니다. 결제를 완료한 뒤 요금이 바뀌어도 이미 결제한 예약에는 적용하지 않습니다.")), React.createElement("div", {
     id: "terms-t5"
@@ -14394,7 +14725,7 @@ React.createElement("div", {
     className: "font-bold text-rose-500 mb-1.5 text-sm"
   }, "제15조 (콘서트 패키지 특약) 🎁"), React.createElement("ul", {
     className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, "콘서트 패키지는 홈페이지 '다가오는 공연'에 등록된 공연에만 적용되며, ", React.createElement("strong", null, "한정 수량"), "으로 진행됩니다."), React.createElement("li", null, "요금은 1일 요금에 공연장 수령비를 더하고 계좌이체 할인을 뺀 금액으로, 예약할 때 홈페이지에 표시된 금액을 적용합니다. 리뷰 할인은 일반 예약과 같이 선택할 수 있습니다. 결제는 계좌이체로만 가능합니다."), React.createElement("li", null, "수령은 ", React.createElement("strong", null, "공연장 수령"), ", 반납은 ", React.createElement("strong", null, "우체국 택배 반납"), "이 기본이며 ", React.createElement("strong", null, "사무실 반납"), "도 선택할 수 있습니다. 일정명은 공연명으로 지정됩니다. 단, 공연장 수령 인원이 미달되면 택배 수령으로 변경될 수 있습니다."), React.createElement("li", null, "반납일은 우체국 택배 반납 시 마지막 공연일 다음 날부터 가장 빠른 평일(공휴일 제외), 사무실 반납 시 마지막 공연일 다음 날로 자동 설정됩니다."), React.createElement("li", null, "취소·환불은 일반 예약과 같이 ", React.createElement("strong", null, "제8조"), "를 따릅니다."), React.createElement("li", null, "리뷰 할인을 선택한 경우 반납일로부터 5일 이내에 해당 리뷰를 작성해야 하며, 기한 내 미작성 시 할인받은 금액을 반환해야 합니다."), React.createElement("li", null, "우체국 방문이 어려운 경우 반납일 전날 22시까지 홈페이지에서 방문택배를 신청할 수 있습니다."), React.createElement("li", null, "그 밖의 사항은 이 약관의 일반 규정을 따릅니다."))), React.createElement("div", {
+  }, React.createElement("li", null, "콘서트 패키지는 홈페이지 '다가오는 공연'에 등록된 공연에만 적용되며, ", React.createElement("strong", null, "한정 수량"), "으로 진행됩니다."), React.createElement("li", null, "요금은 1일 요금에 공연장 수령비를 더하고 계좌이체 할인을 뺀 금액으로, 예약할 때 홈페이지에 표시된 금액을 적용합니다. 결제는 계좌이체로만 가능합니다."), React.createElement("li", null, "수령은 ", React.createElement("strong", null, "공연장 수령"), ", 반납은 ", React.createElement("strong", null, "우체국 택배 반납"), "이 기본이며 ", React.createElement("strong", null, "사무실 반납"), "도 선택할 수 있습니다. 일정명은 공연명으로 지정됩니다. 단, 공연장 수령 인원이 미달되면 택배 수령으로 변경될 수 있습니다."), React.createElement("li", null, "반납일은 우체국 택배 반납 시 마지막 공연일 다음 날부터 가장 빠른 평일(공휴일 제외), 사무실 반납 시 마지막 공연일 다음 날로 자동 설정됩니다."), React.createElement("li", null, "취소·환불은 일반 예약과 같이 ", React.createElement("strong", null, "제8조"), "를 따릅니다."), React.createElement("li", null, "이미 리뷰 할인을 적용받은 예약은 반납일로부터 5일 이내에 해당 리뷰를 작성해야 하며, 기한 내 미작성 시 할인받은 금액을 반환해야 합니다."), React.createElement("li", null, "우체국 방문이 어려운 경우 반납일 전날 22시까지 홈페이지에서 방문택배를 신청할 수 있습니다."), React.createElement("li", null, "그 밖의 사항은 이 약관의 일반 규정을 따릅니다."))), React.createElement("div", {
     id: "terms-t15"
   }, React.createElement("h4", {
     className: "font-bold text-gray-800 mb-1.5 text-sm"
@@ -16186,7 +16517,11 @@ React.createElement("div", {
       onClick: () => copyToClipboard("3333209712773")
     }, "복사")), React.createElement("p", {
       className: "note"
-    }, "* 기한이 지나면 별도 안내 없이 신청 내역이 삭제돼요.")), st.includes('확정') && (item.review || '').includes('홈페이지') && React.createElement("button", {
+    }, "* 기한이 지나면 별도 안내 없이 신청 내역이 삭제돼요.")), /확정|반납완료/.test(st) && !/홈페이지|카카오맵|트위터|블로그/.test(item.review || '') && React.createElement("button", {
+      onClick: goPoints,
+      className: "ohg-btn o",
+      style: { marginTop: 10, padding: 11 }
+    }, "리뷰 쓰고 포인트 받기"), st.includes('확정') && (item.review || '').includes('홈페이지') && React.createElement("button", {
       onClick: () => openReviewModal(item),
       className: "ohg-btn o",
       style: { marginTop: 10, padding: 11 }
@@ -16334,7 +16669,11 @@ React.createElement("div", {
       onClick: () => handleNavChange('mypage'),
       className: "ohg-btn g flex-1",
       style: { padding: 11 }
-    }, "예약 상세 보기"), step >= 1 && (item.review || '').includes('홈페이지') && React.createElement("button", {
+    }, "예약 상세 보기"), step >= 1 && !/홈페이지|카카오맵|트위터|블로그/.test(item.review || '') && React.createElement("button", {
+      onClick: goPoints,
+      className: "ohg-btn o flex-1",
+      style: { padding: 11 }
+    }, "리뷰 쓰고 포인트 받기"), step >= 1 && (item.review || '').includes('홈페이지') && React.createElement("button", {
       onClick: () => openReviewModal(item),
       className: "ohg-btn o flex-1",
       style: { padding: 11 }
@@ -17000,7 +17339,8 @@ React.createElement("div", {
     className: "oh-banner"
   }, React.createElement(HomeBannerSlider, {
     followOn: FOLLOW_DISCOUNT_ENABLED,
-    maxDiscount: 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0), // 리뷰 2개(간편+SNS) + 팔로우 2개(X·인스타)
+    maxDiscount: POINT_MAX,
+    onPoint: goPoints,
     onBook: () => handleRentalStart(),
     onVenue: () => { setViewMode('venuePickup'); updateURLForNav('venue-pickup'); },
     onPackage: goOhPackageList,
@@ -17011,7 +17351,7 @@ React.createElement("div", {
       var ph = (phones.vivo || [])[0];
       if (!ph) return null;
       ph = getLensProduct(ph, '200'); // [CHANGED] 2026-12-26 렌즈별 상품
-      var md = 2000 + 5000 + (FOLLOW_DISCOUNT_ENABLED ? FOLLOW_DISCOUNT * 2 : 0);
+      var md = 0;
       return () => setPhoneDetailModal({ phone: ph, currentDays: 1, displayOriginalPrice: ph.basePrice + 15000, currentDiscountPrice: Math.max(0, ph.basePrice - md) });
     })()
   })), /* [CHANGED] 2026-11-14 홈 순서: 패키지 → 리뷰 → 좌석별 추천 → 공연장 → 가이드북 → 다른 플랫폼 후기 */ renderOhDeal(), renderOhVideoGuides(), renderOhReviews(), renderOhSeatRec(), React.createElement(OhTopFab, null), React.createElement("div", {
@@ -17182,7 +17522,20 @@ React.createElement("div", {
     className: "oh-page"
   }, renderEventsPage()), viewMode === 'returnTrack' && React.createElement("div", {
     className: "oh-page"
-  }, renderReturnTrackPage()), viewMode === 'pickupTime' && React.createElement("div", {
+  }, renderReturnTrackPage()), viewMode === 'points' && React.createElement("div", {
+    className: "oh-page"
+  }, ohPageHead("포인트", () => handleNavChange('my')), React.createElement(OhPointPage, {
+    name: kakaoProfile || lookupResult && lookupResult.length > 0 ? kakaoProfile ? kakaoProfile.name : lookupName : '',
+    phone: lookupPhone || (kakaoProfile ? formatPhone(kakaoProfile.phone) : ''),
+    tick: pointTick,
+    toast: showAppToast,
+    compress: compressImage,
+    modelName: m => getReviewModelFullName(m) || m,
+    accounts: FOLLOW_ACCOUNTS,
+    followIcon: k => renderFollowBrandIcon(k, k === 'x' ? '#000' : '#D62976'),
+    onReview: openReviewModal,
+    onLogin: () => handleNavChange('my')
+  })), viewMode === 'pickupTime' && React.createElement("div", {
     className: "oh-page"
   }, renderPickupTimePage()), viewMode === 'eventFollow' && React.createElement("div", {
     className: "oh-page"
@@ -17326,7 +17679,7 @@ React.createElement("div", {
     className: "text-blue-400"
   }), " ", t('whichModel')), React.createElement("p", {
     className: "text-[11px] mt-1 ml-[26px] mb-3 text-gray-500"
-  }, isVivoPkg ? "비보 겨울 패키지 전용 기종이에요" : isPackage ? "아래에서 리뷰·팔로우 할인을 선택하면 할인가로 안내해드려요" : "달력 아래에서 리뷰·팔로우 할인을 선택하면 할인가로 안내해드려요"), React.createElement("div", {
+  }, isVivoPkg ? "비보 겨울 패키지 전용 기종이에요" : "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + "를 드려요"), React.createElement("div", {
     className: "flex bg-gray-100 p-1 rounded-xl mb-3",
     style: isVivoPkg ? { display: 'none' } : undefined // [NEW] 2026-12-10 비보 겨울 패키지는 비보만
   }, React.createElement("button", {
@@ -17395,51 +17748,9 @@ React.createElement("div", {
   })), null /* [CHANGED] 2026-12-26 렌즈 선택 칸 삭제 → 위 목록에서 렌즈별 상품으로 선택 */), React.createElement("div", { // [CHANGED] 2026-11-17 패키지 리뷰 안내 박스(renderPackageReviewNote) 삭제 → 기한 안내는 리뷰 선택 시 작성 방법 아래로
     className: "animate-fade-in pt-6 border-t border-gray-100", // [CHANGED] 2026-12-13 일반 예약: 리뷰·팔로우 할인은 달력 밑
     style: { order: 4 } // [CHANGED] 2026-12-13 패키지도 리뷰·팔로우 할인은 맨 아래
-  }, React.createElement("button", {
-    type: "button",
-    className: `oh-dbar${reviewOpen || reviewError ? ' open' : ''}${!reviewOpen && !reviewError ? ' bob' : ''}`, // [CHANGED] 2026-12-10 모든 상품: 닫혀 있을 때 위아래 둥둥
-    "aria-expanded": !!(reviewOpen || reviewError),
-    onClick: () => setReviewOpen(o => !o)
-  }, React.createElement("span", {
-    className: "ic"
-  }, React.createElement(Icons.Gift, {
-    size: 20
-  })), React.createElement("span", {
-    className: "tx"
-  }, React.createElement("small", null, FOLLOW_DISCOUNT_ENABLED ? "리뷰·팔로우 할인" : t('reviewBenefit')), getReviewSum() > 0 ? React.createElement("b", null, React.createElement("em", null, getReviewSum().toLocaleString(), "원"), " 할인 선택됨") : isPackage ? React.createElement("b", null, "최대 ", React.createElement("em", null, getReviewMax().toLocaleString(), "원"), " 할인") : React.createElement("b", null, "최대 ", React.createElement("em", null, getReviewMax().toLocaleString(), "원"), " 할인 받기")), React.createElement(Icons.ChevronDown, {
-    size: 20,
-    className: "chev"
-  })), (reviewOpen || reviewError) && React.createElement("div", {
-    className: "oh-dbody"
   }, React.createElement("div", {
-    className: "space-y-3"
-  }, [["간편 리뷰", [["homepage", "kakao", "세린캠 홈페이지", true, 2000], ["kakao", "homepage", "카카오맵", false, 2000]]], ["SNS 리뷰", [["twitter", "blog", "X(트위터)", true, 5000], ["blog", "twitter", "네이버블로그", false, 5000]]]].map(([gl, items]) => React.createElement("div", {
-    key: gl
-  }, React.createElement("p", {
-    className: "oh-rgl"
-  }, gl, React.createElement("i", null, "1개 선택")), React.createElement("div", {
-    className: "oh-rg"
-  }, items.map(([k, other, nm, hot, amt]) => React.createElement("div", {
-    key: k,
-    role: "checkbox",
-    "aria-checked": !!discounts[k],
-    onClick: () => {
-      setDiscounts({
-        ...discounts,
-        [other]: false,
-        [k]: !discounts[k]
-      });
-    },
-    className: `oh-dc${reviewError ? ' animate-shake err' : discounts[k] ? ' on' : ''}`
-  }, React.createElement("span", {
-    className: "n"
-  }, nm, hot && React.createElement("em", {
-    className: "oh-hotb"
-  }, "인기")), React.createElement("span", {
-    className: "b"
-  }, React.createElement("span", {
-    className: "a"
-  }, amt.toLocaleString(), "원", React.createElement("small", null, " 할인")))))), items.filter(it => discounts[it[0]]).map(it => renderReviewGuide(it[0]))))), FOLLOW_DISCOUNT_ENABLED && renderFollowSection())))), step === 2 && React.createElement("div", {
+    className: "oh-pt-info"
+  }, React.createElement("b", null, "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + " 적립"), "팔로우는 예약이 확정된 뒤, 리뷰는 대여를 시작한 뒤 마이페이지에서 받을 수 있어요. 받은 포인트는 다음 예약 결제 단계에서 쓸 수 있어요.")))), step === 2 && React.createElement("div", {
     className: "space-y-8 animate-slide-in"
   }, React.createElement("div", null, React.createElement("h2", {
     className: "text-2xl font-bold text-gray-800 whitespace-nowrap tracking-tight"
@@ -18147,7 +18458,7 @@ React.createElement("div", {
   }, React.createElement("p", {
     className: "font-bold mb-2",
     style: { marginLeft: -16, color: '#2F3438' }
-  }, "유의사항"), React.createElement("ul", null, React.createElement("li", null, "예약신청 후 ", React.createElement("strong", null, "1시간 이내 결제가 확인되지 않으면"), " 개인정보 보호를 위해 별도 안내 없이 ", React.createElement("strong", null, "자동 삭제"), "될 수 있어요."), isPackage && React.createElement("li", null, "콘서트 패키지는 ", React.createElement("strong", null, "한정 수량"), "이며, 취소·환불은 ", React.createElement("strong", null, "일반 예약과 같은 기준"), "으로 진행돼요. 리뷰 할인을 선택하셨다면 반납일로부터 5일 이내 작성해주세요. (미작성 시 할인 금액 반환)"), React.createElement("li", null, "누군가의 권유로 인한 대리예약, 고수익 알바, 네이버페이 환전 등으로 예약하시는 거라면 그것은 ", React.createElement("strong", null, "'사기'"), "예요.")))), React.createElement("div", {
+  }, "유의사항"), React.createElement("ul", null, React.createElement("li", null, "예약신청 후 ", React.createElement("strong", null, "1시간 이내 결제가 확인되지 않으면"), " 개인정보 보호를 위해 별도 안내 없이 ", React.createElement("strong", null, "자동 삭제"), "될 수 있어요."), isPackage && React.createElement("li", null, "콘서트 패키지는 ", React.createElement("strong", null, "한정 수량"), "이며, 취소·환불은 ", React.createElement("strong", null, "일반 예약과 같은 기준"), "으로 진행돼요. "), React.createElement("li", null, "누군가의 권유로 인한 대리예약, 고수익 알바, 네이버페이 환전 등으로 예약하시는 거라면 그것은 ", React.createElement("strong", null, "'사기'"), "예요.")))), React.createElement("div", {
     className: "oh-bottom w-full"
   }, React.createElement("div", {
     className: "oh-cta"
