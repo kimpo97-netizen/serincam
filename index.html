@@ -3723,8 +3723,8 @@ var PT_CHANNELS = {
 };
 // [NEW] 2027-01-02 X 글쓰기 화면 열기: 메인 게시물 인용 + 해시태그 + 내 추천 코드. 메인 게시물이 바뀌면 X_MAIN_POST만 교체
 var X_MAIN_POST = 'https://x.com/serin_cam/status/2033894494706577804';
-// 가운데 빈 줄은 손님이 후기를 쓰는 자리. 비보 예약은 #울트라대여 대신 #비보대여
-var xReviewText = (code, model) => `#세린울트라대여 ${/300U|X300|vivo|비보/i.test(String(model || '')) ? '#비보대여' : '#울트라대여'}\n\n\n` + (code ? `세린캠에서 예약할 때 추천 코드 ${code} 를 입력하면 ${REFERRAL_DISCOUNT.toLocaleString()}원 할인돼요!` : '');
+// 괄호 안내 줄은 손님이 후기로 바꿔 쓰는 자리. 비보 예약은 #울트라대여 대신 #비보대여
+var xReviewText = (code, model) => `#세린울트라대여 ${/300U|X300|vivo|비보/i.test(String(model || '')) ? '#비보대여' : '#울트라대여'}\n(동영상 또는 사진을 첨부하여 후기를 작성해 주세요)\n\n` + (code ? `세린캠에서 예약할 때 추천 코드 ${code} 를 입력하면 ${REFERRAL_DISCOUNT.toLocaleString()}원 할인돼요!` : '');
 var openXReview = (code, model) => {
   var text = xReviewText(code, model), ua = navigator.userAgent || '';
   var q = 'text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(X_MAIN_POST);
