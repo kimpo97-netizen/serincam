@@ -1316,6 +1316,8 @@
 .oh-ref-row{display:flex;gap:8px;margin-top:10px}
 .oh-ref-row input{flex:1;min-width:0;width:100%;height:46px;padding:0 14px;border:1.5px solid #DADDE0;border-radius:8px;background:#fff;font-size:16px;font-weight:700;letter-spacing:.06em;color:#2F3438;text-transform:uppercase;outline:none}
 .oh-ref-row input::placeholder{font-weight:400;font-size:14px;letter-spacing:0;color:#A5ADB3}
+.oh-ref-row.who input{font-weight:500;letter-spacing:0;text-transform:none}
+.oh-ref-row.who input:first-child{flex:0 0 96px}
 .oh-ref-row input:focus{border-color:#13A8DE}
 .oh-ref-row button{flex:0 0 76px;height:46px;border-radius:8px;background:#13A8DE;color:#fff;font-size:14px;font-weight:700}
 .oh-ref-row button:disabled{background:#C2C8CC}
@@ -1323,26 +1325,36 @@
 .oh-ref-msg{margin-top:8px;font-size:13px;line-height:1.45;color:#828C94;word-break:keep-all}
 .oh-ref-msg.ok{color:#0A8CBC;font-weight:600}
 .oh-ref-msg.no{color:#E5484D}
-.oh-ref-cr{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:13px 14px;border:1.5px solid #DADDE0;border-radius:8px;background:#fff;text-align:left;font-size:14px;font-weight:600;color:#2F3438}
-.oh-ref-cr.on{border-color:#13A8DE;background:#E7F6FC}
-.oh-ref-cr b{margin-left:auto;color:#FF5A5A;font-weight:800;white-space:nowrap}
+.oh-bp{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;margin-top:10px;padding:10px 16px;border-radius:8px;background:#E7F6FC}
+.oh-bp b{font-size:20px;font-weight:800;color:#0A8CBC}
+.oh-bp button{flex-shrink:0;min-height:44px;padding:0 16px;border-radius:8px;background:#13A8DE;color:#fff;font-size:14px;font-weight:700}
+.oh-bp button.rm{background:#fff;color:#2F3438}
+.oh-bp-use{display:flex;align-items:center;margin-top:10px;font-size:14px;color:#2F3438}
+.oh-bp-use span{flex:1}
+.oh-bp-use b{min-width:78px;text-align:center;font-size:16px;font-weight:700}
+.oh-bp-use button{width:44px;height:44px;border:1.5px solid #DADDE0;border-radius:8px;background:#fff;font-size:20px;line-height:1;color:#2F3438}
+.oh-bp-use button:disabled{color:#C2C8CC;background:#F7F8F9}
 .oh-ref-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:8px;background:#E7F6FC}
 .oh-ref-msg .oh-ref-pt{color:#0A8CBC;font-weight:800}
 .oh-ref-code b{font-size:20px;font-weight:800;letter-spacing:.1em;color:#0A8CBC}
 .oh-ref-code button{flex-shrink:0;padding:9px 14px;border-radius:8px;background:#13A8DE;color:#fff;font-size:13px;font-weight:700}
 /* [NEW] 2027-01-01 포인트 페이지 */
-.oh-pt-go{display:flex;align-items:center;gap:8px;width:100%;text-align:left;color:#2F3438}
+.oh-pt-go{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;color:#2F3438}
 .oh-pt-go span{flex:1;font-size:17px;font-weight:700}
-.oh-pt-go small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#828C94}
 .oh-pt-go b{font-size:20px;font-weight:800;color:#0A8CBC}
 .oh-msec .oh-pt-box{margin-top:16px}
-.oh-pt h3{margin:28px 0 10px;font-size:17px;font-weight:700;color:#2F3438}
-.oh-pt-bal{margin-top:12px;padding:20px;border-radius:12px;background:#13A8DE;color:#fff}
-.oh-pt-bal span,.oh-pt-bal small{display:block;font-size:13px}
-.oh-pt-bal b{display:block;margin:4px 0 8px;font-size:32px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.oh-pt h3{margin:0 0 10px;font-size:17px;font-weight:700;color:#2F3438}
+/* [NEW] 2027-01-02 구역 사이 회색 띠 + 안내 글은 문장마다 줄 나눔(ptLines) */
+.oh-pt h3:before{content:'';display:block;height:8px;margin:28px -20px 24px;background:#F1F3F5}
+.oh-pt-ln>span{display:block}
+.oh-pt-ln>span+span{margin-top:6px}
+.oh-pt-bal{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:20px;border-radius:12px;background:#13A8DE;color:#fff}
+.oh-pt-bal span{font-size:14px;word-break:keep-all}
+.oh-pt-bal b{white-space:nowrap;font-size:28px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
 .oh-pt-box{margin-top:10px;padding:16px;border:1px solid #EAEDEF;border-radius:12px;background:#fff}
 .oh-pt-t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#2F3438}
 .oh-pt-t b{margin-left:auto;color:#0A8CBC;font-weight:800;white-space:nowrap}
+.oh-pt-t .dt{padding-left:8px;border-left:1px solid #DADDE0;font-size:13px;font-weight:400;line-height:1.1;color:#828C94;white-space:nowrap}
 .oh-pt-t b.off{color:#828C94;font-size:13px;font-weight:600}
 .oh-pt-box .oh-ref-code{margin-top:12px}
 .oh-pt-box a{color:#0A8CBC;font-weight:700}
@@ -1362,6 +1374,8 @@
 .oh-pt-file:focus-within{border-color:#13A8DE}
 .oh-pt-btn{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:8px;background:#13A8DE;color:#fff;font-size:15px;font-weight:700}
 .oh-pt-btn.x{background:#0F1419}
+.oh-pt-btn.kko{background:#FEE500;color:#191600}
+.oh-pt-box a.oh-pt-btn.line{display:flex;align-items:center;justify-content:center;border:1.5px solid #E5CE00;background:#fff;color:#191600;font-size:15px}
 .oh-pt-btn:disabled{background:#C2C8CC}
 .oh-pt-empty{padding:48px 0;text-align:center;font-size:15px;color:#5A646B}
 .oh-pt-tabs{display:flex;gap:6px;margin-bottom:4px}
@@ -1372,6 +1386,8 @@
 .oh-pt-log b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .oh-pt-log b.in{color:#0A8CBC}
 .oh-pt-none{padding:28px 0;text-align:center;font-size:14px;color:#828C94}
+.oh-pt-note li+li{margin-top:12px}
+.oh-pt-note .oh-pt-ln>span+span{margin-top:2px}
 .oh-pt-note{margin-top:20px;padding-left:16px;list-style:disc;font-size:13px;line-height:1.6;color:#828C94;word-break:keep-all}
 .oh-pt-info{padding:16px;border-radius:12px;background:#E7F6FC;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
 .oh-pt-info b{display:block;margin-bottom:2px;font-size:15px;color:#2F3438}
@@ -1383,37 +1399,99 @@
 #root .oh-rsc .text-\[10px\],#root .oh-rsc .text-\[11px\]{font-size:11px!important;line-height:1.5}
 .oh-rsc .p-1\.5.justify-between *{white-space:nowrap}.oh-rsc .p-1\.5.justify-between button{flex-shrink:0}
 @media (max-width:360px){#root .oh-rsc .p-1\.5.justify-between .text-xs{font-size:12px!important}#root .oh-rsc .p-1\.5.justify-between .text-sm{font-size:13px!important}}
-.oh-rp-card{margin-top:12px;border:1px solid #EAEDEF;border-radius:12px;background:#fff;overflow:hidden}
-.oh-rp-in{padding:16px}
-.oh-rp-card.tap .oh-rp-in{cursor:pointer}
-.oh-rp-go{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 16px;border-top:1px solid #EAEDEF;background:#E7F6FC;text-align:left;font-size:14px;font-weight:700;line-height:1.4;color:#0A8CBC;word-break:keep-all}
-.oh-rp-go svg{margin-left:auto;flex-shrink:0}
-.oh-rp-go.off{background:#F7F8FA;color:#5A646B}
-.oh-rp-pg{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;font-size:14px;color:#5A646B;font-variant-numeric:tabular-nums}
-.oh-rp-pg b{font-weight:800;color:#2F3438}
-.oh-rp-pg button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #DADDE0;border-radius:50%;background:#fff;color:#2F3438}
-.oh-rp-pg button:disabled{border-color:#EAEDEF;color:#C2C8CC}
+/* [CHANGED] 2027-01-02 리뷰를 먼저 고르고 → 쓸 수 있는 예약을 고름 */
+.oh-rp-list{border:1px solid #EAEDEF;border-radius:12px;background:#fff;overflow:hidden}
+.oh-rp-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;text-align:left;font-size:15px;font-weight:700;color:#2F3438;word-break:keep-all}
+.oh-rp-row+.oh-rp-row{border-top:1px solid #EAEDEF}
+.oh-rp-row>span:first-child{flex:1;min-width:0}
+.oh-rp-row small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.4;color:#5A646B}
+.oh-rp-row small b{color:#0A8CBC;font-weight:700}
+.oh-rp-row:active{background:#F7F8FA}
+.oh-rp-cta{position:relative;display:flex;align-items:center;gap:2px;flex-shrink:0;min-height:40px;padding:0 10px 0 16px;border-radius:20px;background:#13A8DE;color:#fff;font-size:14px;overflow:hidden;box-shadow:0 3px 8px rgba(19,168,222,.32);transition:transform .12s ease}
+.oh-rp-cta svg{animation:ohRpArrow 1.4s ease-in-out infinite}
+.oh-rp-cta:after{content:'';position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-120%);animation:ohRpShine 2.8s ease-in-out infinite;pointer-events:none}
+.oh-rp-row:active .oh-rp-cta{transform:scale(.95)}
+.oh-rp-cta.off{padding:0 14px;background:#F1F3F5;color:#5A646B;box-shadow:none}
+.oh-rp-cta.off:after{display:none}
+@keyframes ohRpArrow{50%{transform:translateX(3px)}}
+@keyframes ohRpShine{55%,100%{transform:translateX(300%)}}
+.oh-rp-res{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:10px;padding:12px 14px;border:1.5px solid #13A8DE;border-radius:12px;background:#fff;text-align:left;font-size:15px;font-weight:700;color:#2F3438;word-break:keep-all}
+.oh-rp-res>span{flex:1;min-width:0}
+.oh-rp-res small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.4;color:#5A646B}
+.oh-rp-res small.no{color:#E5484D}
+.oh-rp-res svg{flex-shrink:0;color:#13A8DE}
+.oh-rp-res:active{background:#E7F6FC}
+.oh-rp-res:disabled{border-color:#EAEDEF;background:#F7F8FA;color:#5A646B}
+.oh-rp-res em{flex-shrink:0;max-width:45%;font-style:normal;font-size:13px;font-weight:600;line-height:1.4;text-align:right;color:#5A646B}
 .oh-rp-dim{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);animation:ohVfade .2s ease}
 .oh-rp-sheet{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;padding:22px 20px calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#fff;color:#2F3438;animation:ohVup .25s ease;outline:0}
 .oh-rp-hd{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800}
 .oh-rp-x{display:grid;place-items:center;width:44px;height:44px;margin:-8px -12px -8px auto;color:#828C94}
 .oh-rp-sub{margin-top:2px;font-size:13px;line-height:1.45;color:#5A646B;word-break:keep-all}
 .oh-rp-back{display:flex;align-items:center;gap:2px;min-height:44px;margin:-10px 0 2px;font-size:13px;font-weight:700;color:#5A646B}
-.oh-rp-gh{display:flex;align-items:baseline;gap:8px;margin:20px 0 8px;font-size:15px;font-weight:700}
-.oh-rp-gh small{font-size:13px;font-weight:400;color:#5A646B}
-.oh-rp-gh b{margin-left:auto;color:#0A8CBC;font-weight:800}
-.oh-rp-gh b.off{font-size:13px;font-weight:600;color:#5A646B}
-.oh-rp-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.oh-rp-op{display:flex;flex-direction:column;justify-content:flex-start;position:relative;min-height:76px;padding:12px 36px 12px 12px;border:1.5px solid #DADDE0;border-radius:12px;background:#fff;text-align:left;font-size:15px;font-weight:700;color:#2F3438;word-break:keep-all}
-.oh-rp-op small{display:block;margin-top:3px;font-size:12px;font-weight:400;line-height:1.4;color:#5A646B}
-.oh-rp-op:after{content:'';position:absolute;top:12px;right:12px;width:18px;height:18px;border:1.5px solid #C2C8CC;border-radius:50%}
-.oh-rp-op.on{border-color:#13A8DE;background:#E7F6FC}
-.oh-rp-op.on:after{content:'✓';border-color:#13A8DE;background:#13A8DE;color:#fff;font-size:11px;line-height:16px;text-align:center}
-.oh-rp-op:disabled{background:#F7F8FA;color:#828C94}
-.oh-rp-op:disabled:after{display:none}
+.oh-rp-gh{margin:24px 0 4px;font-size:15px;font-weight:700;color:#2F3438}
+.oh-rp-gd{margin-bottom:12px;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
+.oh-rp-gd b{color:#0A8CBC;font-weight:800}
+.oh-pt h3+.oh-rp-gh{margin-top:16px}
+.oh-pt .oh-rp-gh{margin-bottom:10px}
+/* [NEW] 2027-01-02 간편/SNS 사이 회색 선(포인트 내역 선과 같음), ? 설명창 */
+.oh-rp-list+.oh-rp-gh{margin-top:24px;padding-top:24px;border-top:1px solid #EAEDEF}
+.oh-rp-q{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;margin-left:8px;border:1.5px solid #A9B1B6;border-radius:50%;color:#5A646B;font-size:13px;font-weight:800;line-height:1;vertical-align:2px}
+.oh-rp-q:after{content:'';position:absolute;inset:-11px}
+.oh-rp-q:active{background:#F1F3F5}
+.oh-rp-in+.oh-rp-in{margin-top:16px;padding-top:16px;border-top:1px solid #EAEDEF}
+.oh-rp-in .oh-rp-gh{margin:0 0 10px}
+.oh-rp-in .oh-rp-gd{margin:10px 0 0;font-size:14px}
+.oh-rp-pic{display:block;width:100%;height:auto;border-radius:12px;background:#E7F6FC}
+/* [NEW] 2027-01-02 X·블로그 리뷰 예시 그림 (실제 후기가 아닌 그림) */
+.oh-rx{margin:14px 0 4px;padding:14px;border-radius:12px;background:#F1F3F5;color:#2F3438}
+.oh-rx-t{margin-bottom:10px;font-size:14px;font-weight:700}
+.oh-rx-c{padding:14px;border-radius:10px;background:#fff;font-size:13px;line-height:1.5}
+.oh-rx-u{display:flex;align-items:center;gap:8px;font-weight:700}
+.oh-rx-u i{width:28px;height:28px;border-radius:50%;background:#DADDE0}
+.oh-rx-u small{font-size:12px;font-weight:400;color:#5A646B}
+.oh-rx-h{font-size:16px;font-weight:800;margin-bottom:8px}
+.oh-rx-m{position:relative;margin-top:8px;padding-left:28px}
+.oh-rx-n{display:inline-grid;place-items:center;flex-shrink:0;width:20px;height:20px;border-radius:50%;background:#13A8DE;color:#fff;font-size:12px;font-weight:800;line-height:1}
+.oh-rx-m>.oh-rx-n{position:absolute;left:0;top:0}
+.oh-rx-m em{font-style:normal;font-weight:700;color:#0A8CBC}
+.oh-rx-p{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:8px;overflow:hidden}
+.oh-rx-p svg{display:block;width:100%;height:auto}
+.oh-rx-q{padding:8px 10px;border:1px solid #DADDE0;border-radius:8px;font-size:12px;color:#5A646B}
+.oh-rx-q b{display:block;color:#2F3438}
+.oh-rx-s{display:flex;gap:8px;margin:12px 0 8px;font-size:13px;line-height:1.5;word-break:keep-all}
+.oh-rx-s:first-of-type{margin-top:0}
+.oh-rx-s small{display:block;font-size:12px;color:#5A646B}
+.oh-rx-bar{display:flex;justify-content:space-between;padding:10px 8px;border:1px solid #DADDE0;border-radius:8px;background:#fff}
+.oh-rx-bar span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;padding:6px 2px;border:2px solid transparent;border-radius:8px;font-size:11px;line-height:1.2;color:#5A646B;white-space:nowrap}
+.oh-rx-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.oh-rx-bar .on{border-color:#E5484D;color:#2F3438;font-weight:700}
+.oh-rx-pl{border:1px solid #DADDE0;border-radius:8px;background:#fff;overflow:hidden;font-size:12px;line-height:1.45;color:#5A646B}
+.oh-rx-pl img{display:block;width:100%;height:auto}
+.oh-rx-pl p{padding:10px 12px}
+.oh-rx-ed{padding:16px 14px;border:1px solid #DADDE0;border-radius:8px;background:#fff}
+.oh-rx-ed .t{padding-bottom:12px;border-bottom:1px solid #DADDE0;font-size:20px;line-height:1.3;color:#8B9297}
+.oh-rx-ed .m{margin:14px 0 10px;font-size:14px;line-height:1.6;color:#2F3438;white-space:pre-line;overflow-wrap:anywhere}
+.oh-rx-ed .oh-rx-pl{margin-top:14px;border-radius:0}
+.oh-rx-ed .m{-webkit-user-select:text;user-select:text}
+.oh-rx-cp{width:100%;min-height:44px;border:1.5px solid #13A8DE;border-radius:8px;background:#E7F6FC;font-size:14px;font-weight:700;color:#0A7FAB}
+.oh-rx-cp:active{background:#CDEBF7}
+.oh-rx-pl b{display:block;font-size:14px;color:#2F3438}
+.oh-pt-btn.nb{background:#03AA4E}
+.oh-pt>.oh-pt-btn.line{border:1.5px solid #13A8DE;background:#fff;color:#0A8CBC}
+.oh-ev-list b{color:#0A8CBC;font-weight:800;white-space:nowrap}
+.oh-pt>.oh-pt-go{margin:16px 0}
+.oh-pt.ev:before{content:'';display:block;height:1px;margin:8px -20px 0;background:var(--oh-line)}
+.oh-ev-list{margin-top:20px}
+.oh-pt.ev>.oh-pt-box:first-child{margin-top:20px}
+.oh-pt-cp{margin-top:8px}
+.oh-pt-cp>span:empty{display:none}
+.oh-rx-l{margin-top:12px;font-size:13px;line-height:1.45}
+.oh-rx-l li{display:flex;gap:8px}
+.oh-rx-l li+li{margin-top:6px}
 .oh-rp-done{padding:20px 0 8px;text-align:center;font-size:17px;font-weight:800}
 .oh-rp-done small{display:block;margin-top:6px;font-size:14px;font-weight:400;line-height:1.5;color:#5A646B;word-break:keep-all}
-@media (prefers-reduced-motion:reduce){.oh-rp-dim,.oh-rp-sheet{animation:none}}
+@media (prefers-reduced-motion:reduce){.oh-rp-dim,.oh-rp-sheet,.oh-rp-cta svg,.oh-rp-cta:after{animation:none}}
 .oh-ref-bal{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:#828C94}
 .oh-ref-bal b{color:#2F3438;font-weight:700}
 .oh-final{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--oh-line);margin-top:10px;padding-top:14px;font-size:18px;font-weight:800}
@@ -3649,8 +3727,9 @@ var renderOhBanner = (key, maxDiscount, phoneImg) => {
 // [NEW] 2026-10-24 홈 맨 위로 버튼 (스크롤을 내리면 나타남)
 // [NEW] 2026-10-24 팔로우 확인 진행바(A안): 확인 중엔 시간에 맞춰 차오르며 문구가 바뀌고, 결과가 나오면 색으로 끝까지 참
 var OH_FOLLOW_BAR = { checking: ['#13A8DE', '#CDEFFB'], ok: ['#2EAA78', '#D5F0E5'], notfound: ['#F04452', '#FDE2E4'], pending: ['#E8820C', '#FFEBD2'] };
-// [NEW] 2027-01-01 추천 코드 — 입력한 손님은 이번 예약, 추천한 손님은 (그 예약이 확정되면) 다음 예약에서 할인. 금액은 서버 referral_amount() 와 같아야 함
+// [CHANGED] 2027-01-02 추천 코드 — 누구나 이벤트 페이지에서 입력하면 바로 포인트, 코드 주인은 그 손님의 예약이 확정되면 포인트 (예약 단계 입력은 삭제). 금액은 서버 referral_amount() 와 같아야 함
 var REFERRAL_DISCOUNT = 3000;
+var POINT_STEP = 1000; // 예약할 때 포인트를 쓰는 단위
 var fetchMyReferral = async (name, phone) => {
   try {
     var { data, error } = await sb.rpc('get_my_referral', { p_name: name, p_phone: phone });
@@ -3660,8 +3739,8 @@ var fetchMyReferral = async (name, phone) => {
   }
 };
 // [NEW] 2027-01-01 포인트 — 리뷰·팔로우 즉시 할인 대신 포인트로 지급 (금액은 서버 point_amount() 와 같아야 함)
-var POINTS = { simple: 2000, sns: 5000, follow: 2000 };
-var POINT_MAX = POINTS.simple + POINTS.sns + POINTS.follow * 2;
+var POINTS = { simple: 2000, sns: 5000, follow: 2000, channel: 2000 };
+var POINT_MAX = POINTS.simple + POINTS.sns + POINTS.follow * 2 + POINTS.channel;
 var ptNum = n => Number(n || 0).toLocaleString() + 'P';
 var fetchMyPoints = async (name, phone) => {
   try {
@@ -3685,13 +3764,15 @@ var OhReferralCard = ({ name, phone, toast, onPoints }) => {
     type: "button",
     className: "oh-pt-go",
     onClick: onPoints
-  }, React.createElement("span", null, "내 포인트", React.createElement("small", null, "포인트 내역 자세히 보기")), React.createElement("b", null, info ? ptNum(info.balance) : ''), React.createElement(Icons.ChevronRight, {
+  }, React.createElement("span", null, "내 포인트"), React.createElement("b", null, info ? ptNum(info.balance) : ''), React.createElement(Icons.ChevronRight, {
     size: 18
   })), info && info.code && React.createElement(OhReferralCode, { code: info.code, toast }));
 };
+var refInvite = code => `세린캠 이벤트 페이지에서 추천 코드 ${code} 를 입력하면 ${ptNum(REFERRAL_DISCOUNT)}를 받아요!`;
+var refShareText = code => `${refInvite(code)}\nhttps://serincam.com`;
 var OhReferralCode = ({ code, toast }) => {
   var share = async () => {
-    var text = `세린캠에서 예약할 때 추천 코드 ${code} 를 입력하면 ${REFERRAL_DISCOUNT.toLocaleString()}원 할인돼요!\nhttps://serincam.com`;
+    var text = refShareText(code);
     if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
       try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
@@ -3706,25 +3787,119 @@ var OhReferralCode = ({ code, toast }) => {
     className: "oh-pt-box"
   }, React.createElement("p", {
     className: "oh-pt-t"
-  }, "추천 코드"), React.createElement("div", {
+  }, "나의 추천 코드"), React.createElement("div", {
     className: "oh-ref-code"
   }, React.createElement("b", null, code), React.createElement("button", {
     type: "button",
     onClick: share
   }, "공유하기")), React.createElement("p", {
     className: "oh-ref-msg"
-  }, "주변인이 내 추천 코드를 입력 후 예약한다면?", React.createElement("br"), "나랑 친구랑 둘 다 ", React.createElement("b", { className: "oh-ref-pt" }, ptNum(REFERRAL_DISCOUNT)), "를 받아요!"));
+  }, "주변인이 나의 추천 코드를 입력 후 예약한다면?", React.createElement("br"), "나와 주변인 둘 다 ", React.createElement("b", { className: "oh-ref-pt" }, ptNum(REFERRAL_DISCOUNT)), "를 받아요!"));
+};
+// [NEW] 2027-01-02 추천 코드 입력 안내 (refIn: points=포인트로 받음, booking=예약할 때 씀, revoked=회수됨 — 서버 _referral_in_state)
+var refInMsg = (state, code, name) => {
+  var c = '추천 코드' + (code ? ` (${code})` : '');
+  return state === 'revoked' ? `${c}로 받은 포인트가 회수됐어요.` : `${name}님은 ${c}를 입력하여 ${ptNum(REFERRAL_DISCOUNT)}를 받았어요.`;
+};
+var REF_CODE_ERR = {
+  invalid: '추천 코드를 다시 확인해주세요 (영문·숫자)',
+  info: '이름과 연락처를 입력해주세요',
+  name: '이름과 연락처를 다시 확인해주세요. 예약한 적이 있다면 예약하신 이름으로 입력해주세요',
+  self: '본인 추천 코드는 사용할 수 없어요',
+  used: '추천 코드는 연락처당 1번만 사용할 수 있어요',
+  error: '지금은 확인할 수 없어요. 잠시 후 다시 시도해주세요'
+};
+var cleanRefCode = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '');
+// 포인트 페이지: 친구에게 받은 추천 코드 입력 → 바로 포인트 지급 (claim_referral_code)
+// 예약을 조회하지 않은 손님(name·phone 없음)은 이름·연락처도 함께 입력
+var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => {
+  var guest = !name || !phone;
+  var [who, setWho] = useState({ name: '', phone: '' });
+  var [mine, setMine] = useState(null); // 예약이 없는 손님이 방금 입력한 결과
+  var [code, setCode] = useState('');
+  var [st, setSt] = useState('idle');
+  var busy = st === 'checking';
+  var send = async () => {
+    var p = guest ? { name: who.name.trim(), phone: who.phone } : { name, phone };
+    if (guest && (p.name.length < 2 || !/^01\d{8,9}$/.test(p.phone))) return setSt('info');
+    if (code.length < 6) return setSt('invalid');
+    setSt('checking');
+    var res = null;
+    try {
+      var { data, error } = await sb.rpc('claim_referral_code', { p_name: p.name, p_phone: p.phone, p_code: code });
+      if (!error) res = data;
+    } catch (e) {}
+    if (res && res.status === 'done') {
+      var d = new Date(), z = n => String(n).padStart(2, '0');
+      setMine({ name: p.name, code, date: `${d.getFullYear()}. ${z(d.getMonth() + 1)}. ${z(d.getDate())}` });
+      return onDone(res.amount);
+    }
+    setSt(res ? res.status : 'error');
+  };
+  var done = refIn || mine;
+  return React.createElement("div", {
+    className: "oh-pt-box"
+  }, React.createElement("p", {
+    className: "oh-pt-t"
+  }, done ? "추천 코드 입력 완료" : "추천 코드 입력", done && (refInDate || mine) && React.createElement("span", {
+    className: "dt"
+  }, refInDate || mine.date), !done && React.createElement("b", null, ptNum(REFERRAL_DISCOUNT))), done ? React.createElement("p", {
+    className: "oh-ref-msg"
+  }, refIn ? refInMsg(refIn, refInCode, name) : React.createElement(React.Fragment, null, refInMsg('points', mine.code, mine.name), React.createElement("br"), "예약할 때 같은 연락처를 입력하면 바로 쓸 수 있어요.")) : React.createElement(React.Fragment, null, guest && React.createElement("div", {
+    className: "oh-ref-row who"
+  }, React.createElement("input", {
+    type: "text",
+    size: 1,
+    maxLength: 20,
+    autoComplete: "name",
+    "aria-label": "이름",
+    placeholder: "이름",
+    value: who.name,
+    readOnly: busy,
+    onChange: e => { setWho({ ...who, name: e.target.value }); setSt('idle'); }
+  }), React.createElement("input", {
+    type: "tel",
+    size: 1,
+    maxLength: 13,
+    autoComplete: "tel",
+    "aria-label": "연락처",
+    placeholder: "연락처 (숫자만)",
+    value: who.phone,
+    readOnly: busy,
+    onChange: e => { setWho({ ...who, phone: e.target.value.replace(/\D/g, '').slice(0, 11) }); setSt('idle'); }
+  })), React.createElement("div", {
+    className: "oh-ref-row"
+  }, React.createElement("input", {
+    type: "text",
+    size: 1,
+    maxLength: 8,
+    autoComplete: "off",
+    autoCapitalize: "characters",
+    "aria-label": "친구에게 받은 추천 코드",
+    placeholder: "친구에게 받은 코드",
+    value: code,
+    readOnly: busy,
+    onChange: e => { setCode(cleanRefCode(e.target.value)); setSt('idle'); },
+    onKeyDown: e => { if (e.key === 'Enter' && !busy) send(); }
+  }), React.createElement("button", {
+    type: "button",
+    disabled: busy || !code,
+    onClick: send
+  }, busy ? "확인 중" : "입력")), React.createElement("p", {
+    className: "oh-ref-msg" + (REF_CODE_ERR[st] ? ' no' : ''),
+    "aria-live": "polite"
+  }, REF_CODE_ERR[st] || '연락처당 1번만 입력할 수 있어요')));
 };
 // 리뷰 인증 (카카오맵·X·블로그)
 var PT_CHANNELS = {
   kakao: { group: 'simple', label: '카카오맵', guide: "카카오맵에서 '세린캠'을 검색해 사진과 별점 리뷰를 남긴 뒤, 리뷰 화면을 캡처해서 올려주세요.", url: 'https://kko.to/dWVAAUgIPZ' },
   x: { group: 'sns', label: 'X(트위터)', guide: '아래 버튼을 누르면 해시태그가 채워진 글쓰기 화면이 열려요. 사진과 후기를 더해 전체 공개로 올린 뒤, 게시물 링크를 붙여 넣어주세요.', ph: 'https://x.com/아이디/status/…' },
-  blog: { group: 'sns', label: '네이버 블로그', guide: "장소에 '세린캠'을 추가하고 사진과 후기를 전체 공개로 쓴 뒤, 글 링크를 붙여 넣어주세요.", ph: 'https://blog.naver.com/…' }
+  blog: { group: 'sns', label: '네이버 블로그', guide: "아래 버튼을 누르면 내 추천 코드 문구가 복사되고 네이버 블로그가 열려요. 글에 문구를 붙여넣고 장소에 세린캠을 추가해 주세요. 전체 공개로 올린 뒤, 글 링크를 아래에 넣어주세요.", ph: 'https://blog.naver.com/…' }
 };
 // [NEW] 2027-01-02 X 글쓰기 화면 열기: 메인 게시물 인용 + 해시태그 + 내 추천 코드. 메인 게시물이 바뀌면 X_MAIN_POST만 교체
 var X_MAIN_POST = 'https://x.com/serin_cam/status/2033894494706577804';
 // 괄호 안내 줄은 손님이 후기로 바꿔 쓰는 자리. 비보 예약은 #울트라대여 대신 #비보대여
-var xReviewText = (code, model) => `#세린울트라대여 ${/300U|X300|vivo|비보/i.test(String(model || '')) ? '#비보대여' : '#울트라대여'}\n(동영상 또는 사진을 첨부하여 후기를 작성해 주세요)\n\n` + (code ? `세린캠에서 예약할 때 추천 코드 ${code} 를 입력하면 ${REFERRAL_DISCOUNT.toLocaleString()}원 할인돼요!` : '');
+var xReviewText = (code, model) => `#세린울트라대여 ${/300U|X300|vivo|비보/i.test(String(model || '')) ? '#비보대여' : '#울트라대여'}\n(동영상 또는 사진을 첨부하여 후기를 작성해 주세요)\n\n` + (code ? refInvite(code) : '');
 var openXReview = (code, model) => {
   var text = xReviewText(code, model), ua = navigator.userAgent || '';
   var q = 'text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(X_MAIN_POST);
@@ -3748,10 +3923,65 @@ var openXReview = (code, model) => {
   }
   window.open(web, '_blank', 'noopener');
 };
+// [NEW] 2027-01-02 네이버 블로그: 장소 추가 순서 안내 (지도는 사용자가 준 글쓰기 화면). 장소·본문을 미리 넣는 공식 주소가 없어 추천 코드 문구 복사 + 블로그 열기까지만
+var blogCopyText = code => code ? refShareText(code) : 'https://serincam.com';
+// 휴대폰은 글쓰기 웹 주소가 안 열려서 앱을 연다. 안드로이드: 블로그 앱, 안 되면 스토어 화면 / 아이폰: 앱스토어 화면 (둘 다 [열기]로 앱 실행)
+var blogDevice = () => { var ua = navigator.userAgent || ''; return /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 ? 'ios' : 'pc'; };
+var BLOG_OPEN = {
+  android: 'intent://m.blog.naver.com/#Intent;scheme=https;package=com.nhn.android.blog;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.nhn.android.blog') + ';end',
+  ios: 'https://apps.apple.com/kr/app/id328813873',
+  pc: 'https://blog.naver.com/GoBlogWrite.naver'
+};
+var openBlogReview = (code, onCopied) => {
+  var d = blogDevice(), go = () => { location.href = BLOG_OPEN[d]; };
+  var cp = navigator.clipboard ? navigator.clipboard.writeText(blogCopyText(code)).then(onCopied) : Promise.reject();
+  if (d === 'pc') { cp.catch(() => {}); window.open(BLOG_OPEN.pc, '_blank', 'noopener'); } else cp.then(go, go); // 복사가 끝난 뒤 앱으로
+};
+var BLOG_PLACE_MAP = 'data:image/webp;base64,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';
+var OhBlogExample = ({ code }) => {
+  var h = React.createElement;
+  var [cp, setCp] = useState(''); // 복사 버튼 결과: ok / no
+  var copy = async () => {
+    try { await navigator.clipboard.writeText(blogCopyText(code)); setCp('ok'); } catch (e) { setCp('no'); }
+  };
+  var step = (n, t, sub) => h("p", { className: "oh-rx-s" }, h("span", { className: "oh-rx-n" }, n), h("span", null, t, sub && h("small", null, sub)));
+  var tool = (label, d, on) => h("span", { className: on ? 'on' : '' }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d })), label);
+  var place = h("div", { className: "oh-rx-pl" }, h("img", { src: BLOG_PLACE_MAP, width: 499, height: 223, alt: "글에 추가된 세린캠 지도" }), h("p", null, h("b", null, "세린캠"), "인천광역시 검단구 이음4로 6 KR법조타워 710호"));
+  return h("div", { className: "oh-rx" }, h("p", { className: "oh-rx-t" }, "이렇게 쓰면 돼요"),
+    step(1, h(React.Fragment, null, "글쓰기 화면에서 핀 모양 ", h("b", null, "[장소]"), " 버튼을 눌러요"), "그림은 PC 화면이에요. 앱에서는 위치가 다를 수 있어요"),
+    h("div", { className: "oh-rx-bar", role: "img", "aria-label": "글쓰기 화면 메뉴에서 핀 모양 장소 버튼 위치" },
+      tool('사진', 'M3 4h18v16H3ZM3 16l5-5 4 4 3-3 6 5M15 8h.01'), tool('표', 'M3 4h18v16H3ZM3 9h18M3 14h18M9 4v16M15 4v16'), tool('장소', 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z', true), tool('글감', 'M12 6v14M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2Z')),
+    step(2, h(React.Fragment, null, h("b", null, "세린캠"), "을 검색해 추가하고, 추천 코드 문구를 붙여넣어요"), "직접 찍은 사진과 후기도 함께 써주세요"),
+    h("div", { className: "oh-rx-ed" }, h("p", { className: "t" }, "제목"), h("p", { className: "m" }, blogCopyText(code)), h("button", {
+      type: "button",
+      className: "oh-rx-cp",
+      onClick: copy
+    }, cp === 'ok' ? '복사했어요 ✓' : '추천 코드 문구 복사'), cp === 'no' && h("p", { className: "oh-ref-msg no", role: "alert" }, "복사하지 못했어요. 문구를 길게 눌러 복사해주세요"), place), // 글쓰기 화면 모양: 제목 → 추천 코드 문구 → 장소
+    step(3, "전체 공개로 올린 뒤, 공유 버튼에서 링크를 복사해요"));
+};
+// [NEW] 2027-01-02 리뷰 예시 그림: 번호가 아래 설명과 짝. X 글은 실제 글쓰기 화면에 채워지는 해시태그와 같게
+var OhReviewExample = ({ model }) => {
+  var h = React.createElement;
+  var mark = n => h("span", { className: "oh-rx-n" }, n);
+  var row = (n, ...c) => h("div", { className: "oh-rx-m" }, mark(n), ...c);
+  var shot = (bg, big) => h("svg", { viewBox: "0 0 120 90" }, h("rect", { width: 120, height: 90, fill: bg }),
+    h("path", { d: "M24 0 46 66H6ZM96 0 114 66H74Z", fill: "#fff", opacity: .18 }), h("rect", { y: 66, width: 120, height: 24, fill: "#1B2A4A" }),
+    h("circle", { cx: 60, cy: big ? 30 : 46, r: big ? 12 : 5, fill: "#fff" }), h("path", { d: big ? "M36 72c0-18 10-27 24-27s24 9 24 27Z" : "M51 68c0-9 3-15 9-15s9 6 9 15Z", fill: "#fff" }));
+  var photos = h("div", { className: "oh-rx-p" }, shot('#4B5FA8'), shot('#8A5BA6', true));
+  var tips = ['해시태그는 지우지 말고 그대로 두세요', '직접 찍은 사진이나 영상, 후기를 넣어주세요', '전체 공개로 올린 뒤, 공유 버튼에서 링크를 복사해주세요'];
+  return h("div", { className: "oh-rx" }, h("p", { className: "oh-rx-t" }, "이렇게 올리면 돼요 (예시)"), h("div", {
+    className: "oh-rx-c", role: "img", "aria-label": "X 리뷰 예시 그림"
+  }, h("div", { className: "oh-rx-u" }, h("i"), h("span", null, "내 계정 ", h("small", null, "@my_id"))),
+    row(1, h("em", null, xReviewText('', model).split('\n')[0])),
+    row(2, "멀리서도 표정까지 잘 나왔어요!", photos),
+    h("div", { className: "oh-rx-m" }, h("div", { className: "oh-rx-q" }, h("b", null, "세린캠 @serin_cam"), "세린캠 게시물이 자동으로 붙어요")),
+    row(3, h("em", null, "전체 공개 · 공유 ↗"))), h("ol", { className: "oh-rx-l" }, tips.map((t, i) => h("li", { key: i }, mark(i + 1), h("span", null, t)))));
+};
 var OhPointClaim = ({ channel, resId, model, name, phone, code, compress, toast, onDone }) => {
   var ch = PT_CHANNELS[channel];
   var [link, setLink] = useState('');
   var [img, setImg] = useState('');
+  var [copied, setCopied] = useState(false); // 블로그: '세린캠' 복사됨
   var [busy, setBusy] = useState(false);
   var [err, setErr] = useState('');
   var submit = async () => {
@@ -3781,7 +4011,7 @@ var OhPointClaim = ({ channel, resId, model, name, phone, code, compress, toast,
   };
   return React.createElement("div", {
     className: "oh-pt-form"
-  }, React.createElement("p", null, ch.guide), ch.url && React.createElement("a", {
+  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.guide)), channel === 'x' ? React.createElement(OhReviewExample, { model }) : channel === 'blog' && React.createElement(OhBlogExample, { code }), ch.url && React.createElement("a", {
     href: ch.url,
     target: "_blank",
     rel: "noopener noreferrer"
@@ -3789,7 +4019,14 @@ var OhPointClaim = ({ channel, resId, model, name, phone, code, compress, toast,
     type: "button",
     className: "oh-pt-btn x",
     onClick: () => openXReview(code, model)
-  }, "트위터 리뷰 쓰러 가기"), ch.ph ? React.createElement("input", {
+  }, "트위터 리뷰 쓰러 가기"), channel === 'blog' && React.createElement(React.Fragment, null, React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn nb",
+    onClick: () => openBlogReview(code, () => setCopied(true))
+  }, "블로그 리뷰 쓰러 가기"), React.createElement("p", {
+    className: "oh-pt-cp oh-pt-ln",
+    role: "status"
+  }, ptLines((copied ? '추천 코드 문구를 복사했어요. 글에 붙여넣어 주세요. ' : '') + (blogDevice() === 'pc' ? '' : '블로그 앱에서 글쓰기를 눌러주세요. 스토어 화면이 나오면 [열기]를 누르면 돼요.')))), ch.ph ? React.createElement("input", {
     type: "url",
     size: 1,
     value: link,
@@ -3812,11 +4049,27 @@ var OhPointClaim = ({ channel, resId, model, name, phone, code, compress, toast,
     onClick: submit
   }, busy ? '신청하는 중' : '포인트 신청하기'));
 };
+// [NEW] 2027-01-02 포인트 페이지 X·인스타 아이콘 (사용자가 준 이미지)
+var OhFollowTile = ({ k }) => k === 'x' ? React.createElement("svg", {
+  viewBox: "57 92 401 400", width: 22, height: 22, "aria-hidden": "true"
+}, React.createElement("rect", {
+  x: 57, y: 92, width: 401, height: 400, rx: 57
+}), React.createElement("path", {
+  fill: "#fff",
+  transform: "translate(129 162.7) scale(10.72 10.83)",
+  d: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+})) : React.createElement("img", {
+  src: "data:image/png;base64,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",
+  width: 22, height: 22, alt: ""
+});
 var OhPointFollow = ({ k, acc, done, mine, icon, name, phone, customer, onDone }) => {
   var [id, setId] = useState('');
   var [st, setSt] = useState('idle');
   var alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  // 진행바가 초록색으로 다 찬 것을 보여준 뒤 '받았어요'로 바꿈
+  var finish = () => { setSt('ok'); setTimeout(() => { if (alive.current) onDone(); }, 1300); };
+  var busy = st === 'checking' || st === 'ok';
   var check = async () => {
     if (!id.trim()) return setSt('invalid');
     setSt('checking');
@@ -3827,7 +4080,7 @@ var OhPointFollow = ({ k, acc, done, mine, icon, name, phone, customer, onDone }
     } catch (e) {}
     if (!alive.current) return;
     if (!r) return setSt('error');
-    if (r.status === 'done') return onDone();
+    if (r.status === 'done') return finish();
     if (r.status !== 'pending' || !r.id) return setSt(r.status === 'notfound' ? 'nores' : r.status);
     // 매장 PC 확인 결과를 기다림. 화면을 닫아도 확인되면 서버가 자동으로 지급
     for (var end = Date.now() + 120000; Date.now() < end;) {
@@ -3835,23 +4088,23 @@ var OhPointFollow = ({ k, acc, done, mine, icon, name, phone, customer, onDone }
       if (!alive.current) return;
       try {
         var q = await sb.rpc('get_follow_check', { p_id: r.id });
-        if (q.data === 'ok') return onDone();
+        if (q.data === 'ok') return finish();
         if (q.data === 'notfound') return setSt('notfound');
       } catch (e) {}
     }
     if (alive.current) setSt('later');
   };
-  var msg = { checking: '팔로우를 확인하고 있어요', invalid: '아이디를 확인해주세요', used: '이미 팔로우 포인트를 받았어요', nores: '예약이 확정된 뒤에 받을 수 있어요', notfound: '팔로우를 찾지 못했어요. 팔로우했는지, 아이디가 맞는지 확인해주세요', later: '확인이 늦어지고 있어요. 확인되면 자동으로 포인트를 드려요', busy: '지금은 확인이 몰려 있어요. 잠시 후 다시 시도해주세요', error: '확인하지 못했어요. 잠시 후 다시 시도해주세요' }[st];
+  var msg = { checking: '팔로우를 확인하고 있어요', ok: '팔로우가 확인됐어요', invalid: '아이디를 확인해주세요', used: '이미 팔로우 포인트를 받았어요', nores: '예약이 확정된 뒤에 받을 수 있어요', notfound: '팔로우를 찾지 못했어요. 팔로우했는지, 아이디가 맞는지 확인해주세요', later: '확인이 늦어지고 있어요. 확인되면 자동으로 포인트를 드려요', busy: '지금은 확인이 몰려 있어요. 잠시 후 다시 시도해주세요', error: '확인하지 못했어요. 잠시 후 다시 시도해주세요' }[st];
   return React.createElement("div", {
     className: "oh-pt-box"
   }, React.createElement("p", {
     className: "oh-pt-t"
   }, icon, k === 'x' ? 'X 팔로우' : '인스타그램 팔로우', React.createElement("b", {
     className: done ? 'off' : ''
-  }, mine && mine.revoked ? '회수됐어요' : done ? '받았어요' : ptNum(POINTS.follow))), done && mine && React.createElement("p", {
+  }, done ? '받았어요' : ptNum(POINTS.follow))), done && mine && React.createElement("p", {
     className: "oh-ref-msg",
     style: { overflowWrap: 'anywhere' }
-  }, React.createElement("b", null, '@' + mine.id), mine.revoked ? ' 계정의 팔로우 포인트가 회수됐어요' : ` 계정으로 ${ptNum(POINTS.follow)}를 받았어요`), !done && React.createElement(React.Fragment, null, React.createElement("p", {
+  }, React.createElement("b", null, '@' + mine.id), ` 계정으로 ${ptNum(POINTS.follow)}를 받았어요`), !done && React.createElement(React.Fragment, null, React.createElement("p", {
     className: "oh-ref-msg"
   }, React.createElement("a", {
     href: acc.url,
@@ -3866,32 +4119,100 @@ var OhPointFollow = ({ k, acc, done, mine, icon, name, phone, customer, onDone }
     "aria-label": acc.label + ' 아이디',
     placeholder: "내 아이디 (예: serin_fan)",
     value: id,
-    readOnly: st === 'checking',
+    readOnly: busy,
     onChange: e => { setId(e.target.value); setSt('idle'); },
-    onKeyDown: e => { if (e.key === 'Enter' && st !== 'checking') check(); }
+    onKeyDown: e => { if (e.key === 'Enter' && !busy) check(); }
   }), React.createElement("button", {
     type: "button",
-    disabled: st === 'checking',
+    disabled: busy,
     onClick: check
-  }, st === 'checking' ? '확인 중' : '확인')), msg && React.createElement("p", {
-    className: "oh-ref-msg" + (['checking', 'later'].includes(st) ? '' : ' no'),
+  }, st === 'checking' ? '확인 중' : '확인')), React.createElement("div", {
+    "aria-live": "polite"
+  }, msg && React.createElement(OhFollowProgress, {
+    points: true,
+    st: st === 'later' ? 'pending' : st,
+    handle: id.trim().replace(/^@+/, ''),
+    msg
+  }))));
+};
+// [NEW] 2027-01-02 카카오톡 채널 추가 포인트: 카카오 로그인 → 카카오 서버에서 추가 여부 확인 → 바로 지급 (이미 친구여도 지급)
+// 로그인하러 카카오에 다녀오면 CHANNEL_CHECK_KEY 를 보고 이어서 자동 확인
+var CHANNEL_CHECK_KEY = 'serincam-channel-check';
+var OhPointChannel = ({ done, customer, onKakaoLogin, onDone }) => {
+  var [st, setSt] = useState('idle');
+  var alive = useRef(true);
+  var check = async back => {
+    setSt('checking');
+    var r = null;
+    try {
+      var { data: s } = await sbAuth.auth.getSession();
+      var token = s && s.session && s.session.provider_token;
+      if (!token) r = { status: 'login' };
+      else {
+        var { data, error } = await sbAuth.functions.invoke('check-kakao-channel', { body: { providerToken: token } });
+        if (!error) r = data;
+      }
+    } catch (e) {}
+    if (!alive.current) return;
+    var v = r && r.status || 'error';
+    if (v === 'done') return onDone(r.amount);
+    // 로그인하고 돌아온 직후에도 안 되면 다시 보내지 않고 안내만 (무한 반복 방지)
+    if (v === 'login' && !back) {
+      try { sessionStorage.setItem(CHANNEL_CHECK_KEY, '1'); } catch (e) {}
+      setSt('idle');
+      return onKakaoLogin();
+    }
+    setSt(v);
+  };
+  useEffect(() => {
+    alive.current = true;
+    var back = false;
+    try { back = sessionStorage.getItem(CHANNEL_CHECK_KEY) === '1'; sessionStorage.removeItem(CHANNEL_CHECK_KEY); } catch (e) {}
+    if (back && !done) check(true);
+    return () => { alive.current = false; };
+  }, []);
+  var msg = { checking: '채널 추가를 확인하고 있어요', none: '아직 채널을 추가하지 않았어요. 추가한 뒤 다시 확인해주세요', blocked: '채널이 차단되어 있어요. 카카오톡에서 차단을 풀고 다시 확인해주세요', used: '이미 채널 추가 포인트를 받았어요', nores: '카카오에 등록된 전화번호로 확정된 예약이 없어요', login: '카카오 로그인에서 채널 확인에 동의해주세요', error: '확인하지 못했어요. 잠시 후 다시 시도해주세요' }[st];
+  return React.createElement("div", {
+    className: "oh-pt-box"
+  }, React.createElement("p", {
+    className: "oh-pt-t"
+  }, React.createElement("svg", { // 사용자가 준 카카오톡 채널 아이콘
+    viewBox: "92 118 397 395", width: 22, height: 22, "aria-hidden": "true"
+  }, React.createElement("path", {
+    fill: "#FFE000",
+    d: "M149 118H432a57 57 0 0 1 57 57V456a57 57 0 0 1-57 57H149a57 57 0 0 1-57-57V175a57 57 0 0 1 57-57Z"
+  }), React.createElement("path", {
+    fill: "#241816",
+    d: "M290.5 172c-80 0-145 60-145 133.5 0 42 21 79 54.5 104v63c0 4 4 6.5 7.5 4L261 436c10 2 19 3 29.5 3 80 0 145-60 145-133.5S370.5 172 290.5 172Z"
+  }), React.createElement("path", {
+    fill: "#FFE000",
+    d: "M293 294A54 54 0 1 0 293 318H272A34 34 0 1 1 272 294ZM311 252h19v39c5-7 13-11 23-11 17 0 28 12 28 30v47h-20v-43c0-10-5-15-15-15s-16 6-16 17v41h-19Z"
+  })), "카카오톡 채널 추가", React.createElement("b", {
+    className: done ? 'off' : ''
+  }, done ? '받았어요' : ptNum(POINTS.channel))), React.createElement("p", {
+    className: "oh-ref-msg"
+  }, done ? `세린캠 채널을 추가하고 ${ptNum(POINTS.channel)}를 받았어요` : customer ? '세린캠 채널을 추가하면 받아요. 이미 추가했어도 받을 수 있어요' : '예약이 확정되면 받을 수 있어요'), !done && customer && React.createElement(React.Fragment, null, (st === 'none' || st === 'blocked') && React.createElement("a", {
+    className: "oh-pt-btn kko line",
+    href: KAKAO_FRIEND_URL,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "채널 추가하러 가기 ↗"), React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn kko",
+    disabled: st === 'checking',
+    onClick: () => check()
+  }, st === 'checking' ? '확인 중' : st === 'idle' ? '카카오로 확인하기' : '다시 확인하기'), React.createElement("p", {
+    className: "oh-ref-msg" + (st === 'checking' ? '' : ' no'),
     "aria-live": "polite"
   }, msg)));
 };
 var PT_STATE = { done: '받았어요', pending: '확인 중' };
-// [NEW] 2027-01-01 예약카드를 누르면 올라오는 선택창: 어떤 리뷰를 남길지 고르기 → 기록
+// [CHANGED] 2027-01-02 리뷰 종류를 누르면 올라오는 선택창: 그 리뷰를 쓸 수 있는 예약 고르기 → 기록
 var RP_OPTIONS = [['simple', '간편 리뷰', [['home', '홈페이지', '사진과 글로 바로 작성'], ['kakao', '카카오맵', '리뷰 화면 캡처 올리기']]], ['sns', 'SNS 리뷰', [['x', 'X(트위터)', '게시물 링크 붙여넣기'], ['blog', '네이버 블로그', '글 링크 붙여넣기']]]];
+var ptLines = t => String(t).replace(/([.?!])\s+/g, '$1\n').split('\n').map((l, i) => React.createElement("span", { key: i }, l)); // 문장마다 한 줄 (oh-pt-ln 안에서)
 var ptOpen = st => st === 'open' || st === 'rejected';
-// 카드 아래 한 줄. 누를 수 있으면 tap: true (예약할 때 리뷰 할인을 받은 예약도 포인트 지급)
-var ptCardBar = r => {
-  var ks = ['simple', 'sns'], left = ks.filter(k => ptOpen(r[k])), got = ks.filter(k => r[k] === 'done'), wait = ks.some(k => r[k] === 'pending');
-  var sum = a => ptNum(a.reduce((n, k) => n + POINTS[k], 0));
-  if (left.length) return { tap: true, text: (wait ? '확인 중 · ' : got.length ? sum(got) + ' 받음 · ' : '') + (left.some(k => r[k] === 'rejected') ? '리뷰 다시 올리고 ' : '리뷰 쓰고 ') + (left.length === 2 ? '최대 ' : '') + sum(left) + ' 받기' };
-  return { off: true, text: wait ? '세린캠이 리뷰를 확인하고 있어요' : '리뷰 포인트를 모두 받았어요' };
-};
-var OhReviewSheet = ({ r, sub, name, phone, code, compress, onReview, onSent, onClose }) => {
-  var [ch, setCh] = useState('');
-  var [step, setStep] = useState('pick');
+// 아래에서 올라오는 창 공통: 뒤 화면 멈춤, Esc 닫기, 닫으면 누른 버튼으로 돌아감
+var useOhSheet = onClose => {
   var box = React.useRef(null);
   useEffect(() => {
     var back = document.activeElement, prev = document.body.style.overflow;
@@ -3905,8 +4226,62 @@ var OhReviewSheet = ({ r, sub, name, phone, code, compress, onReview, onSent, on
       if (back && back.focus) back.focus({ preventScroll: true });
     };
   }, []);
-  var can = c => ptOpen(r[c === 'home' || c === 'kakao' ? 'simple' : 'sns']);
-  var label = c => c === 'home' ? '홈페이지' : PT_CHANNELS[c].label;
+  return box;
+};
+// [NEW] 2027-01-02 ? 버튼 설명 그림: 둘 중 하나 → 포인트
+var OhReviewPic = ({ g }) => {
+  var h = React.createElement, sns = g === 'sns';
+  var t = (x, y, size, fill, text, w) => h("text", { x, y, fontSize: size, fill, fontWeight: w || 700, textAnchor: "middle" }, text);
+  var bar = (x, y, w, c) => h("rect", { x, y, width: w, height: 4, rx: 2, fill: c || '#DADDE0' });
+  var stage = (x, y, w, hh) => h("g", null, h("rect", { x, y, width: w, height: hh, rx: 4, fill: "#4B5FA8" }), h("path", { d: `M${x + w * .3} ${y}l${w * .2} ${hh}h-${w * .4}ZM${x + w * .7} ${y}l${w * .2} ${hh}h-${w * .4}Z`, fill: "#fff", opacity: .2 }), h("circle", { cx: x + w / 2, cy: y + hh * .52, r: 4, fill: "#fff" }), h("path", { d: `M${x + w / 2 - 8} ${y + hh}c0-8 3-11 8-11s8 3 8 11Z`, fill: "#fff" }));
+  var stars = (x, y) => [0, 1, 2, 3, 4].map(i => h("path", { key: i, fill: "#FFB800", transform: `translate(${x + i * 11} ${y}) scale(.42)`, d: "M12 2l3 6.6 7.2.8-5.400 4.900 1.500 7.100L12 17.800 5.700 21.400l1.500-7.100L1.800 9.400 9 8.600Z" }));
+  var card = (x, label, ...c) => h("g", { transform: `translate(${x} 18)` }, h("rect", { width: 76, height: 96, rx: 8, fill: "#fff", stroke: "#CDE6F1" }), ...c, t(38, 116, 12, '#2F3438', label));
+  return h("svg", { className: "oh-rp-pic", viewBox: "0 0 320 150", role: "img", "aria-label": sns ? 'X 또는 네이버 블로그에 후기를 남기면 ' + ptNum(POINTS.sns) : '홈페이지 또는 카카오맵에 후기를 남기면 ' + ptNum(POINTS.simple) },
+    sns ? card(12, 'X(트위터)', h("circle", { cx: 15, cy: 15, r: 7, fill: "#DADDE0" }), bar(27, 9, 24), bar(27, 17, 16), bar(8, 29, 60), bar(8, 37, 44), stage(8, 47, 60, 41), h("rect", { x: 56, y: 6, width: 15, height: 15, rx: 4, fill: "#000" }), h("path", { d: "M60 10l7 7M67 10l-7 7", stroke: "#fff", strokeWidth: 1.6 }))
+      : card(12, '홈페이지', stage(8, 8, 60, 42), stars(11, 55), bar(8, 72, 60), bar(8, 81, 42)),
+    t(103, 70, 12, '#5A646B', '또는'),
+    sns ? card(118, '네이버 블로그', h("rect", { x: 8, y: 9, width: 34, height: 6, rx: 3, fill: "#2F3438" }), h("rect", { x: 52, y: 6, width: 17, height: 15, rx: 4, fill: "#03AA4E" }), t(60.5, 17.5, 11, '#fff', 'b', 800), stage(8, 26, 60, 34), bar(8, 67, 60), bar(8, 76, 60), bar(8, 85, 36))
+      : card(118, '카카오맵', h("rect", { x: 8, y: 8, width: 60, height: 42, rx: 4, fill: "#E3F0D8" }), h("path", { d: "M8 34 68 20M30 8l12 42", stroke: "#fff", strokeWidth: 5 }), h("path", { d: "M38 42s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15Z", fill: "#FEE500", stroke: "#2F3438", strokeWidth: 1.5 }), h("circle", { cx: 38, cy: 27, r: 3, fill: "#2F3438" }), stars(11, 55), bar(8, 72, 60), bar(8, 81, 42)),
+    h("path", { d: "M204 66h18m-7-7 7 7-7 7", fill: "none", stroke: "#13A8DE", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" }),
+    sns && h("g", null, h("circle", { cx: 298, cy: 33, r: 11, fill: "#FFE08A", stroke: "#F2B200", strokeWidth: 1.5 }), t(298, 38, 13, '#8A5A00', '+', 800)),
+    h("circle", { cx: 269, cy: 62, r: 29, fill: "#F2B200" }), h("circle", { cx: 269, cy: 60, r: 27, fill: "#FFCF33" }), h("circle", { cx: 269, cy: 60, r: 20, fill: "none", stroke: "#F2B200", strokeWidth: 2 }), t(269, 69, 24, '#8A5A00', 'P', 800),
+    t(269, 116, 19, '#0A7FAB', ptNum(POINTS[g]), 800), sns && t(269, 134, 12, '#5A646B', '+ 추가 포인트'));
+};
+var OhReviewInfo = ({ onClose }) => {
+  var box = useOhSheet(onClose);
+  return ReactDOM.createPortal(React.createElement("div", {
+    className: "oh-rp-dim",
+    onClick: e => { if (e.target === e.currentTarget) onClose(); }
+  }, React.createElement("div", {
+    ref: box,
+    className: "oh-rp-sheet",
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": "리뷰 포인트 안내",
+    tabIndex: -1
+  }, React.createElement("div", { className: "oh-rp-hd", style: { marginBottom: 12 } }, "리뷰 포인트 안내", React.createElement("button", {
+    type: "button",
+    className: "oh-rp-x",
+    "aria-label": "닫기",
+    onClick: onClose
+  }, React.createElement(Icons.X, { size: 20 }))), RP_OPTIONS.map(([g, title]) => React.createElement("div", {
+    key: g,
+    className: "oh-rp-in"
+  }, React.createElement("p", { className: "oh-rp-gh" }, title), React.createElement(OhReviewPic, { g }), React.createElement("p", {
+    className: "oh-rp-gd oh-pt-ln"
+  }, React.createElement("span", null, "둘 중 하나를 선택하여 원하시는 방법으로 후기를 남기면 ", React.createElement("b", null, ptNum(POINTS[g])), "를 받을 수 있어요!"), g === 'sns' && React.createElement("span", null, "정성껏 남겨주신 게 느껴진다면 추가 포인트까지 지급될 수 있어요!")))), React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn",
+    style: { marginTop: 16 },
+    onClick: onClose
+  }, "확인"))), document.body);
+};
+// ch: 고른 리뷰, g: 간편(simple)/SNS(sns), list: [{ key, r, title, period, open, note }] 쓸 수 있는 예약이 먼저
+var OhReviewSheet = ({ ch, g, list, name, phone, code, compress, onReview, onSent, onClose }) => {
+  var [r, setR] = useState(null);
+  var [step, setStep] = useState('pick');
+  var box = useOhSheet(onClose);
+  var title = (ch === 'home' ? '홈페이지' : PT_CHANNELS[ch].label) + ' 리뷰';
   var body = step === 'done' ? React.createElement(React.Fragment, null, React.createElement("p", {
     className: "oh-rp-done",
     role: "status"
@@ -3918,9 +4293,9 @@ var OhReviewSheet = ({ r, sub, name, phone, code, compress, onReview, onSent, on
     type: "button",
     className: "oh-rp-back",
     onClick: () => setStep('pick')
-  }, React.createElement(Icons.ChevronLeft, { size: 16 }), "리뷰 다시 고르기"), React.createElement("div", {
+  }, React.createElement(Icons.ChevronLeft, { size: 16 }), "예약 다시 고르기"), React.createElement("div", {
     className: "oh-rp-hd"
-  }, label(ch), " 리뷰", React.createElement("button", {
+  }, title, React.createElement("button", {
     type: "button",
     className: "oh-rp-x",
     "aria-label": "닫기",
@@ -3934,38 +4309,20 @@ var OhReviewSheet = ({ r, sub, name, phone, code, compress, onReview, onSent, on
     onDone: id => { setStep('done'); onSent(id); }
   })) : React.createElement(React.Fragment, null, React.createElement("div", {
     className: "oh-rp-hd"
-  }, "어떤 리뷰를 남길까요?", React.createElement("button", {
+  }, title, React.createElement("button", {
     type: "button",
     className: "oh-rp-x",
     "aria-label": "닫기",
     onClick: onClose
   }, React.createElement(Icons.X, { size: 20 }))), React.createElement("p", {
-    className: "oh-rp-sub"
-  }, sub), RP_OPTIONS.map(([g, title, ops]) => React.createElement(React.Fragment, {
-    key: g
-  }, React.createElement("p", {
-    className: "oh-rp-gh"
-  }, title, ptOpen(r[g]) && React.createElement("small", null, "하나만 선택"), React.createElement("b", {
-    className: PT_STATE[r[g]] ? 'off' : ''
-  }, PT_STATE[r[g]] || ptNum(POINTS[g]))), r[g] === 'rejected' && React.createElement("p", {
-    className: "oh-ref-msg no",
-    style: { margin: '0 0 8px' }
-  }, "리뷰를 확인하지 못했어요. 내용을 확인하고 다시 신청해주세요."), React.createElement("div", {
-    className: "oh-rp-two"
-  }, ops.map(([c, l, d]) => React.createElement("button", {
-    key: c,
+    className: "oh-rp-sub oh-pt-ln"
+  }, ptLines(list.some(v => v.open) ? `어떤 예약의 리뷰인지 골라주세요. ${ptNum(POINTS[g])}를 드려요` : '지금 이 리뷰를 쓸 수 있는 예약이 없어요. 대여를 시작한 날부터 반납일 후 30일까지 쓸 수 있어요')), list.map(v => React.createElement("button", {
+    key: v.key,
     type: "button",
-    className: "oh-rp-op" + (ch === c ? ' on' : ''),
-    "aria-pressed": ch === c,
-    disabled: !can(c),
-    onClick: () => setCh(c)
-  }, l, React.createElement("small", null, d)))))), React.createElement("button", {
-    type: "button",
-    className: "oh-pt-btn",
-    style: { marginTop: 20 },
-    disabled: !ch || !can(ch),
-    onClick: () => { if (ch === 'home') { onClose(); onReview(r); } else setStep('form'); }
-  }, ch ? label(ch) + ' 리뷰 남기기' : '리뷰를 골라주세요'));
+    className: "oh-rp-res",
+    disabled: !v.open,
+    onClick: () => { if (ch === 'home') { onClose(); onReview(v.r); } else { setR(v.r); setStep('form'); } }
+  }, React.createElement("span", null, v.title, React.createElement("small", null, v.period), v.open && v.note && React.createElement("small", { className: "no" }, v.note)), v.open ? React.createElement(Icons.ChevronRight, { size: 18 }) : React.createElement("em", null, v.note))));
   return ReactDOM.createPortal(React.createElement("div", {
     className: "oh-rp-dim",
     onClick: e => { if (e.target === e.currentTarget && step !== 'form') onClose(); } // 입력 중에는 바깥을 눌러도 닫지 않음
@@ -3978,12 +4335,20 @@ var OhReviewSheet = ({ r, sub, name, phone, code, compress, onReview, onSent, on
     tabIndex: -1
   }, body)), document.body);
 };
-var OhPointPage = ({ name, phone, tick, toast, compress, modelName, accounts, followIcon, cards, renderCard, onReview, onLogin }) => {
+// [CHANGED] 2027-01-02 한 컴포넌트로 두 화면: event=true 이벤트(포인트 적립), 아니면 포인트(잔액·내역)
+var EVENT_LIST = [
+  ['간편 리뷰', POINTS.simple, '홈페이지·카카오맵'],
+  ['SNS 리뷰', POINTS.sns, 'X·네이버 블로그'],
+  ['팔로우', POINTS.follow, 'X·인스타그램 각각'],
+  ['카카오톡 채널 추가', POINTS.channel]
+];
+var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelName, accounts, followIcon, cards, onReview, onLogin, onKakaoLogin }) => {
   var [info, setInfo] = useState(null);
   var [n, setN] = useState(0);
-  var [open, setOpen] = useState(null); // 선택창을 연 예약 번호
-  var [pgKey, setPgKey] = useState(null); // 보고 있는 예약 (순서가 바뀌어도 같은 예약을 계속 표시)
+  var [guide, setGuide] = useState(false); // ? 설명창
+  var [pick, setPick] = useState(null); // 선택창을 연 리뷰 [종류, 채널]
   var [tab, setTab] = useState('all');
+  useEffect(() => { setInfo(null); setPick(null); }, [name, phone]); // 계정이 바뀌면 이전 계정의 추천 코드·포인트를 바로 지움
   useEffect(() => {
     var alive = true;
     if (name && phone) fetchMyPoints(name, phone).then(d => { if (alive) setInfo(d); });
@@ -4007,7 +4372,32 @@ var OhPointPage = ({ name, phone, tick, toast, compress, modelName, accounts, fo
     }, 3000);
     return () => clearTimeout(t);
   }, [watch]);
-  var got = p => { toast(ptNum(p) + '를 받았어요'); reload(); };
+  // [CHANGED] 2027-01-02 팔로우 취소 뒤 다시 받으면 회수된 금액만 돌아오므로 실제로 늘어난 포인트를 안내
+  var gotFollow = async () => {
+    var d = await fetchMyPoints(name, phone), up = d && !d.error && !d.empty ? d.balance - info.balance : 0;
+    toast(up > 0 ? ptNum(up) + '를 받았어요' : '팔로우가 확인됐어요');
+    reload();
+  };
+  // 아직 참여할 수 없는 손님에게는 어떤 이벤트가 있는지 먼저 보여줌
+  if (event && (!name || !phone || info && info.empty)) return React.createElement("div", {
+    className: "oh-pt ev"
+  }, React.createElement(OhReferralEntry, {
+    key: phone || 'guest',
+    name, phone, onDone: p => toast(ptNum(p) + '를 받았어요')
+  }), React.createElement("div", {
+    className: "oh-rp-list oh-ev-list"
+  }, EVENT_LIST.map(([l, p, d]) => React.createElement("div", {
+    key: l,
+    className: "oh-rp-row"
+  }, React.createElement("span", null, l, d && React.createElement("small", null, d)), React.createElement("b", null, ptNum(p))))), !name || !phone ? React.createElement(React.Fragment, null, React.createElement("p", {
+    className: "oh-ref-msg"
+  }, "예약을 조회하면 참여할 수 있어요"), React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn",
+    onClick: onLogin
+  }, "내 예약 조회하기")) : React.createElement("p", {
+    className: "oh-ref-msg"
+  }, "예약하면 참여할 수 있어요"));
   if (!name || !phone) return React.createElement("div", {
     className: "oh-pt-empty"
   }, React.createElement("p", null, "예약을 조회하면 내 포인트를 볼 수 있어요"), React.createElement("button", {
@@ -4015,10 +4405,10 @@ var OhPointPage = ({ name, phone, tick, toast, compress, modelName, accounts, fo
     className: "oh-pt-btn",
     onClick: onLogin
   }, "내 예약 조회하기"));
-  if (!info) return React.createElement("p", { className: "oh-pt-empty" }, "포인트를 불러오고 있어요");
+  if (!info) return React.createElement("p", { className: "oh-pt-empty" }, event ? "이벤트를 불러오고 있어요" : "포인트를 불러오고 있어요");
   if (info.error || info.empty) return React.createElement("div", {
     className: "oh-pt-empty"
-  }, React.createElement("p", null, info.error ? "포인트를 불러오지 못했어요" : "예약하면 포인트를 받을 수 있어요"), info.error && React.createElement("button", {
+  }, React.createElement("p", null, info.error ? (event ? "이벤트를 불러오지 못했어요" : "포인트를 불러오지 못했어요") : "예약하면 포인트를 받을 수 있어요"), info.error && React.createElement("button", {
     type: "button",
     className: "oh-pt-btn",
     onClick: reload
@@ -4026,80 +4416,34 @@ var OhPointPage = ({ name, phone, tick, toast, compress, modelName, accounts, fo
   var log = (info.log || []).filter(l => tab === 'all' || (tab === 'in' ? l.amount > 0 : l.amount < 0));
   var day = v => { var d = new Date(v); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
   var short = v => { var m = String(v || '').match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${+m[1]}/${+m[2]}` : ''; };
-  // [CHANGED] 2027-01-01 예약카드 그대로 + 아래 한 줄. 확정·반납완료 예약만 리뷰를 쓸 수 있고 나머지는 안내만
+  // 확정·반납완료 예약만 리뷰를 쓸 수 있고(r 있음) 나머지는 이유만 안내(why)
   var late = item => item.ed && Date.now() - item.ed.getTime() > 31 * 86400000;
   var list = cards ? cards.map(c => {
     var r = info.reviews.find(v => String(v.id) === String(c.item.id)), st = c.item.status || '';
     var ok = st === '확정' || st === '반납완료';
     if (c.cancelled) return null;
-    if (ok && r) return { key: c.item.id, item: c.item, r, bar: ptCardBar(r) };
-    if (ok) return c.sd && c.sd > new Date() ? { key: c.item.id, item: c.item, bar: { off: true, text: '대여를 시작하면 리뷰를 쓸 수 있어요' } } : null;
+    if (ok && r) return { key: c.item.id, item: c.item, r };
+    if (ok) return c.sd && c.sd > new Date() ? { key: c.item.id, item: c.item, why: '대여를 시작하면 쓸 수 있어요' } : null;
     if (late(c)) return null;
-    return { key: c.item.id, item: c.item, bar: { off: true, text: st === '반품' ? '반납이 완료되면 리뷰를 쓸 수 있어요' : '예약이 확정되면 리뷰를 쓸 수 있어요' } };
-  }).filter(Boolean) : info.reviews.map(r => ({ key: r.id, r, bar: ptCardBar(r) }));
-  var rank = v => v.bar.tap ? 0 : 1; // 포인트를 받을 수 있는 예약 먼저
-  list = list.slice().sort((a, b) => rank(a) - rank(b));
-  var pg = Math.max(0, list.findIndex(v => v.key === pgKey)); // [NEW] 2027-01-01 예약은 한 번에 1개씩
-  var goPg = i => setPgKey(list[i].key);
-  var openCard = v => { setPgKey(v.key); setOpen(v.r.id); };
-  var cur = open !== null && info.reviews.find(v => v.id === open);
+    return { key: c.item.id, item: c.item, why: st === '반품' ? '반납이 완료되면 쓸 수 있어요' : '예약이 확정되면 쓸 수 있어요' };
+  }).filter(Boolean) : info.reviews.map(r => ({ key: r.id, r }));
   var period = r => `${short(r.startDate)} ~ ${short(r.endDate)}`;
-  return React.createElement("div", {
+  var resOf = g => list.map(v => ({
+    key: v.key, r: v.r, title: modelName((v.r || v.item).model), period: period(v.r || v.item),
+    open: !!v.r && ptOpen(v.r[g]),
+    note: !v.r ? v.why : v.r[g] === 'rejected' ? '리뷰를 확인하지 못했어요. 다시 올려주세요' : PT_STATE[v.r[g]] || ''
+  })).sort((a, b) => b.open - a.open);
+  if (!event) return React.createElement("div", {
     className: "oh-pt"
   }, React.createElement("div", {
     className: "oh-pt-bal"
-  }, React.createElement("span", null, "사용할 수 있는 포인트"), React.createElement("b", null, ptNum(info.balance)), React.createElement("small", null, "1P = 1원 · 다음 예약 결제 단계에서 쓸 수 있어요")), React.createElement("h3", null, "리뷰 쓰고 포인트 받기"), list.length === 0 && React.createElement("div", {
-    className: "oh-pt-box"
-  }, React.createElement("p", {
-    className: "oh-pt-t"
-  }, "리뷰 쓰기", React.createElement("b", null, '최대 ' + ptNum(POINTS.simple + POINTS.sns))), React.createElement("p", {
-    className: "oh-ref-msg"
-  }, "대여를 시작한 날부터 반납일 후 30일까지 리뷰를 쓰고 받을 수 있어요.")), list.slice(pg, pg + 1).map(v => React.createElement("div", {
-    key: v.key,
-    className: "oh-rp-card" + (v.bar.tap ? ' tap' : '')
-  }, React.createElement("div", {
-    onClick: v.bar.tap ? e => { if (!e.target.closest('button,a,.cursor-pointer,.select-all')) openCard(v); } : undefined
-  }, v.item ? renderCard(v.item) : React.createElement("div", {
-    className: "oh-rp-in"
-  }, React.createElement("p", {
-    className: "oh-pt-r"
-  }, modelName(v.r.model), React.createElement("small", null, period(v.r))))), v.bar.tap ? React.createElement("button", {
+  }, React.createElement("span", null, "사용할 수 있는 포인트"), React.createElement("b", null, ptNum(info.balance))), React.createElement("button", {
     type: "button",
-    className: "oh-rp-go",
-    "aria-haspopup": "dialog",
-    onClick: () => openCard(v)
-  }, v.bar.text, React.createElement(Icons.ChevronRight, { size: 16 })) : React.createElement("p", {
-    className: "oh-rp-go off"
-  }, v.bar.text))), list.length > 1 && React.createElement("div", {
-    className: "oh-rp-pg",
-    role: "group",
-    "aria-label": "예약 넘기기"
-  }, React.createElement("button", {
-    type: "button",
-    "aria-label": "이전 예약",
-    disabled: pg === 0,
-    onClick: () => goPg(pg - 1)
-  }, React.createElement(Icons.ChevronLeft, { size: 18 })), React.createElement("span", {
-    "aria-live": "polite"
-  }, React.createElement("b", null, pg + 1), " / ", list.length), React.createElement("button", {
-    type: "button",
-    "aria-label": "다음 예약",
-    disabled: pg === list.length - 1,
-    onClick: () => goPg(pg + 1)
-  }, React.createElement(Icons.ChevronRight, { size: 18 }))), cur && React.createElement(OhReviewSheet, {
-    key: 'sheet' + cur.id,
-    r: cur,
-    sub: modelName(cur.model) + ' · ' + period(cur),
-    name, phone, code: info.code, compress, onReview,
-    onSent: reload,
-    onClose: () => setOpen(null)
-  }), React.createElement("h3", null, "팔로우 · 친구 추천"), ['x', 'insta'].map(k => React.createElement(OhPointFollow, {
-    key: k,
-    k, acc: accounts[k], done: info.follow[k], mine: (info.accounts || {})[k], icon: followIcon(k), name, phone, customer: info.customer,
-    onDone: () => got(POINTS.follow)
-  })), info.code && React.createElement(OhReferralCode, { code: info.code, toast }), React.createElement("h3", null, "포인트 내역"), React.createElement("div", {
+    className: "oh-pt-btn line",
+    onClick: onSwitch
+  }, "이벤트 참여하고 포인트 받기"), React.createElement("h3", null, "포인트 내역"), React.createElement("div", {
     className: "oh-pt-tabs"
-  }, [['all', '전체'], ['in', '받음'], ['out', '나감']].map(([k, l]) => React.createElement("button", {
+  }, [['all', '전체'], ['in', '적립'], ['out', '사용']].map(([k, l]) => React.createElement("button", {
     key: k,
     type: "button",
     "aria-pressed": tab === k,
@@ -4115,29 +4459,93 @@ var OhPointPage = ({ name, phone, tick, toast, compress, modelName, accounts, fo
     className: l.amount > 0 ? 'in' : ''
   }, (l.amount > 0 ? '+' : '-') + ptNum(Math.abs(l.amount)))))), React.createElement("ul", {
     className: "oh-pt-note"
-  }, React.createElement("li", null, "홈페이지 리뷰는 등록하면 바로, X·블로그 리뷰는 게시물이 확인되면 바로 드려요. 카카오맵 리뷰와 자동으로 확인되지 않는 글은 세린캠이 직접 확인해요."), React.createElement("li", null, "리뷰는 예약이 확정되거나 반납완료된 상태에서, 대여를 시작한 날부터 반납일 후 30일까지 쓸 수 있어요."), React.createElement("li", null, "간편 리뷰와 SNS 리뷰는 예약마다 각각 한 번, 팔로우는 X·인스타그램에서 각각 한 번 받을 수 있어요."), React.createElement("li", null, "포인트를 쓴 예약을 취소하면 쓴 포인트를 돌려드려요.")));
+  }, React.createElement("li", { className: "oh-pt-ln" }, ptLines("포인트를 쓴 예약을 취소하면 쓴 포인트를 돌려드려요."))));
+  return React.createElement("div", {
+    className: "oh-pt ev"
+  }, React.createElement("button", {
+    type: "button",
+    className: "oh-pt-go",
+    onClick: onSwitch
+  }, React.createElement("span", null, "내 포인트"), React.createElement("b", null, ptNum(info.balance)), React.createElement(Icons.ChevronRight, {
+    size: 18
+  })), info.code && React.createElement(OhReferralCode, { code: info.code, toast }), React.createElement(OhReferralEntry, {
+    key: phone,
+    name, phone, refIn: info.refIn, refInCode: info.refInCode, refInDate: info.refInDate,
+    onDone: p => { toast(ptNum(p) + '를 받았어요'); reload(); }
+  }), React.createElement("h3", null, "리뷰 쓰고 포인트 받기", React.createElement("button", {
+    type: "button",
+    className: "oh-rp-q",
+    "aria-label": "리뷰 포인트 설명 보기",
+    "aria-haspopup": "dialog",
+    onClick: () => setGuide(true)
+  }, "?")), guide && React.createElement(OhReviewInfo, { onClose: () => setGuide(false) }), RP_OPTIONS.map(([g, title, ops]) => {
+    var cnt = resOf(g).filter(v => v.open).length;
+    return React.createElement(React.Fragment, { key: g }, React.createElement("p", {
+      className: "oh-rp-gh"
+    }, title), React.createElement("div", {
+      className: "oh-rp-list"
+    }, ops.map(([c, l, d]) => React.createElement("button", {
+      key: c,
+      type: "button",
+      className: "oh-rp-row",
+      "aria-haspopup": "dialog",
+      onClick: () => setPick([g, c])
+    }, React.createElement("span", null, l, React.createElement("small", null, d, cnt > 0 && React.createElement(React.Fragment, null, ' · ', React.createElement("b", null, `예약 ${cnt}건`)))), cnt > 0 ? React.createElement("span", {
+      className: "oh-rp-cta"
+    }, "쓰기", React.createElement(Icons.ChevronRight, { size: 16 })) : React.createElement("span", {
+      className: "oh-rp-cta off"
+    }, "예약 보기")))));
+  }), pick && React.createElement(OhReviewSheet, {
+    key: pick[1],
+    g: pick[0],
+    ch: pick[1],
+    list: resOf(pick[0]),
+    name, phone, code: info.code, compress, onReview,
+    onSent: reload,
+    onClose: () => setPick(null)
+  }), React.createElement("h3", null, "팔로우하고 포인트 받기"), ['x', 'insta'].map(k => React.createElement(OhPointFollow, {
+    key: k,
+    k, acc: accounts[k], done: info.follow[k] && !((info.accounts || {})[k] || {}).revoked, mine: (info.accounts || {})[k], icon: followIcon(k), name, phone, customer: info.customer,
+    onDone: gotFollow
+  })), onKakaoLogin && React.createElement(OhPointChannel, {
+    done: !!info.channel, customer: info.customer, onKakaoLogin,
+    onDone: p => { toast(p > 0 ? ptNum(p) + '를 받았어요' : '채널 추가가 확인됐어요'); reload(); }
+  }), React.createElement("ul", {
+    className: "oh-pt-note"
+  }, React.createElement("li", { className: "oh-pt-ln" }, ptLines("홈페이지 리뷰는 등록하면 바로, X·블로그 리뷰는 게시물이 확인되면 바로 드려요. 카카오맵 리뷰와 자동으로 확인되지 않는 글은 세린캠이 직접 확인해요.")), React.createElement("li", { className: "oh-pt-ln" }, ptLines("리뷰는 예약이 확정되거나 반납완료된 상태에서, 대여를 시작한 날부터 반납일 후 30일까지 쓸 수 있어요.")), React.createElement("li", { className: "oh-pt-ln" }, ptLines("간편 리뷰와 SNS 리뷰는 예약마다 각각 한 번, 팔로우는 X·인스타그램에서 각각 한 번, 카카오톡 채널 추가는 한 번 받을 수 있어요."))));
 };
-var OhFollowProgress = ({ st, handle, cls, msg }) => {
+// points: 포인트 페이지용 (보통 5~25초 걸려서 천천히 차오름, 글씨 13px)
+var OhFollowProgress = ({ st, handle, cls, msg, points }) => {
   var [k, setK] = React.useState(0);
+  var [pct, setPct] = React.useState(0); // 시간에 맞춰 오르는 진행률 (결과가 나오기 전에는 95%까지만)
+  React.useEffect(() => {
+    if (!points || st !== 'checking') return;
+    setPct(0);
+    var t0 = Date.now(), iv = setInterval(() => setPct(Math.round(95 * (1 - Math.exp((t0 - Date.now()) / 7000)))), 200);
+    return () => clearInterval(iv);
+  }, [st, points]);
   React.useEffect(() => {
     if (st !== 'checking') return;
     setK(0);
-    var ts = [setTimeout(() => setK(1), 60), setTimeout(() => setK(2), 1500), setTimeout(() => setK(3), 3200)];
+    var ts = [setTimeout(() => setK(1), 60), setTimeout(() => setK(2), points ? 2000 : 1500), setTimeout(() => setK(3), points ? 9000 : 3200)];
     return () => ts.forEach(clearTimeout);
   }, [st]);
   var bar = OH_FOLLOW_BAR[st];
-  var width = st === 'checking' ? [8, 35, 70, 90][k] : 100;
-  var text = st === 'checking' ? [`@${handle} 님 반갑습니다!`, `@${handle} 님 반갑습니다!`, '할인 적용 여부를 확인 중이에요', '잠시만 기다려주세요'][k] : msg;
+  var width = st === 'checking' ? points ? pct : [8, 35, 70, 90][k] : 100;
+  var text = st === 'checking' ? [`@${handle} 님 반갑습니다!`, `@${handle} 님 반갑습니다!`, points ? '팔로우를 확인하고 있어요' : '할인 적용 여부를 확인 중이에요', '잠시만 기다려주세요'][k] : msg;
   return React.createElement("div", {
     className: "flex-1 min-w-0"
   }, bar && React.createElement("div", {
-    style: { height: 4, borderRadius: 2, background: bar[1], overflow: 'hidden', margin: '4px 0 6px' }
+    style: { height: points ? 6 : 4, borderRadius: 3, background: bar[1], overflow: 'hidden', margin: points ? '12px 0 0' : '4px 0 6px' }
   }, React.createElement("div", {
-    style: { height: '100%', width: width + '%', background: bar[0], transition: 'width .9s ease, background .3s' }
+    style: { height: '100%', width: width + '%', background: bar[0], transition: points && st === 'checking' ? 'width .2s linear' : points ? 'width .4s ease, background .3s' : 'width .9s ease, background .3s' }
   })), React.createElement("p", {
-    className: `text-[11px] font-bold leading-snug break-keep ${cls}`,
-    style: st === 'checking' ? { color: '#0A8CBC' } : st === 'pending' ? { color: '#E8820C' } : undefined
-  }, text));
+    className: points ? 'oh-ref-msg' : `text-[11px] font-bold leading-snug break-keep ${cls}`,
+    style: points ? { fontWeight: 700, overflowWrap: 'anywhere', color: { checking: '#0A8CBC', ok: '#1E8A5F', pending: '#B45F06' }[st] || '#E5484D', display: 'flex', justifyContent: 'space-between', gap: 12 } : st === 'checking' ? { color: '#0A8CBC' } : st === 'pending' ? { color: '#E8820C' } : undefined
+  }, points ? React.createElement("span", null, text) : text, points && (st === 'checking' || st === 'ok') && React.createElement("span", {
+    "aria-hidden": true,
+    style: { flexShrink: 0, fontVariantNumeric: 'tabular-nums' }
+  }, width + '%')));
 };
 // [NEW 11-07] 택배 수령 접수 마감 타이머 (대한민국 시간 기준)
 // - 접수 마감: 발송일 오후 3시. 발송일 = 월~금(공휴일 제외). 토요일은 발송 안 함.
@@ -4754,8 +5162,6 @@ var PhoneRentalApp = () => {
   var FOLLOW_DISCOUNT = 2000; // 2026-10-18 4,000원 → 2,000원으로 조정
   // [NEW] 팔로우 할인 공개 여부 (2026-10-14 숨김 → 2026-10-18 다시 공개). false 로 바꾸면 예약 1단계 팔로우 할인·모델 카드 최대 할인가·패키지 가격에서 빠짐
   var FOLLOW_DISCOUNT_ENABLED = false; // [CHANGED] 2027-01-01 즉시 할인 → 포인트
-  // [NEW] 2026-10-24 홈 상단 '이벤트' 탭 노출 여부 (이벤트 페이지·팔로우 인증·파트너스는 만들어 둔 상태, true 로 바꾸면 바로 보임)
-  var OH_EVENTS_ENABLED = false;
   var FOLLOW_ACCOUNTS = {
     // cta: 선택 카드 제목·계정 열기 링크 공용 문구
     x: { label: 'X', cta: 'X(트위터) 팔로우 하기', handle: '@serin_cam', url: 'https://x.com/serin_cam' },
@@ -5014,14 +5420,11 @@ var PhoneRentalApp = () => {
   // [NEW] 카카오 로그인 회원
   var [kakaoUser, setKakaoUser] = useState(null); // 로그인한 카카오 계정 (없으면 null)
   var [kakaoProfile, setKakaoProfile] = useState(null);
-  // [NEW] 2027-01-01 추천 코드 · 적립금 (4단계 결제). phone = 확인받은 연락처 → 연락처를 바꾸면 다시 확인해야 적용됨
-  var REFERRAL_EMPTY = { code: '', status: 'idle', phone: '' };
-  var [referral, setReferral] = useState(REFERRAL_EMPTY);
-  var [refCredit, setRefCredit] = useState({ balance: 0, phone: '', use: false });
+  // [CHANGED] 2027-01-02 예약 4단계는 포인트 사용만 (추천 코드는 이벤트 페이지에서 입력). phone = 조회한 연락처
+  var [refCredit, setRefCredit] = useState({ balance: 0, phone: '', use: 0 }); // use = 쓸 포인트 (POINT_STEP 단위)
   var [pointTick, setPointTick] = useState(0); // [NEW] 후기를 쓰면 포인트 페이지를 다시 불러옴
   var resetReferral = () => {
-    setReferral(REFERRAL_EMPTY);
-    setRefCredit({ balance: 0, phone: '', use: false });
+    setRefCredit({ balance: 0, phone: '', use: 0 });
   };
   useEffect(() => {
     if (viewMode !== 'rental' || step !== 4 || !userInfo.name || !userInfo.phone) return;
@@ -5030,87 +5433,48 @@ var PhoneRentalApp = () => {
     fetchMyReferral(userInfo.name, phone).then(d => {
       if (!alive) return;
       var balance = Number(d && d.balance) || 0;
-      setRefCredit(c => ({ balance, phone, use: c.phone === phone && c.use && balance > 0 }));
+      setRefCredit(c => ({ balance, phone, use: c.phone === phone ? c.use : 0 }));
     });
     return () => { alive = false; };
   }, [viewMode, step, userInfo.name, userInfo.phone]);
-  var referralStatus = () => referral.phone === userInfo.phone ? referral.status : 'idle';
-  // 'admin' = 세린캠 관리자 코드 (서버 referral_codes 에 등록, 코드 값은 화면 소스에 적지 않음)
-  var isReferralOn = () => ['ok', 'admin'].includes(referralStatus());
-  var applyReferral = async () => {
-    var code = referral.code.trim();
-    var phone = userInfo.phone;
-    if (code.length < 6) return setReferral({ code, status: 'invalid', phone });
-    setReferral({ code, status: 'checking', phone });
-    var st = 'error';
-    try {
-      var { data, error } = await sb.rpc('check_referral_code', { p_code: code, p_phone: phone });
-      if (!error && data) st = data;
-    } catch (e) {}
-    setReferral(r => r.code === code && r.phone === phone ? { code, status: st, phone } : r);
-  };
-  // 할인 전 금액(base)에서 추천 할인 → 적립금 순서로 뺌
-  var getReferralCuts = base => {
-    var code = isReferralOn() ? Math.min(REFERRAL_DISCOUNT, base) : 0;
-    var credit = refCredit.use && refCredit.phone === userInfo.phone ? Math.min(refCredit.balance, base - code) : 0;
-    return { code, credit };
+  // 포인트는 1,000P 단위로 원하는 만큼 (결제 금액·잔액까지)
+  var getPointUse = base => {
+    var max = refCredit.phone === userInfo.phone ? Math.max(0, Math.floor(Math.min(refCredit.balance, base) / POINT_STEP) * POINT_STEP) : 0;
+    return { credit: Math.min(refCredit.use, max), max };
   };
   var renderReferralSection = () => {
-    var st = referralStatus();
-    var won = REFERRAL_DISCOUNT.toLocaleString() + '원';
-    var msg = {
-      idle: ['', `친구에게 받은 추천 코드를 입력하면 ${won} 할인돼요. (연락처당 1번)`],
-      checking: ['', '추천 코드를 확인하고 있어요'],
-      ok: [' ok', `${won} 할인이 적용됐어요`],
-      admin: [' ok', `관리자 코드로 ${won} 할인이 적용됐어요`],
-      invalid: [' no', '추천 코드를 다시 확인해주세요 (영문·숫자)'],
-      self: [' no', '본인 추천 코드는 사용할 수 없어요'],
-      used: [' no', '추천 코드 할인은 연락처당 1번만 받을 수 있어요'],
-      error: [' no', '지금은 확인할 수 없어요. 잠시 후 다시 시도해주세요']
-    }[st] || ['', ''];
-    var hasCredit = refCredit.phone === userInfo.phone && refCredit.balance > 0;
+    var loaded = refCredit.phone === userInfo.phone;
+    var balance = loaded ? refCredit.balance : 0;
+    var { credit: spend, max } = getPointUse(calculateBaseTotal());
+    var setSpend = use => setRefCredit(c => ({ ...c, use }));
     return React.createElement("div", {
       id: "referral-section",
       className: "oh-secb"
     }, React.createElement("p", {
       className: "oh-h"
-    }, "추천 코드"), React.createElement("div", {
-      className: "oh-ref-row"
-    }, React.createElement("input", {
-      type: "text",
-      size: 1,
-      maxLength: 8,
-      autoComplete: "off",
-      autoCapitalize: "characters",
-      "aria-label": "추천 코드",
-      placeholder: "추천 코드 입력 (선택)",
-      value: referral.code,
-      readOnly: isReferralOn() || st === 'checking',
-      onChange: e => setReferral({ code: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), status: 'idle', phone: '' }),
-      onKeyDown: e => { if (e.key === 'Enter' && !isReferralOn() && st !== 'checking') applyReferral(); }
-    }), isReferralOn() ? React.createElement("button", {
+    }, "내 포인트"), React.createElement("div", {
+      className: "oh-bp"
+    }, React.createElement("b", null, loaded ? ptNum(balance) : '불러오는 중'), max > 0 && React.createElement("button", {
       type: "button",
-      className: "rm",
-      onClick: () => setReferral(REFERRAL_EMPTY)
-    }, "취소") : React.createElement("button", {
+      className: spend ? 'rm' : '',
+      onClick: () => setSpend(spend ? 0 : max)
+    }, spend ? "사용 취소" : "모두 사용")), max > 0 && React.createElement("div", {
+      className: "oh-bp-use",
+      role: "group",
+      "aria-label": "사용할 포인트"
+    }, React.createElement("span", null, "사용할 포인트"), React.createElement("button", {
       type: "button",
-      disabled: st === 'checking' || !referral.code,
-      onClick: applyReferral
-    }, st === 'checking' ? "확인 중" : "적용")), React.createElement("p", {
-      className: "oh-ref-msg" + msg[0],
-      "aria-live": "polite"
-    }, msg[1]), hasCredit && React.createElement("button", {
+      "aria-label": "1,000P 줄이기",
+      disabled: spend <= 0,
+      onClick: () => setSpend(Math.max(0, spend - POINT_STEP))
+    }, "−"), React.createElement("b", { "aria-live": "polite" }, ptNum(spend)), React.createElement("button", {
       type: "button",
-      role: "checkbox",
-      "aria-checked": refCredit.use,
-      className: "oh-ref-cr" + (refCredit.use ? ' on' : ''),
-      onClick: () => setRefCredit(c => ({ ...c, use: !c.use }))
-    }, React.createElement("span", {
-      className: "oh-cb" + (refCredit.use ? ' on' : '')
-    }, refCredit.use && React.createElement(Icons.Check, {
-      size: 14,
-      className: "text-white"
-    })), "포인트 사용", React.createElement("b", null, ptNum(refCredit.balance))));
+      "aria-label": "1,000P 늘리기",
+      disabled: spend >= max,
+      onClick: () => setSpend(Math.min(max, spend + POINT_STEP))
+    }, "+")), loaded && balance < POINT_STEP && React.createElement("p", {
+      className: "oh-ref-msg"
+    }, balance > 0 ? "포인트는 1,000P부터 사용할 수 있어요" : "아직 사용할 수 있는 포인트가 없어요"));
   };
   var [showWhyVerify, setShowWhyVerify] = useState(false); // [NEW] '왜 인증해야 하나요?' 안내 팝업 // 연결된 예약자 정보 { name, phone(숫자만) }
   var [kakaoLinkOpen, setKakaoLinkOpen] = useState(false); // 첫 로그인 시 예약자 정보 연결 팝업
@@ -8196,11 +8560,10 @@ var PhoneRentalApp = () => {
     }
     return count;
   };
-  // [NEW] 2027-01-01 최종 금액 = 기존 계산(calculateBaseTotal) − 추천 코드 할인 − 추천 적립금
+  // [NEW] 2027-01-01 최종 금액 = 기존 계산(calculateBaseTotal) − 사용한 포인트
   var calculateTotal = () => {
     var base = calculateBaseTotal();
-    var cuts = getReferralCuts(base);
-    return base - cuts.code - cuts.credit;
+    return base - getPointUse(base).credit;
   };
   var calculateBaseTotal = () => {
     var days = calculateDays();
@@ -9053,10 +9416,9 @@ var PhoneRentalApp = () => {
     };
     // [NEW] 콘서트 패키지 표시 — 관리자 화면에서만 이름 옆 뱃지로 보여줌 (고객 화면·알림톡에는 노출 안 함)
     if (isPackage) orderData.isPackage = true;
-    // [NEW] 2027-01-01 추천 코드·적립금 (서버 trg_referral_guard 가 한 번 더 확인)
-    var refCuts = getReferralCuts(calculateBaseTotal());
-    if (refCuts.code) orderData.referralCode = referral.code;
-    if (refCuts.credit) orderData.referralCreditUsed = refCuts.credit;
+    // [NEW] 2027-01-01 포인트 사용 (서버 trg_referral_guard 가 한 번 더 확인)
+    var pointUse = getPointUse(calculateBaseTotal()).credit;
+    if (pointUse) orderData.referralCreditUsed = pointUse;
     if (getLensOpt()) orderData.memo = '렌즈 ' + getLensOpt().label.replace(' 렌즈', ''); // [NEW] 2026-12-03 예: '렌즈 200mm + 400mm'
     if (isVivoPkg) orderData.memo = [orderData.memo, deliveryMethod === 'venue' && packageConcert.venueConcert ? `${packageConcert.venueConcert} 공연장 수령(${packageConcert.pickupSpot})` : '', `${packageConcert.artist}${packageConcert.extraDays ? ` +${packageConcert.extraDays}일 연장` : ''} ${packageConcert.price.toLocaleString()}원`].filter(Boolean).join(' / '); // [NEW] 2026-12-10
     // [NEW] 2026-12-27 관리자 메모 — '백업'이라는 단어를 쓰면 관리자 화면이 백업 신청 건으로 분류하므로 쓰지 않음
@@ -9118,8 +9480,8 @@ var PhoneRentalApp = () => {
       if (/VIVO_WINTER_FULL/.test(String(error && error.message || ''))) { setVivoPkgSold(getVivoPkgLimit()); alert(VIVO_PKG_FULL_MSG); setIsSubmitting(false); return; } // [NEW] 2026-12-10
       if (/REFERRAL_/.test(String(error && error.message || ''))) { // [NEW] 2027-01-01
         resetReferral();
-        fetchMyReferral(userInfo.name, userInfo.phone).then(d => setRefCredit({ balance: Number(d && d.balance) || 0, phone: userInfo.phone, use: false }));
-        alert('추천 코드 또는 포인트를 사용할 수 없어 할인을 해제했어요. 금액을 확인하고 다시 예약해주세요.');
+        fetchMyReferral(userInfo.name, userInfo.phone).then(d => setRefCredit({ balance: Number(d && d.balance) || 0, phone: userInfo.phone, use: 0 }));
+        alert('포인트를 사용할 수 없어 포인트 사용을 해제했어요. 금액을 확인하고 다시 예약해주세요.');
         setIsSubmitting(false);
         return;
       }
@@ -10108,6 +10470,12 @@ var PhoneRentalApp = () => {
     updateURLForNav('points');
     window.scrollTo(0, 0);
   };
+  // [NEW] 2027-01-02 이벤트(포인트 적립) 페이지. 들어온 메뉴는 그대로 두어 뒤로 가기가 홈·마이페이지로 돌아감
+  var goEvents = () => {
+    setViewMode('events');
+    updateURLForNav('events');
+    window.scrollTo(0, 0);
+  };
   var handleNavChange = nav => {
     setActiveNav(nav);
     setFaqSearchQuery('');
@@ -10487,9 +10855,9 @@ var PhoneRentalApp = () => {
     size: 18
   }), " 카카오톡 채널 친구 추가하기"));
   // [NEW] 예약 카드 렌더러 — 예약조회 페이지와 MY 페이지에서 공용으로 사용
-  var renderReservationCard = (item, idx, inPoints) => React.createElement("div", { // inPoints: 포인트 페이지용 (테두리·후기 방법 안내만 뺌)
+  var renderReservationCard = (item, idx) => React.createElement("div", {
     key: idx,
-    className: inPoints ? "oh-rsc oh-rp-in" : "oh-rsc border border-gray-100 rounded-2xl p-4 bg-gray-50 hover:bg-white hover:shadow-sm transition-all"
+    className: "oh-rsc border border-gray-100 rounded-2xl p-4 bg-gray-50 hover:bg-white hover:shadow-sm transition-all"
   }, React.createElement("div", {
     className: "flex justify-between items-start mb-2"
   }, (() => {
@@ -10598,7 +10966,7 @@ var PhoneRentalApp = () => {
     className: "font-bold text-gray-600"
   }, "총 결제금액"), React.createElement("span", {
     className: "text-lg font-bold text-blue-500"
-  }, Number(item.totalPrice).toLocaleString(), "원")), !inPoints && (item.status || '').includes('확정') && item.review && !item.review.startsWith('선택안함') && React.createElement("div", {
+  }, Number(item.totalPrice).toLocaleString(), "원")), (item.status || '').includes('확정') && item.review && !item.review.startsWith('선택안함') && React.createElement("div", {
     className: "mt-3 flex flex-col gap-2"
   }, (item.review || '').includes('홈페이지') && React.createElement("div", {
     className: "bg-gray-50 p-3 rounded-xl border border-gray-100 text-xs leading-relaxed text-gray-600"
@@ -12435,9 +12803,9 @@ React.createElement("div", {
   }, "홈"), React.createElement("button", {
     onClick: () => handleRentalStart()
   }, "예약하기"), React.createElement("button", {
-    onClick: goPoints // [NEW] 2027-01-01 포인트
-  }, "포인트"), React.createElement("button", {
-    // [NEW] 2026-10-31 홈 탭: 홈 / 예약하기 / 포인트 / 추천 모델 / 공연장(픽업존) / 리뷰 / 자주 묻는 질문
+    onClick: goEvents // [CHANGED] 2027-01-02 포인트 → 이벤트
+  }, "이벤트"), React.createElement("button", {
+    // [NEW] 2026-10-31 홈 탭: 홈 / 예약하기 / 이벤트 / 추천 모델 / 공연장(픽업존) / 리뷰 / 자주 묻는 질문
     onClick: () => {
       var el = document.getElementById('seat-rec-section');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -12448,10 +12816,7 @@ React.createElement("div", {
     onClick: () => { setViewMode('reviews'); updateURLForNav('reviews'); }
   }, "리뷰"), React.createElement("button", {
     onClick: () => { setQnaMode('list'); handleNavChange('qna'); updateURLForNav('faq'); }
-  }, "자주 묻는 질문"), OH_EVENTS_ENABLED && React.createElement("button", {
-    className: "ev",
-    onClick: () => { setViewMode('events'); updateURLForNav('events'); window.scrollTo(0, 0); }
-  }, "이벤트")));
+  }, "자주 묻는 질문")));
   var renderOhIcons = () => {
     var list = showAllServices ? HOME_ICON_GRID : HOME_ICON_GRID.slice(0, 7);
     return React.createElement("div", {
@@ -12711,12 +13076,12 @@ React.createElement("div", {
     style: { cursor: 'pointer' },
     role: "button",
     tabIndex: 0,
-    "aria-label": `리뷰·팔로우하면 최대 ${ptNum(POINT_MAX)} — 포인트 보기`,
-    onClick: goPoints,
+    "aria-label": `리뷰·팔로우하면 최대 ${ptNum(POINT_MAX)} — 이벤트 보기`,
+    onClick: goEvents,
     onKeyDown: e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        goPoints();
+        goEvents();
       }
     }
   }, renderOhBanner('follow', POINT_MAX))));
@@ -12811,9 +13176,8 @@ React.createElement("div", {
       if (subs.length) rows.push(['리뷰·팔로우 할인', sum, subs]);
       if (paymentMethod === 'transfer') rows.push(['계좌이체 할인', -1000]);
     }
-    var refCuts = getReferralCuts(calculateBaseTotal()); // [NEW] 2027-01-01
-    if (refCuts.code) rows.push([referralStatus() === 'admin' ? '관리자 코드 할인' : '추천 코드 할인', -refCuts.code]);
-    if (refCuts.credit) rows.push(['포인트 사용', -refCuts.credit]);
+    var pointUse = getPointUse(calculateBaseTotal()).credit;
+    if (pointUse) rows.push(['포인트 사용', -pointUse]);
     return rows;
   };
   var renderOhOrderItem = collapsible => selectedPhone && startDate && endDate ? React.createElement("div", {
@@ -14673,7 +15037,7 @@ React.createElement("div", {
     className: "p-1 font-bold"
   }, "홈페이지 표시 금액")))), React.createElement("ul", {
     className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인과 이벤트 할인(갤럭시 1+1 등)"), "은 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "포인트"), "는 리뷰 작성, 세린캠 공식 계정 팔로우, 친구 추천으로 받을 수 있으며, 다음 예약을 결제할 때 1P를 1원으로 사용할 수 있습니다. 현금으로 바꾸거나 다른 사람에게 넘길 수 없습니다."), React.createElement("li", null, "포인트를 사용한 예약을 취소하면 사용한 포인트를 돌려드립니다. 추천한 예약이 취소·환불되거나, 포인트를 받은 뒤 리뷰를 삭제·비공개로 바꾸거나 팔로우를 취소하거나, 부정한 방법으로 받은 포인트는 회수할 수 있습니다."), React.createElement("li", null, "이미 리뷰·팔로우 할인을 적용받은 예약은 기존 조건에 따릅니다. 반납일로부터 5일 이내에 리뷰를 작성하지 않거나 반납일 전에 팔로우를 취소하면 할인 금액을 청구할 수 있습니다."), React.createElement("li", null, "당일 반납은 이용자가 직접 백업을 마치고 반납하면 5,000원이며, 현장에서 데이터 백업을 함께 이용하면 백업 요금 10,000원이 추가되어 총 15,000원입니다."), React.createElement("li", null, "퀵 요금은 홈페이지의 예상 금액과 실제 요금이 다를 수 있으며, 실제 요금을 기준으로 합니다."), React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("div", {
+  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인과 이벤트 할인(갤럭시 1+1 등)"), "은 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "포인트"), "는 리뷰 작성, 세린캠 공식 계정 팔로우, 카카오톡 채널 추가, 친구 추천으로 받을 수 있으며, 다음 예약을 결제할 때 1P를 1원으로 사용할 수 있습니다. 현금으로 바꾸거나 다른 사람에게 넘길 수 없습니다."), React.createElement("li", null, "포인트를 사용한 예약을 취소하면 사용한 포인트를 돌려드립니다. 추천한 예약이 취소·환불되거나, 포인트를 받은 뒤 리뷰를 삭제·비공개로 바꾸거나 팔로우를 취소하거나, 부정한 방법으로 받은 포인트는 회수할 수 있습니다."), React.createElement("li", null, "이미 리뷰·팔로우 할인을 적용받은 예약은 기존 조건에 따릅니다. 반납일로부터 5일 이내에 리뷰를 작성하지 않거나 반납일 전에 팔로우를 취소하면 할인 금액을 청구할 수 있습니다."), React.createElement("li", null, "당일 반납은 이용자가 직접 백업을 마치고 반납하면 5,000원이며, 현장에서 데이터 백업을 함께 이용하면 백업 요금 10,000원이 추가되어 총 15,000원입니다."), React.createElement("li", null, "퀵 요금은 홈페이지의 예상 금액과 실제 요금이 다를 수 있으며, 실제 요금을 기준으로 합니다."), React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("div", {
     className: "bg-blue-50 border-blue-100 p-2.5 rounded-lg border mt-2 text-[11px] text-gray-600"
   }, "수령·반납·대여연장·옵션 요금과 할인 금액은 변동될 수 있으며, ", React.createElement("strong", null, "예약 또는 신청할 때 홈페이지에 표시된 금액"), "을 적용합니다. 결제를 완료한 뒤 요금이 바뀌어도 이미 결제한 예약에는 적용하지 않습니다.")), React.createElement("div", {
     id: "terms-t5"
@@ -16730,7 +17094,7 @@ React.createElement("div", {
     }, "복사")), React.createElement("p", {
       className: "note"
     }, "* 기한이 지나면 별도 안내 없이 신청 내역이 삭제돼요.")), /확정|반납완료/.test(st) && React.createElement("button", {
-      onClick: goPoints,
+      onClick: goEvents,
       className: "ohg-btn o",
       style: { marginTop: 10, padding: 11 }
     }, "리뷰 쓰고 포인트 받기"), React.createElement("button", {
@@ -16878,7 +17242,7 @@ React.createElement("div", {
       className: "ohg-btn g flex-1",
       style: { padding: 11 }
     }, "예약 상세 보기"), /^(확정|반납완료)$/.test(item.status || '') && step >= 1 && React.createElement("button", {
-      onClick: goPoints,
+      onClick: goEvents,
       className: "ohg-btn o flex-1",
       style: { padding: 11 }
     }, "리뷰 쓰고 포인트 받기")));
@@ -17306,9 +17670,6 @@ React.createElement("div", {
       style: { marginTop: 14, padding: 15, borderRadius: 8, background: '#13A8DE' }
     }, form.saving ? '저장 중...' : sel && sel.pickupTimePref ? '수정하기' : '제출하기')));
   };
-  var renderEventsPage = () => React.createElement("div", null, ohPageHead("이벤트"), React.createElement("div", {
-    className: "oh-evlead"
-  }, React.createElement("b", null, "진행 중인 이벤트 2"), "세린캠에서 준비한 혜택을 확인하세요"), renderOhEventBanner('follow'), renderOhEventBanner('partners'));
   var renderEventFollowPage = () => {
     var sum = getFollowDiscount();
     return React.createElement("div", null, ohPageHead("팔로우 이벤트", () => { setViewMode('events'); updateURLForNav('events'); }), renderOhEventBanner('follow', true), React.createElement("div", {
@@ -17719,13 +18080,14 @@ React.createElement("div", {
     className: "oh-page"
   }, renderVenuePickupPage()), viewMode === 'packageList' && React.createElement("div", {
     className: "oh-page"
-  }, renderOhPackageListPage()), viewMode === 'events' && React.createElement("div", {
+  }, renderOhPackageListPage()), viewMode === 'returnTrack' && React.createElement("div", {
     className: "oh-page"
-  }, renderEventsPage()), viewMode === 'returnTrack' && React.createElement("div", {
+  }, renderReturnTrackPage()), (viewMode === 'points' || viewMode === 'events') && React.createElement("div", {
     className: "oh-page"
-  }, renderReturnTrackPage()), viewMode === 'points' && React.createElement("div", {
-    className: "oh-page"
-  }, ohPageHead("포인트", () => handleNavChange('my')), React.createElement(OhPointPage, {
+  }, viewMode === 'events' ? ohPageHead("이벤트", activeNav === 'home' ? undefined : () => handleNavChange('my')) : ohPageHead("포인트", () => handleNavChange('my')), React.createElement(OhPointPage, {
+    key: viewMode,
+    event: viewMode === 'events',
+    onSwitch: viewMode === 'events' ? goPoints : goEvents,
     name: kakaoProfile || lookupResult && lookupResult.length > 0 ? kakaoProfile ? kakaoProfile.name : lookupName : '',
     phone: lookupPhone || (kakaoProfile ? formatPhone(kakaoProfile.phone) : ''),
     tick: pointTick,
@@ -17733,11 +18095,11 @@ React.createElement("div", {
     compress: compressImage,
     modelName: m => (getReviewModelFullName(m) || m).replace(/^vivo /, '비보 '),
     accounts: FOLLOW_ACCOUNTS,
-    followIcon: k => renderFollowBrandIcon(k, k === 'x' ? '#000' : '#D62976'),
+    followIcon: k => React.createElement(OhFollowTile, { k }),
     cards: lookupResult && lookupResult.length > 0 ? displayReservations.originals.map(item => ({ item, cancelled: ohResPhase(item).step < 0, sd: ohParseDay(item.startDate), ed: ohParseDay(item.endDate) })) : null,
-    renderCard: item => renderReservationCard(item, item.id, true),
     onReview: openReviewModal,
-    onLogin: () => handleNavChange('my')
+    onLogin: () => handleNavChange('my'),
+    onKakaoLogin: KAKAO_LOGIN_ENABLED ? () => handleKakaoLogin({ returnPage: 'events' }) : null
   })), viewMode === 'pickupTime' && React.createElement("div", {
     className: "oh-page"
   }, renderPickupTimePage()), viewMode === 'eventFollow' && React.createElement("div", {
@@ -17953,7 +18315,7 @@ React.createElement("div", {
     style: { order: 4 } // [CHANGED] 2026-12-13 패키지도 리뷰·팔로우 할인은 맨 아래
   }, React.createElement("div", {
     className: "oh-pt-info"
-  }, React.createElement("b", null, "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + " 적립"), "팔로우는 예약이 확정된 뒤, 리뷰는 대여를 시작한 뒤 마이페이지에서 받을 수 있어요. 받은 포인트는 다음 예약 결제 단계에서 쓸 수 있어요.")))), step === 2 && React.createElement("div", {
+  }, React.createElement("b", null, "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + " 적립"), "팔로우는 예약이 확정된 뒤, 리뷰는 대여를 시작한 뒤 이벤트 페이지에서 받을 수 있어요. 받은 포인트는 다음 예약 결제 단계에서 쓸 수 있어요.")))), step === 2 && React.createElement("div", {
     className: "space-y-8 animate-slide-in"
   }, React.createElement("div", null, React.createElement("h2", {
     className: "text-2xl font-bold text-gray-800 whitespace-nowrap tracking-tight"
