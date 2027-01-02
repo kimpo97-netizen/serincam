@@ -1416,11 +1416,18 @@
 .oh-rp-logo svg,.oh-rp-logo img{display:block;width:100%;height:100%}
 .oh-rp-row small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.4;color:#5A646B}
 .oh-rp-row small b{color:#0A8CBC;font-weight:700;white-space:nowrap}
-.oh-rp-row:active{background:#F7F8FA}
+.oh-rp-row.two{flex-wrap:wrap}
+.oh-rp-row.two small i{display:inline-block;width:1px;height:11px;margin:0 7px;background:#DADDE0;vertical-align:-1px}
+.oh-rp-row.two small span{display:inline-block}
+.oh-rp-bt{display:flex;gap:8px;width:100%;margin-top:2px}
+.oh-rp-bt .oh-rp-cta{flex:1;justify-content:center;min-height:44px;padding:0 10px;border-radius:10px;font-weight:700}
+.oh-rp-bt .oh-rp-cta:active{transform:scale(.97)}
+.oh-rp-cta.pt{border:1.5px solid #13A8DE;background:#fff;color:#0A8CBC;box-shadow:none}
+.oh-rp-cta.pt:after{display:none}
+.oh-pt-btn.oh-rp-next{border:1.5px solid #13A8DE;background:#fff;color:#0A8CBC}
 .oh-rp-cta{position:relative;display:flex;align-items:center;gap:2px;flex-shrink:0;min-height:40px;padding:0 10px 0 16px;border-radius:20px;background:#13A8DE;color:#fff;font-size:14px;overflow:hidden;box-shadow:0 3px 8px rgba(19,168,222,.32);transition:transform .12s ease}
 .oh-rp-cta svg{animation:ohRpArrow 1.4s ease-in-out infinite}
 .oh-rp-cta:after{content:'';position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-120%);animation:ohRpShine 2.8s ease-in-out infinite;pointer-events:none}
-.oh-rp-row:active .oh-rp-cta{transform:scale(.95)}
 .oh-rp-cta.off{padding:0 14px;background:#F1F3F5;color:#5A646B;box-shadow:none}
 .oh-rp-cta.off:after{display:none}
 @keyframes ohRpArrow{50%{transform:translateX(3px)}}
@@ -3877,9 +3884,9 @@ var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => 
 };
 // 리뷰 인증 (카카오맵·X·블로그)
 var PT_CHANNELS = {
-  kakao: { group: 'simple', label: '카카오맵', guide: "카카오맵에서 '세린캠'을 검색해 사진과 별점 리뷰를 남긴 뒤, 리뷰 화면을 캡처해서 올려주세요.", url: 'https://kko.to/dWVAAUgIPZ' },
-  x: { group: 'sns', label: 'X(트위터)', guide: '아래 버튼을 누르면 해시태그가 채워진 글쓰기 화면이 열려요. 사진과 후기를 더해 전체 공개로 올린 뒤, 게시물 링크를 붙여 넣어주세요.', ph: 'https://x.com/아이디/status/…' },
-  blog: { group: 'sns', label: '네이버 블로그', guide: "아래 버튼을 누르면 내 추천 코드 문구가 복사되고 네이버 블로그가 열려요. 글에 문구를 붙여넣고 장소에 세린캠을 추가해 주세요. 전체 공개로 올린 뒤, 글 링크를 아래에 넣어주세요.", ph: 'https://blog.naver.com/…' }
+  kakao: { group: 'simple', label: '카카오맵', guide: "카카오맵에서 '세린캠'을 검색해 사진과 별점 리뷰를 남겨주세요. 리뷰 화면을 캡처해 두면 포인트를 받을 수 있어요.", claim: '카카오맵에 남긴 리뷰 화면을 캡처해서 올려주세요.', url: 'https://kko.to/dWVAAUgIPZ' },
+  x: { group: 'sns', label: 'X(트위터)', guide: '아래 버튼을 누르면 해시태그가 채워진 글쓰기 화면이 열려요. 사진과 후기를 더해 전체 공개로 올린 뒤, 게시물 링크를 복사해 주세요.', claim: 'X에 올린 리뷰 게시물 링크를 붙여 넣어주세요.', ph: 'https://x.com/아이디/status/…' },
+  blog: { group: 'sns', label: '네이버 블로그', guide: "아래 버튼을 누르면 내 추천 코드 문구가 복사되고 네이버 블로그가 열려요. 글에 문구를 붙여넣고 장소에 세린캠을 추가해 주세요. 전체 공개로 올린 뒤, 글 링크를 복사해 주세요.", claim: '블로그에 올린 리뷰 글 링크를 붙여 넣어주세요.', ph: 'https://blog.naver.com/…' }
 };
 // [NEW] 2027-01-02 X 글쓰기 화면 열기: 메인 게시물 인용 + 해시태그 + 내 추천 코드. 메인 게시물이 바뀌면 X_MAIN_POST만 교체
 var X_MAIN_POST = 'https://x.com/serin_cam/status/2033894494706577804';
@@ -3962,7 +3969,8 @@ var OhReviewExample = ({ model }) => {
     h("div", { className: "oh-rx-m" }, h("div", { className: "oh-rx-q" }, h("b", null, "세린캠 @serin_cam"), "세린캠 게시물이 자동으로 붙어요")),
     row(3, h("em", null, "전체 공개 · 공유 ↗"))), h("ol", { className: "oh-rx-l" }, tips.map((t, i) => h("li", { key: i }, mark(i + 1), h("span", null, t)))));
 };
-var OhPointClaim = ({ channel, resId, model, name, phone, code, compress, toast, onDone }) => {
+// [CHANGED] 2027-01-02 mode: write(쓰는 방법 + 쓰러 가기) / claim(링크·캡처 올리고 포인트 신청)
+var OhPointClaim = ({ mode, onClaim, channel, resId, model, name, phone, code, compress, toast, onDone }) => {
   var ch = PT_CHANNELS[channel];
   var [link, setLink] = useState('');
   var [img, setImg] = useState('');
@@ -3994,13 +4002,13 @@ var OhPointClaim = ({ channel, resId, model, name, phone, code, compress, toast,
     }
     setErr({ invalid: ch.label + ' 게시물 링크가 맞는지 확인해주세요', notfound: '포인트를 받을 수 있는 예약이 아니에요', duplicate: '이미 신청했거나 포인트를 받은 예약이에요', used_link: '이미 사용한 링크예요' }[st] || '신청하지 못했어요. 잠시 후 다시 시도해주세요');
   };
-  return React.createElement("div", {
+  if (mode === 'write') return React.createElement("div", {
     className: "oh-pt-form"
-  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.guide)), channel === 'x' ? React.createElement(OhReviewExample, { model }) : channel === 'blog' && React.createElement(OhBlogExample, { code }), ch.url && React.createElement("a", {
-    href: ch.url,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, "카카오맵 열기 ↗"), channel === 'x' && React.createElement("button", {
+  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.guide)), channel === 'x' ? React.createElement(OhReviewExample, { model }) : channel === 'blog' && React.createElement(OhBlogExample, { code }), ch.url && React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn kko",
+    onClick: () => window.open(ch.url, '_blank', 'noopener')
+  }, "카카오맵 리뷰 쓰러 가기"), channel === 'x' && React.createElement("button", {
     type: "button",
     className: "oh-pt-btn x",
     onClick: () => openXReview(code, model)
@@ -4011,7 +4019,14 @@ var OhPointClaim = ({ channel, resId, model, name, phone, code, compress, toast,
   }, "블로그 리뷰 쓰러 가기"), React.createElement("p", {
     className: "oh-pt-cp oh-pt-ln",
     role: "status"
-  }, ptLines((copied ? '추천 코드 문구를 복사했어요. 글에 붙여넣어 주세요. ' : '') + (blogDevice() === 'pc' ? '' : '블로그 앱에서 글쓰기를 눌러주세요. 스토어 화면이 나오면 [열기]를 누르면 돼요.')))), ch.ph ? React.createElement("input", {
+  }, ptLines((copied ? '추천 코드 문구를 복사했어요. 글에 붙여넣어 주세요. ' : '') + (blogDevice() === 'pc' ? '' : '블로그 앱에서 글쓰기를 눌러주세요. 스토어 화면이 나오면 [열기]를 누르면 돼요.')))), React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn oh-rp-next",
+    onClick: onClaim
+  }, "리뷰를 올렸어요 · 포인트 받기"));
+  return React.createElement("div", {
+    className: "oh-pt-form"
+  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.claim)), ch.ph ? React.createElement("input", {
     type: "url",
     size: 1,
     value: link,
@@ -4202,7 +4217,7 @@ var OhReviewLogo = ({ c }) => {
   if (c === 'home') return h("span", { className: "oh-rp-logo", "aria-hidden": true }, h("img", { src: RP_HOME_LOGO, alt: "" }));
   return h("span", { className: "oh-rp-logo", "aria-hidden": true }, c === 'kakao' ? h("svg", { viewBox: "0 0 494 494" }, h("rect", { width: 494, height: 494, fill: "#FAE100" }), h("path", { d: "M247 81c-69 0-125 56-125 125 0 40 23 70 51 104 28 34 47 69 62 113 3 9 22 9 25 0 15-44 34-79 62-113 28-34 51-64 51-104 0-69-56-125-126-125z", fill: "#0080FF" }), h("circle", { cx: 247, cy: 206, r: 42, fill: "#FAE100" })) : h("svg", { viewBox: "0 0 48 48" }, h("rect", { width: 48, height: 48, fill: c === 'x' ? "#000" : "#03C75A" }), h("path", c === 'x' ? { fill: "#fff", transform: "translate(12 12)", d: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" } : { fill: "#fff", transform: "translate(14 14) scale(.8333)", d: "M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727z" })));
 };
-var RP_OPTIONS = [['simple', '간편 리뷰', [['home', '홈페이지', '사진과 글로 바로 작성'], ['kakao', '카카오맵', '리뷰 화면 캡처 올리기']]], ['sns', 'SNS 리뷰', [['x', 'X(트위터)', '게시물 링크 붙여넣기'], ['blog', '네이버 블로그', '글 링크 붙여넣기']]]];
+var RP_OPTIONS = [['simple', '간편 리뷰', [['home', '홈페이지'], ['kakao', '카카오맵']]], ['sns', 'SNS 리뷰', [['x', 'X(트위터)'], ['blog', '네이버 블로그']]]];
 var ptLines = t => String(t).replace(/([.?!])\s+/g, '$1\n').split('\n').map((l, i) => React.createElement("span", { key: i }, l)); // 문장마다 한 줄 (oh-pt-ln 안에서)
 var ptOpen = st => st === 'open' || st === 'rejected';
 // 아래에서 올라오는 창 공통: 뒤 화면 멈춤, Esc 닫기, 닫으면 누른 버튼으로 돌아감
@@ -4271,11 +4286,13 @@ var OhReviewInfo = ({ onClose }) => {
   }, "확인"))), document.body);
 };
 // ch: 고른 리뷰, g: 간편(simple)/SNS(sns), list: [{ key, r, title, period, open, note }] 쓸 수 있는 예약이 먼저
-var OhReviewSheet = ({ ch, g, list, name, phone, code, compress, onReview, onSent, onClose }) => {
+// mode: write(리뷰 쓰기) / claim(포인트 받기)
+var OhReviewSheet = ({ mode: mode0, ch, g, list, name, phone, code, compress, onReview, onSent, onClose }) => {
   var [r, setR] = useState(null);
   var [step, setStep] = useState('pick');
+  var [mode, setMode] = useState(mode0);
   var box = useOhSheet(onClose);
-  var title = (ch === 'home' ? '홈페이지' : PT_CHANNELS[ch].label) + ' 리뷰';
+  var title = (ch === 'home' ? '홈페이지' : PT_CHANNELS[ch].label) + (mode === 'claim' ? ' 포인트 받기' : ' 리뷰 쓰기');
   var body = step === 'done' ? React.createElement(React.Fragment, null, React.createElement("p", {
     className: "oh-rp-done",
     role: "status"
@@ -4286,7 +4303,7 @@ var OhReviewSheet = ({ ch, g, list, name, phone, code, compress, onReview, onSen
   }, "확인")) : step === 'form' ? React.createElement(React.Fragment, null, React.createElement("button", {
     type: "button",
     className: "oh-rp-back",
-    onClick: () => setStep('pick')
+    onClick: () => { setMode(mode0); setStep('pick'); }
   }, React.createElement(Icons.ChevronLeft, { size: 16 }), "예약 다시 고르기"), React.createElement("div", {
     className: "oh-rp-hd"
   }, title, React.createElement("button", {
@@ -4295,6 +4312,7 @@ var OhReviewSheet = ({ ch, g, list, name, phone, code, compress, onReview, onSen
     "aria-label": "닫기",
     onClick: onClose
   }, React.createElement(Icons.X, { size: 20 }))), React.createElement(OhPointClaim, {
+    mode, onClaim: () => { setMode('claim'); if (box.current) box.current.scrollTop = 0; },
     channel: ch,
     resId: r.id,
     model: r.model,
@@ -4310,7 +4328,7 @@ var OhReviewSheet = ({ ch, g, list, name, phone, code, compress, onReview, onSen
     onClick: onClose
   }, React.createElement(Icons.X, { size: 20 }))), React.createElement("p", {
     className: "oh-rp-sub oh-pt-ln"
-  }, ptLines(list.some(v => v.open) ? `어떤 예약의 리뷰인지 골라주세요. ${ptNum(POINTS[g])}를 드려요` : '지금 이 리뷰를 쓸 수 있는 예약이 없어요. 대여를 시작한 날부터 반납일 후 30일까지 쓸 수 있어요')), list.map(v => React.createElement("button", {
+  }, ptLines(list.some(v => v.open) ? mode === 'write' ? `어떤 예약의 리뷰인지 골라주세요. ${ptNum(POINTS[g])}를 드려요` : ch === 'home' ? `홈페이지 리뷰는 쓰면 바로 ${ptNum(POINTS[g])}를 드려요. 예약을 골라 리뷰를 써주세요` : '포인트를 받을 예약을 골라주세요. 리뷰를 먼저 올린 뒤에 신청할 수 있어요' : '지금 이 리뷰를 쓸 수 있는 예약이 없어요. 대여를 시작한 날부터 반납일 후 30일까지 쓸 수 있어요')), list.map(v => React.createElement("button", {
     key: v.key,
     type: "button",
     className: "oh-rp-res",
@@ -4477,19 +4495,24 @@ var OhPointPage = ({ event, auth, onReauth, onSwitch, name, phone, tick, toast, 
       className: "oh-rp-gh"
     }, title), React.createElement("div", {
       className: "oh-rp-list"
-    }, ops.map(([c, l, d]) => React.createElement("button", {
-      key: c,
-      type: "button",
-      className: "oh-rp-row",
-      "aria-haspopup": "dialog",
-      onClick: () => setPick([g, c])
-    }, React.createElement(OhReviewLogo, { c }), React.createElement("span", { className: "tx" }, l, React.createElement("small", null, d, cnt > 0 && React.createElement(React.Fragment, null, ' · ', React.createElement("b", null, `예약 ${cnt}건`)))), cnt > 0 ? React.createElement("span", {
-      className: "oh-rp-cta"
-    }, "쓰기", React.createElement(Icons.ChevronRight, { size: 16 })) : React.createElement("span", {
-      className: "oh-rp-cta off"
-    }, "예약 보기")))));
+    }, ops.map(([c, l]) => {
+      var btn = (mode, text, cls) => React.createElement("button", {
+        type: "button",
+        className: "oh-rp-cta" + cls,
+        "aria-haspopup": "dialog",
+        "aria-label": `${l} ${text}`,
+        onClick: () => setPick([g, c, mode])
+      }, text, mode === 'write' && !cls && React.createElement(Icons.ChevronRight, { size: 16 }));
+      return React.createElement("div", {
+        key: c,
+        className: "oh-rp-row two"
+      }, React.createElement(OhReviewLogo, { c }), React.createElement("span", { className: "tx" }, l, React.createElement("small", null, cnt > 0 ? React.createElement(React.Fragment, null, React.createElement("b", null, `예약 ${cnt}건`), React.createElement("i", null), React.createElement("span", null, ptNum(POINTS[g]) + '를 받을 수 있어요')) : '지금은 쓸 수 있는 예약이 없어요')), React.createElement("div", {
+        className: "oh-rp-bt"
+      }, cnt > 0 ? React.createElement(React.Fragment, null, btn('write', '리뷰 쓰기', ''), btn('claim', '포인트 받기', ' pt')) : btn('write', '예약 보기', ' off')));
+    })));
   }), pick && React.createElement(OhReviewSheet, {
-    key: pick[1],
+    key: pick[1] + pick[2],
+    mode: pick[2],
     g: pick[0],
     ch: pick[1],
     list: resOf(pick[0]),
