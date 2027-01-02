@@ -549,13 +549,13 @@
 .oh-lz-c.on{border-color:#13A8DE;background:#F2FAFE}
 .oh-lz-c .ck{position:absolute;right:6px;top:6px;z-index:2;width:18px;height:18px;border-radius:50%;border:1.5px solid #C2C8CC;background:#fff}
 .oh-lz-c.on .ck{border:none;background:#13A8DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
-.oh-lz-c .ph{width:100%;height:78px;border-radius:7px;background:#F7F7F9;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 6px}
+.oh-lz-c .ph{width:100%;height:92px;border-radius:7px;background:#F7F7F9;display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:8px 4px}
 .oh-lz-c.on .ph{background:#EEF8FD}
-.oh-lz-c .ph img{display:block;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
-.oh-lz-c .ph img.k400{width:90%}.oh-lz-c .ph img.k200{width:72%}
-.oh-lz-c .ph img+img{align-self:center}
+.oh-lz-c .ph img{display:block;width:auto;max-width:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.oh-lz-c .ph img.k400{height:100%}.oh-lz-c .ph img.k200{height:80%}
 .oh-lz-c b{font-size:14px;font-weight:800;letter-spacing:-0.03em;color:#2F3438;margin-top:9px;line-height:1.2;white-space:nowrap}
 .oh-lz-c .pr{margin-top:7px;font-size:11px;font-weight:800;border-radius:10px;padding:2px 8px;background:#F2F3F5;color:#2F3438}
+.oh-lz-c.off{cursor:not-allowed;background:#F7F8F9}.oh-lz-c.off .ck{display:none}.oh-lz-c.off .ph img{opacity:.35;filter:grayscale(1)}.oh-lz-c.off b,.oh-lz-c.off .pr{color:#8A9299}
 .oh-lz-c .pr.free{background:#E1F4FC;color:#0E8FBF}
 .ohb-nw{display:inline-flex!important;align-items:center;gap:.3em}
 .ohb-nw em{font-style:normal;font-size:.78em;font-weight:800;color:#fff;background:#4E9A2E;border-radius:1em;padding:.08em .55em;letter-spacing:.03em}
@@ -9370,7 +9370,7 @@ var PhoneRentalApp = () => {
         }
         checkDate.setDate(checkDate.getDate() + 1);
       }
-      if (hasBlocked) {
+      if (hasBlocked || isSelectedRangeBlocked(startDate, finalEndDate)) {
         alert("해당 기간으로 변경 시 예약 마감된 날짜가 포함됩니다. 날짜를 다시 선택해주세요.");
         setStartDate(null);
         setEndDate(null);
@@ -9384,6 +9384,12 @@ var PhoneRentalApp = () => {
   var handleSubmit = async () => {
     if (!sb) {
       alert("저장소 연동이 설정되지 않았습니다. 개발자에게 문의해주세요.");
+      return;
+    }
+    if (selectedPhone && selectedPhone.needsLens && !getLensOpt()) { // [NEW] 2027-01-02 렌즈 없이 접수되지 않게
+      setIsConfirmModalOpen(false);
+      setStep(1);
+      showAppToast('렌즈를 선택해주세요');
       return;
     }
     setIsSubmitting(true);
@@ -9523,6 +9529,7 @@ var PhoneRentalApp = () => {
   var handleGoHome = () => {
     setStep(1);
     setSelectedPhone(null);
+    setLensOption(null); // [NEW] 2027-01-02
     setStartDate(null);
     setEndDate(null);
     setConcertDateHint(null); // [NEW]
@@ -10493,7 +10500,7 @@ var PhoneRentalApp = () => {
         }
         checkDate.setDate(checkDate.getDate() + 1);
       }
-      if (hasBlocked) {
+      if (hasBlocked || isSelectedRangeBlocked(clickedDate, finalEndDate)) {
         alert("선택하신 기간에 예약 마감된 날짜가 포함되어 있어요! 😭\n다른 날짜를 선택해주세요.");
         return;
       }
@@ -10523,7 +10530,7 @@ var PhoneRentalApp = () => {
             }
             _checkDate.setDate(_checkDate.getDate() + 1);
           }
-          if (_hasBlocked) {
+          if (_hasBlocked || isSelectedRangeBlocked(startDate, _finalEndDate)) {
             alert("선택하신 기간에 예약 마감된 날짜가 포함되어 있어요! 😭\n다른 날짜를 선택해주세요.");
             return;
           }
@@ -10850,33 +10857,49 @@ var PhoneRentalApp = () => {
   // [NEW] 2026-12-26 비보 렌즈 재고 마감: 200mm가 마감이면 200mm·200+400mm 상품, 400mm가 마감이면 400mm·200+400mm 상품이 마감 (기기 마감이면 셋 다)
   var LENS_STOCK_NAMES = { '200': ['vivo 200mm 렌즈'], '400': ['vivo 400mm 렌즈'], both: ['vivo 200mm 렌즈', 'vivo 400mm 렌즈'] };
   var isDateBlockedFor = (modelName, lensKey, k) => [modelName].concat(LENS_STOCK_NAMES[lensKey] || []).some(n => (BLOCKED_SCHEDULE[n] || []).includes(k));
-  // 지금 고른 상품(비보는 고른 렌즈 포함)이 그 날짜에 마감인지
-  var isSelectedDateBlocked = k => !!selectedPhone && isDateBlockedFor(selectedPhone.name, selectedPhone.needsLens ? lensOption || '200' : null, k);
-  var isModelBlocked = (modelName, lensKey) => {
-    if (MODEL_DISABLED[modelName] || (LENS_STOCK_NAMES[lensKey] || []).some(n => MODEL_DISABLED[n])) return true; // [NEW] 전체 품절이면 날짜 상관없이 항상 마감
-    if (!startDate || !endDate) return false;
-    var checkDate = new Date(startDate);
+  // [CHANGED] 2027-01-02 비보는 상품 1개 + 렌즈 옵션: 고를 수 있는 렌즈가 하나라도 있으면 그 날짜는 열림, 모두 없을 때만 마감
+  var isRangeBlockedFor = (modelName, lensKey, from, to) => {
+    var checkDate = new Date(from);
     checkDate.setHours(0, 0, 0, 0);
-    var lastDate = new Date(endDate);
+    var lastDate = new Date(to);
     lastDate.setHours(0, 0, 0, 0);
     while (checkDate <= lastDate) {
-      var y = checkDate.getFullYear();
-      var m = checkDate.getMonth() + 1;
-      var d_val = checkDate.getDate();
-      var k = `${y}-${m}-${d_val}`;
-      if (isDateBlockedFor(modelName, lensKey, k)) {
-        return true;
-      }
+      if (isDateBlockedFor(modelName, lensKey, `${checkDate.getFullYear()}-${checkDate.getMonth() + 1}-${checkDate.getDate()}`)) return true;
       checkDate.setDate(checkDate.getDate() + 1);
     }
     return false;
   };
+  var isLensDisabled = lensKey => (LENS_STOCK_NAMES[lensKey] || []).some(n => MODEL_DISABLED[n]);
+  var isSelectedDateBlocked = k => !!selectedPhone && (selectedPhone.needsLens ? LENS_OPTIONS.every(o => isLensDisabled(o.key) || isDateBlockedFor(selectedPhone.name, o.key, k)) : isDateBlockedFor(selectedPhone.name, null, k));
+  // 기간 전체를 한 렌즈로 쓸 수 있어야 함 (첫날은 400mm만, 둘째 날은 200mm만 있는 기간은 마감)
+  var isSelectedRangeBlocked = (from, to) => !!selectedPhone && (selectedPhone.needsLens ? LENS_OPTIONS.every(o => isLensDisabled(o.key) || isRangeBlockedFor(selectedPhone.name, o.key, from, to)) : isRangeBlockedFor(selectedPhone.name, null, from, to));
+  var isModelBlocked = (modelName, lensKey) => {
+    if (MODEL_DISABLED[modelName] || isLensDisabled(lensKey)) return true; // [NEW] 전체 품절이면 날짜 상관없이 항상 마감
+    if (!startDate || !endDate) return false;
+    return isRangeBlockedFor(modelName, lensKey, startDate, endDate);
+  };
+  var isPhoneBlocked = phone => phone.needsLens ? LENS_OPTIONS.every(o => isModelBlocked(phone.name, o.key)) : isModelBlocked(phone.name);
+  // 고른 날짜(시작일만 골랐으면 그날)에 그 렌즈를 못 쓰는지
+  var isLensOptBlocked = lensKey => !!selectedPhone && (isLensDisabled(lensKey) || !!startDate && isRangeBlockedFor(selectedPhone.name, lensKey, startDate, endDate || startDate));
   // [NEW] 선택해둔 대여모델이 날짜 변경 등으로 마감(품절/예약마감) 상태가 되면 선택을 자동으로 해제
   useEffect(() => {
-    if (selectedPhone && isModelBlocked(selectedPhone.name, selectedPhone.needsLens ? lensOption || '200' : null)) {
+    if (selectedPhone && isPhoneBlocked(selectedPhone)) {
       setSelectedPhone(null);
     }
-  }, [selectedPhone, startDate, endDate, remoteSettings, lensOption]);
+  }, [selectedPhone, startDate, endDate, remoteSettings]);
+  // [NEW] 2027-01-02 고른 렌즈가 그 날짜에 없으면 선택을 풀고('none') 다시 고르게 함 — 다른 렌즈로 자동 변경하지 않음(금액이 달라지므로)
+  useEffect(() => {
+    if (viewMode !== 'rental' || !selectedPhone || !selectedPhone.needsLens || isSubmitting || isPhoneBlocked(selectedPhone)) return;
+    var cur = getLensOpt();
+    if (!cur || !isLensOptBlocked(cur.key)) return;
+    setLensOption('none');
+    showAppToast(`선택한 날짜에는 ${cur.short} 렌즈가 마감이에요. 다른 렌즈를 골라주세요`);
+    if (step > 1) {
+      setIsPhoneCheckModalOpen(false);
+      setIsConfirmModalOpen(false);
+      setStep(1);
+    }
+  }, [selectedPhone, startDate, endDate, remoteSettings, lensOption, step, isSubmitting, viewMode]);
   var renderNotFoundGuide = () => React.createElement("div", {
     className: "mt-6 text-left"
   }, React.createElement("button", {
@@ -12628,7 +12651,7 @@ React.createElement("div", {
       className: "w-1.5 h-4 bg-blue-500 rounded-full inline-block"
     }), "기본 구성품"), React.createElement("div", {
       className: "bg-gray-50 p-3 rounded-xl border border-gray-100 space-y-2 mb-2"
-    }, (isPackage ? PACKAGE_INCLUDED_ITEMS : RENTAL_INCLUDED_ITEMS).filter(it => !(phone.needsLens && it === '고속 충전기')).map(it => phone.needsLens && it === '케이스' ? '렌즈 장착 전용 케이스' : it).flatMap(it => phone.needsLens && it === '대여모델' ? [it].concat(phone.lensKey === 'both' ? ['200mm 망원 렌즈', '400mm 망원 렌즈'] : [(phone.lensShort || '200mm') + ' 망원 렌즈']) : [it]).map((item, i) => React.createElement("div", { // [CHANGED] 2026-12-04 300U 케이스 → 렌즈 장착 전용 케이스
+    }, (isPackage ? PACKAGE_INCLUDED_ITEMS : RENTAL_INCLUDED_ITEMS).filter(it => !(phone.needsLens && it === '고속 충전기')).map(it => phone.needsLens && it === '케이스' ? '렌즈 장착 전용 케이스' : it).flatMap(it => phone.needsLens && it === '대여모델' ? [it].concat(phone.lensKey === 'both' ? ['200mm 망원 렌즈', '400mm 망원 렌즈'] : [phone.lensShort ? phone.lensShort + ' 망원 렌즈' : '망원 렌즈 (200mm · 400mm 중 선택)']) : [it]).map((item, i) => React.createElement("div", { // [CHANGED] 2026-12-04 300U 케이스 → 렌즈 장착 전용 케이스
       key: i,
       className: "flex items-start gap-2 text-[12px] text-gray-600"
     }, React.createElement("span", {
@@ -12673,8 +12696,13 @@ React.createElement("div", {
         if (viewMode !== 'rental') {
           handleRentalStart();
           preselectMaxDiscounts(); // [NEW] 팝업에 안내한 할인가와 예약 금액을 같게
+          setLensOption(null); // [NEW] 2027-01-02 새로 시작하면 기본 200mm
         }
-        if (phone.lensKey) setLensOption(phone.lensKey); // [NEW] 2026-12-26 렌즈별 상품
+        if (phone.lensKey) setLensOption(phone.lensKey); // 좌석별 추천은 그 자리에 맞는 렌즈를 미리 선택
+        if (phone.needsLens) setTimeout(() => { // [NEW] 2027-01-02 상품을 고르면 바로 아래 렌즈 옵션으로 이동
+          var lensSec = document.getElementById('lens-select-section');
+          if (lensSec) lensSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
         setSelectedPhone(phone.base || phone);
         if ((phones.vivo || []).some(p => p.id === phone.id)) setActiveTab('vivo'); // [NEW] 2026-12-03
         setPhoneDetailModal(null);
@@ -12746,7 +12774,7 @@ React.createElement("div", {
   };
   // [NEW] 대여모델 전체보기 페이지 (그리드로 전체 모델 나열)
   var renderAllModelsPage = () => {
-    var allModels = toLensProducts([].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []));
+    var allModels = [].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []);
     return React.createElement("div", {
       className: "animate-slide-in space-y-6 pb-20"
     }, React.createElement("div", {
@@ -12767,7 +12795,7 @@ React.createElement("div", {
   // 실기기(특히 저사양)에서 이 diff 비용이 rAF 스크롤과 겹치면 한 프레임에 몰아서 이동하는 것처럼 보여
   // "약간 끊기는" 듯한 느낌을 줄 수 있어, phones/myReviews가 실제로 바뀔 때만 재계산되도록 메모이제이션함.
   var phoneShowcaseCardEls = useMemo(() => {
-    var allModels = toLensProducts([].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []));
+    var allModels = [].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []);
     // [NEW] 끊김 없이 순환하도록 카드 목록을 통째로 한 번 더 이어붙임 (리뷰 자동 스크롤과 동일한 방식)
     var buildShowcaseCard = (phone, dup) => renderPhoneCard(phone, { width: '47%', minWidth: '47%' }, {
       key: phone.id + (phone.lensKey || '') + (dup ? '-dup' : ''),
@@ -13134,7 +13162,7 @@ React.createElement("div", {
     }, ohShowAllConcerts ? '접기' : '공연 일정 전체 보기'));
   };
   var renderOhModels = () => {
-    var all = toLensProducts([].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []));
+    var all = [].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []);
     var maxDiscount = 0; // [CHANGED] 2027-01-01 리뷰·팔로우는 포인트 → 실제 가격 표시
     return React.createElement("div", {
       className: "oh-sec"
@@ -18027,7 +18055,6 @@ React.createElement("div", {
     onPhone: (() => {
       var ph = (phones.vivo || [])[0];
       if (!ph) return null;
-      ph = getLensProduct(ph, '200'); // [CHANGED] 2026-12-26 렌즈별 상품
       var md = 0;
       return () => setPhoneDetailModal({ phone: ph, currentDays: 1, displayOriginalPrice: ph.basePrice + 15000, currentDiscountPrice: Math.max(0, ph.basePrice - md) });
     })()
@@ -18377,9 +18404,9 @@ React.createElement("div", {
     className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'vivo' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
   }, "vivo")), React.createElement("div", {
     className: "oh-optlist"
-  }, toLensProducts(phones[activeTab]).map(phone => { // [CHANGED] 2026-12-26 비보는 렌즈별 상품 3개
+  }, (phones[activeTab] || []).map(phone => { // [CHANGED] 2027-01-02 비보는 상품 1개 + 아래에서 렌즈 옵션 선택
     var lensFee = phone.lensFee || 0;
-    var blocked = isModelBlocked(phone.name, phone.lensKey);
+    var blocked = isPhoneBlocked(phone);
     var vpkB = getVivoPkgForBooking(phone); // [NEW] 2026-12-10 예약하기에서 패키지 날짜면 패키지가로 표시
     var currentDays = isVivoPkg ? packageConcert.days : vpkB ? vpkB.days : isPackage ? getPackageDayCount() : Math.max(1, calculateDays());
     var calculatedPrice = getBookingModelFee(phone, currentDays); // [CHANGED] 2026-12-12 비보 연휴 1일권
@@ -18429,7 +18456,41 @@ React.createElement("div", {
     }), blocked && React.createElement("span", {
       className: "soldout"
     }, "예약 마감"));
-  })), null /* [CHANGED] 2026-12-26 렌즈 선택 칸 삭제 → 위 목록에서 렌즈별 상품으로 선택 */), React.createElement("div", { // [CHANGED] 2026-11-17 패키지 리뷰 안내 박스(renderPackageReviewNote) 삭제 → 기한 안내는 리뷰 선택 시 작성 방법 아래로
+  })), selectedPhone && selectedPhone.needsLens && (phones[activeTab] || []).some(p => p.id === selectedPhone.id) && React.createElement("div", { // [NEW] 2027-01-02 비보: 상품 선택 후 렌즈 옵션 (날짜별 렌즈 재고대로)
+    id: 'lens-select-section',
+    className: "mt-5 animate-fade-in"
+  }, React.createElement("h3", {
+    className: "font-bold text-gray-800 flex items-center gap-2 mb-3"
+  }, React.createElement(Icons.Camera || Icons.Smartphone, {
+    size: 18,
+    className: "text-blue-400"
+  }), " 렌즈 옵션"), React.createElement("div", {
+    className: "oh-lz"
+  }, LENS_OPTIONS.map(o => {
+    var off = isLensOptBlocked(o.key);
+    var on = !off && (lensOption || '200') === o.key;
+    return React.createElement("button", {
+      key: o.key,
+      type: "button",
+      disabled: off,
+      onClick: () => setLensOption(o.key),
+      className: "oh-lz-c" + (on ? " on" : "") + (off ? " off" : ""),
+      "aria-pressed": on
+    }, React.createElement("span", {
+      className: "ck"
+    }), React.createElement("span", {
+      className: "ph"
+    }, (o.key === 'both' ? ['200', '400'] : [o.key]).map(k => React.createElement("img", {
+      key: k,
+      src: LENS_IMG[k],
+      alt: "",
+      className: "k" + k
+    }))), React.createElement("b", null, o.short), React.createElement("span", {
+      className: "pr"
+    }, off ? "마감" : "+" + o.price.toLocaleString() + "원"));
+  })), startDate && LENS_OPTIONS.some(o => isLensOptBlocked(o.key)) && React.createElement("p", {
+    className: "text-[12px] text-gray-500 mt-2 break-keep"
+  }, "선택한 날짜에 남은 렌즈만 고를 수 있어요"))), React.createElement("div", { // [CHANGED] 2026-11-17 패키지 리뷰 안내 박스(renderPackageReviewNote) 삭제 → 기한 안내는 리뷰 선택 시 작성 방법 아래로
     className: "animate-fade-in pt-6 border-t border-gray-100", // [CHANGED] 2026-12-13 일반 예약: 리뷰·팔로우 할인은 달력 밑
     style: { order: 4 } // [CHANGED] 2026-12-13 패키지도 리뷰·팔로우 할인은 맨 아래
   }, React.createElement("div", {
@@ -19166,7 +19227,7 @@ React.createElement("div", {
           showAppToast(t('errDates'));
           return;
         }
-        if (false && selectedPhone.needsLens && !lensOption) { // [CHANGED] 2026-12-04 렌즈 미선택이면 기본 200mm로 진행 (알림 끔)
+        if (selectedPhone.needsLens && !getLensOpt()) { // [CHANGED] 2027-01-02 기본 200mm가 마감인 날짜는 렌즈를 직접 골라야 진행
           showAppToast('렌즈를 선택해주세요');
           var lensSec = document.getElementById('lens-select-section');
           if (lensSec) lensSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
