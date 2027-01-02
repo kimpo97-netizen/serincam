@@ -1316,6 +1316,8 @@
 .oh-ref-row{display:flex;gap:8px;margin-top:10px}
 .oh-ref-row input{flex:1;min-width:0;width:100%;height:46px;padding:0 14px;border:1.5px solid #DADDE0;border-radius:8px;background:#fff;font-size:16px;font-weight:700;letter-spacing:.06em;color:#2F3438;text-transform:uppercase;outline:none}
 .oh-ref-row input::placeholder{font-weight:400;font-size:14px;letter-spacing:0;color:#A5ADB3}
+.oh-ref-row.who input{font-weight:500;letter-spacing:0;text-transform:none}
+.oh-ref-row.who input:first-child{flex:0 0 96px}
 .oh-ref-row input:focus{border-color:#13A8DE}
 .oh-ref-row button{flex:0 0 76px;height:46px;border-radius:8px;background:#13A8DE;color:#fff;font-size:14px;font-weight:700}
 .oh-ref-row button:disabled{background:#C2C8CC}
@@ -1477,15 +1479,11 @@
 .oh-rx-pl b{display:block;font-size:14px;color:#2F3438}
 .oh-pt-btn.nb{background:#03AA4E}
 .oh-pt>.oh-pt-btn.line{border:1.5px solid #13A8DE;background:#fff;color:#0A8CBC}
+.oh-ev-list b{color:#0A8CBC;font-weight:800;white-space:nowrap}
 .oh-pt>.oh-pt-go{margin:16px 0}
 .oh-pt.ev:before{content:'';display:block;height:1px;margin:8px -20px 0;background:var(--oh-line)}
-.oh-evbs{display:grid;gap:12px;margin:20px 0}
-.oh-evbs button{display:block;width:100%;text-align:left;cursor:pointer}
-.oh-evbs .sb-wrap{aspect-ratio:335/112;border-radius:8px;box-shadow:none}
-.ohb-ny.rv{background:#DDF2FB}.ohb-ny.rv .pill{background:#13A8DE}.ohb-ny.rv strong,.ohb-ny.rv .evi{color:#0A8CBC}
-.ohb-ny.fr{background:#DDF4E9}.ohb-ny.fr .pill{background:#2EAA78}.ohb-ny.fr strong,.ohb-ny.fr .evi{color:#1E8F62}
-.ohb-ny .evi{position:absolute;right:2.3em;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:4.6em;height:4.6em;border-radius:1.2em;background:rgba(255,255,255,.75)}
-.ohb-ny .evi svg{width:2.5em;height:2.5em}
+.oh-ev-list{margin-top:20px}
+.oh-pt.ev>.oh-pt-box:first-child{margin-top:20px}
 .oh-pt-cp{margin-top:8px}
 .oh-pt-cp>span:empty{display:none}
 .oh-rx-l{margin-top:12px;font-size:13px;line-height:1.45}
@@ -3646,7 +3644,7 @@ var OH_G11_SUB = React.createElement(React.Fragment, null, React.createElement("
   style: { color: '#FF5A5A', fontWeight: 800 }
 }, "한정수량 갤럭시 1+1"), " · 하루 더 무료로 빌려 가세요");
 // [NEW] 2026-10-24 오늘의집 띠배너: 단색 배경 + 왼쪽 두 줄 문구 + 오른쪽 쿠폰/펭귄
-var renderOhBanner = (key, maxDiscount, phoneImg, pill) => {
+var renderOhBanner = (key, maxDiscount, phoneImg) => {
   // [CHANGED] 2027-01-01 갤럭시 1+1 배너 → 2027 새해 기념 (A안: 해돋이 + 양 모자 펭귄)
   if (key === 'g11') return React.createElement("div", {
     className: "ohb ohb-ny"
@@ -3654,7 +3652,7 @@ var renderOhBanner = (key, maxDiscount, phoneImg, pill) => {
     className: "ohb-tx"
   }, React.createElement("em", {
     className: "pill"
-  }, pill || "갤럭시 한정수량"), React.createElement("span", {
+  }, "갤럭시 한정수량"), React.createElement("span", {
     className: "ln"
   }, "1일 대여하면"), React.createElement("strong", null, "1일 무료!")), React.createElement("svg", {
     className: "art",
@@ -3770,7 +3768,7 @@ var OhReferralCard = ({ name, phone, toast, onPoints }) => {
     size: 18
   })), info && info.code && React.createElement(OhReferralCode, { code: info.code, toast }));
 };
-var refInvite = code => `세린캠에서 예약하고 이벤트 페이지에서 추천 코드 ${code} 를 입력하면 ${ptNum(REFERRAL_DISCOUNT)}를 받아요!`;
+var refInvite = code => `세린캠 이벤트 페이지에서 추천 코드 ${code} 를 입력하면 ${ptNum(REFERRAL_DISCOUNT)}를 받아요!`;
 var refShareText = code => `${refInvite(code)}\nhttps://serincam.com`;
 var OhReferralCode = ({ code, toast }) => {
   var share = async () => {
@@ -3805,6 +3803,7 @@ var refInMsg = (state, code, name) => {
 };
 var REF_CODE_ERR = {
   invalid: '추천 코드를 다시 확인해주세요 (영문·숫자)',
+  info: '이름과 연락처를 입력해주세요',
   name: '이름과 연락처를 다시 확인해주세요. 예약한 적이 있다면 예약하신 이름으로 입력해주세요',
   self: '본인 추천 코드는 사용할 수 없어요',
   used: '추천 코드는 연락처당 1번만 사용할 수 있어요',
@@ -3812,22 +3811,27 @@ var REF_CODE_ERR = {
 };
 var cleanRefCode = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '');
 // 포인트 페이지: 친구에게 받은 추천 코드 입력 → 바로 포인트 지급 (claim_referral_code)
+// 예약을 조회하지 않은 손님(name·phone 없음)은 이름·연락처도 함께 입력
 var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => {
+  var guest = !name || !phone;
+  var [who, setWho] = useState({ name: '', phone: '' });
   var [mine, setMine] = useState(null); // 예약이 없는 손님이 방금 입력한 결과
   var [code, setCode] = useState('');
   var [st, setSt] = useState('idle');
   var busy = st === 'checking';
   var send = async () => {
+    var p = guest ? { name: who.name.trim(), phone: who.phone } : { name, phone };
+    if (guest && (p.name.length < 2 || !/^01\d{8,9}$/.test(p.phone))) return setSt('info');
     if (code.length < 6) return setSt('invalid');
     setSt('checking');
     var res = null;
     try {
-      var { data, error } = await sb.rpc('claim_referral_code', { p_name: name, p_phone: phone, p_code: code });
+      var { data, error } = await sb.rpc('claim_referral_code', { p_name: p.name, p_phone: p.phone, p_code: code });
       if (!error) res = data;
     } catch (e) {}
     if (res && res.status === 'done') {
       var d = new Date(), z = n => String(n).padStart(2, '0');
-      setMine({ code, date: `${d.getFullYear()}. ${z(d.getMonth() + 1)}. ${z(d.getDate())}` });
+      setMine({ name: p.name, code, date: `${d.getFullYear()}. ${z(d.getMonth() + 1)}. ${z(d.getDate())}` });
       return onDone(res.amount);
     }
     setSt(res ? res.status : 'error');
@@ -3841,7 +3845,29 @@ var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => 
     className: "dt"
   }, refInDate || mine.date), !done && React.createElement("b", null, ptNum(REFERRAL_DISCOUNT))), done ? React.createElement("p", {
     className: "oh-ref-msg"
-  }, refIn ? refInMsg(refIn, refInCode, name) : React.createElement(React.Fragment, null, refInMsg('points', mine.code, name), React.createElement("br"), "예약할 때 같은 연락처를 입력하면 바로 쓸 수 있어요.")) : React.createElement(React.Fragment, null, React.createElement("div", {
+  }, refIn ? refInMsg(refIn, refInCode, name) : React.createElement(React.Fragment, null, refInMsg('points', mine.code, mine.name), React.createElement("br"), "예약할 때 같은 연락처를 입력하면 바로 쓸 수 있어요.")) : React.createElement(React.Fragment, null, guest && React.createElement("div", {
+    className: "oh-ref-row who"
+  }, React.createElement("input", {
+    type: "text",
+    size: 1,
+    maxLength: 20,
+    autoComplete: "name",
+    "aria-label": "이름",
+    placeholder: "이름",
+    value: who.name,
+    readOnly: busy,
+    onChange: e => { setWho({ ...who, name: e.target.value }); setSt('idle'); }
+  }), React.createElement("input", {
+    type: "tel",
+    size: 1,
+    maxLength: 13,
+    autoComplete: "tel",
+    "aria-label": "연락처",
+    placeholder: "연락처 (숫자만)",
+    value: who.phone,
+    readOnly: busy,
+    onChange: e => { setWho({ ...who, phone: e.target.value.replace(/\D/g, '').slice(0, 11) }); setSt('idle'); }
+  })), React.createElement("div", {
     className: "oh-ref-row"
   }, React.createElement("input", {
     type: "text",
@@ -4310,19 +4336,13 @@ var OhReviewSheet = ({ ch, g, list, name, phone, code, compress, onReview, onSen
   }, body)), document.body);
 };
 // [CHANGED] 2027-01-02 한 컴포넌트로 두 화면: event=true 이벤트(포인트 적립), 아니면 포인트(잔액·내역)
-var REVIEW_MAX = POINTS.simple + POINTS.sns;
-var FRIEND_MAX = POINTS.follow * 2 + POINTS.channel;
-// [NEW] 2027-01-02 진행 중인 이벤트 배너 (홈 1+1 배너와 같은 글자 배치). 갤럭시 1+1은 GALAXY_1PLUS1_ENABLED 가 꺼지면 함께 사라짐
-var OhEventBanners = ({ onReview, onFriend, onGalaxy }) => {
-  var h = React.createElement;
-  var ev = (c, pill, ln, big, icon) => h("div", { className: "ohb ohb-ny " + c }, h("div", { className: "ohb-tx" }, h("em", { className: "pill" }, pill), h("span", { className: "ln" }, ln), h("strong", null, big)), h("span", { className: "evi", "aria-hidden": true }, h(icon, { size: "1em", strokeWidth: 1.8 })));
-  return h("div", { className: "oh-evbs" }, [
-    ['review', onReview, '리뷰 이벤트 — 작성 시 최대 ' + ptNum(REVIEW_MAX), () => ev('rv', '리뷰 이벤트', '리뷰 작성 시', '최대 ' + ptNum(REVIEW_MAX), Icons.Camera)],
-    ['friend', onFriend, '세린캠과 친구해요 — 팔로우·친구추가 시 최대 ' + ptNum(FRIEND_MAX), () => ev('fr', '세린캠과 친구해요', '팔로우·친구추가 시', '최대 ' + ptNum(FRIEND_MAX), Icons.UserPlus)],
-    GALAXY_1PLUS1_ENABLED && ['g11', onGalaxy, '갤럭시 한정수량 1+1 — 1일 대여하면 1일 무료', () => renderOhBanner('g11', 0, null, '갤럭시 한정수량 1+1')]
-  ].filter(Boolean).map(([k, go, label, render]) => h("button", { key: k, type: "button", className: "sb-root sb-still", "aria-label": label, onClick: go }, h("div", { className: "sb-wrap" }, render()))));
-};
-var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelName, accounts, followIcon, cards, onReview, onLogin, onKakaoLogin, onGalaxy }) => {
+var EVENT_LIST = [
+  ['간편 리뷰', POINTS.simple, '홈페이지·카카오맵'],
+  ['SNS 리뷰', POINTS.sns, 'X·네이버 블로그'],
+  ['팔로우', POINTS.follow, 'X·인스타그램 각각'],
+  ['카카오톡 채널 추가', POINTS.channel]
+];
+var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelName, accounts, followIcon, cards, onReview, onLogin, onKakaoLogin }) => {
   var [info, setInfo] = useState(null);
   var [n, setN] = useState(0);
   var [guide, setGuide] = useState(false); // ? 설명창
@@ -4358,29 +4378,26 @@ var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelN
     toast(up > 0 ? ptNum(up) + '를 받았어요' : '팔로우가 확인됐어요');
     reload();
   };
-  // [CHANGED] 2027-01-02 예약 조회 전에는 배너만, 추천 코드 입력은 예약을 조회한 뒤에
-  var jump = id => () => {
-    var el = document.getElementById(id);
-    if (el) { el.style.scrollMarginTop = '64px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  };
-  if (event && (!name || !phone)) return React.createElement("div", {
+  // 아직 참여할 수 없는 손님에게는 어떤 이벤트가 있는지 먼저 보여줌
+  if (event && (!name || !phone || info && info.empty)) return React.createElement("div", {
     className: "oh-pt ev"
-  }, React.createElement(OhEventBanners, { onReview: onLogin, onFriend: onLogin, onGalaxy }), React.createElement("p", {
+  }, React.createElement(OhReferralEntry, {
+    key: phone || 'guest',
+    name, phone, onDone: p => toast(ptNum(p) + '를 받았어요')
+  }), React.createElement("div", {
+    className: "oh-rp-list oh-ev-list"
+  }, EVENT_LIST.map(([l, p, d]) => React.createElement("div", {
+    key: l,
+    className: "oh-rp-row"
+  }, React.createElement("span", null, l, d && React.createElement("small", null, d)), React.createElement("b", null, ptNum(p))))), !name || !phone ? React.createElement(React.Fragment, null, React.createElement("p", {
     className: "oh-ref-msg"
   }, "예약을 조회하면 참여할 수 있어요"), React.createElement("button", {
     type: "button",
     className: "oh-pt-btn",
     onClick: onLogin
-  }, "내 예약 조회하기"));
-  if (event && info && info.empty) {
-    var need = () => toast('예약하면 참여할 수 있어요');
-    return React.createElement("div", {
-      className: "oh-pt ev"
-    }, React.createElement(OhEventBanners, { onReview: need, onFriend: need, onGalaxy }), React.createElement(OhReferralEntry, {
-      key: phone,
-      name, phone, onDone: p => toast(ptNum(p) + '를 받았어요')
-    }));
-  }
+  }, "내 예약 조회하기")) : React.createElement("p", {
+    className: "oh-ref-msg"
+  }, "예약하면 참여할 수 있어요"));
   if (!name || !phone) return React.createElement("div", {
     className: "oh-pt-empty"
   }, React.createElement("p", null, "예약을 조회하면 내 포인트를 볼 수 있어요"), React.createElement("button", {
@@ -4445,7 +4462,7 @@ var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelN
   }, React.createElement("li", { className: "oh-pt-ln" }, ptLines("포인트를 쓴 예약을 취소하면 쓴 포인트를 돌려드려요."))));
   return React.createElement("div", {
     className: "oh-pt ev"
-  }, React.createElement(OhEventBanners, { onReview: jump('ev-review'), onFriend: jump('ev-friend'), onGalaxy }), React.createElement("button", {
+  }, React.createElement("button", {
     type: "button",
     className: "oh-pt-go",
     onClick: onSwitch
@@ -4455,7 +4472,7 @@ var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelN
     key: phone,
     name, phone, refIn: info.refIn, refInCode: info.refInCode, refInDate: info.refInDate,
     onDone: p => { toast(ptNum(p) + '를 받았어요'); reload(); }
-  }), React.createElement("h3", { id: "ev-review" }, "리뷰 쓰고 포인트 받기", React.createElement("button", {
+  }), React.createElement("h3", null, "리뷰 쓰고 포인트 받기", React.createElement("button", {
     type: "button",
     className: "oh-rp-q",
     "aria-label": "리뷰 포인트 설명 보기",
@@ -4486,7 +4503,7 @@ var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelN
     name, phone, code: info.code, compress, onReview,
     onSent: reload,
     onClose: () => setPick(null)
-  }), React.createElement("h3", { id: "ev-friend" }, "팔로우하고 포인트 받기"), ['x', 'insta'].map(k => React.createElement(OhPointFollow, {
+  }), React.createElement("h3", null, "팔로우하고 포인트 받기"), ['x', 'insta'].map(k => React.createElement(OhPointFollow, {
     key: k,
     k, acc: accounts[k], done: info.follow[k] && !((info.accounts || {})[k] || {}).revoked, mine: (info.accounts || {})[k], icon: followIcon(k), name, phone, customer: info.customer,
     onDone: gotFollow
@@ -18082,7 +18099,6 @@ React.createElement("div", {
     cards: lookupResult && lookupResult.length > 0 ? displayReservations.originals.map(item => ({ item, cancelled: ohResPhase(item).step < 0, sd: ohParseDay(item.startDate), ed: ohParseDay(item.endDate) })) : null,
     onReview: openReviewModal,
     onLogin: () => handleNavChange('my'),
-    onGalaxy: () => { updateURLForNav('home'); handleRentalStart(); setActiveTab('galaxy'); window.scrollTo(0, 0); },
     onKakaoLogin: KAKAO_LOGIN_ENABLED ? () => handleKakaoLogin({ returnPage: 'events' }) : null
   })), viewMode === 'pickupTime' && React.createElement("div", {
     className: "oh-page"
