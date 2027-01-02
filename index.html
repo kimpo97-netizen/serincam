@@ -1281,13 +1281,6 @@
 .oh-flow .oh-addon.on{border-color:var(--oh);background:var(--oh-soft);animation:ohPop .32s cubic-bezier(.3,1.5,.5,1)}
 .oh-flow .oh-addon.on .ic{background:#fff;color:var(--oh)}
 .oh-flow .oh-addon p.font-bold.text-sm{color:var(--oh-tx)}
-.oh-flow .oh-pay{gap:8px!important;border:0!important}
-.oh-flow .oh-pay>div{border:1.5px solid #DADDE0!important;border-radius:8px!important;padding:18px 8px 14px!important;background:#fff!important;box-shadow:none!important}
-.oh-flow .oh-pay>div+div{border-left:1.5px solid #DADDE0!important}
-.oh-flow .oh-pay>div::after{content:'';position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;border:1.5px solid #C2C8CC;box-sizing:border-box;background:#fff center/12px no-repeat}
-.oh-flow .oh-pay>div.border-blue-500,.oh-flow .oh-pay>div.border-green-500{border-color:var(--oh)!important;background:var(--oh-soft)!important;color:var(--oh-ink)!important}
-.oh-flow .oh-pay>div.border-blue-500::after,.oh-flow .oh-pay>div.border-green-500::after{background-color:var(--oh);border-color:var(--oh);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");animation:ohCheck .3s}
-.oh-flow .oh-pay>div.border-red-400{border-color:#F87171!important;background:#FEF2F2!important}
 .oh-flow .oh-rlist{border-top:0!important;gap:8px}
 .oh-flow .oh-rlist>div{grid-template-columns:1fr auto 20px!important;padding:13px 14px!important;border:1.5px solid #DADDE0!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
 .oh-flow .oh-rlist>div::before{grid-column:3;grid-row:1/span 2;width:20px;height:20px;border:1.5px solid #C2C8CC;background:#fff center/12px no-repeat}
@@ -1308,10 +1301,6 @@
 .oh-flow .flex.items-center.bg-gray-50.rounded-xl input:focus{box-shadow:none!important}
 .oh-secb{margin:22px -20px 0!important;padding:20px 20px 0!important;border-top:8px solid var(--oh-band)!important}
 .oh-secb h4{font-size:17px!important}
-.oh-pay{gap:0!important;border:1px solid var(--oh-line);border-radius:4px}
-.oh-pay>div{border-radius:0!important;border-width:0!important;padding:18px 8px!important;background:#fff!important}
-.oh-pay>div+div{border-left:1px solid var(--oh-line)!important}
-.oh-pay>div.border-blue-500,.oh-pay>div.border-green-500{box-shadow:inset 0 0 0 2px var(--oh)!important;background:var(--oh-soft)!important;color:var(--oh-ink)!important;animation:ohPop .3s}
 /* 결제금액 */
 .oh-price-rows div{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;color:var(--oh-tx3)}
 .oh-price-rows div b{color:var(--oh-tx);font-weight:600}
@@ -1340,6 +1329,15 @@
 .oh-bp b{font-size:20px;font-weight:800;color:#0A8CBC}
 .oh-bp button{flex-shrink:0;min-height:44px;padding:0 16px;border-radius:8px;background:#13A8DE;color:#fff;font-size:14px;font-weight:700}
 .oh-bp button.rm{background:#fff;color:#2F3438}
+.oh-pm{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding:4px;border-radius:12px;background:#F1F3F5}
+.oh-pm button{min-height:46px;border-radius:9px;font-size:15px;font-weight:600;color:#5A646B;transition:background .15s}
+.oh-pm [aria-pressed=true]{background:#fff;color:#0A8CBC;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.oh-pm button:disabled{opacity:.45;cursor:not-allowed}
+.oh-pm.err{box-shadow:inset 0 0 0 1.5px #F87171;background:#FEF2F2}
+.oh-pm-d{margin-top:12px;padding:14px;border-radius:10px;background:#E7F6FC;font-size:14px;line-height:1.5;color:#2F3438;word-break:keep-all}
+.oh-pm-d b{display:block;font-size:15px;color:#0A8CBC}
+.oh-bp-left{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px;color:#2F3438}
+.oh-bp-left b{font-size:16px;font-weight:700;color:#0A8CBC}
 .oh-bp-use{display:flex;align-items:center;margin-top:10px;font-size:14px;color:#2F3438}
 .oh-bp-use span{flex:1}
 .oh-bp-use b{min-width:78px;text-align:center;font-size:16px;font-weight:700}
@@ -1397,8 +1395,6 @@
 .oh-pt-note li+li{margin-top:12px}
 .oh-pt-note .oh-pt-ln>span+span{margin-top:2px}
 .oh-pt-note{margin-top:20px;padding-left:16px;list-style:disc;font-size:13px;line-height:1.6;color:#828C94;word-break:keep-all}
-.oh-pt-info{padding:16px;border-radius:12px;background:#E7F6FC;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
-.oh-pt-info b{display:block;margin-bottom:2px;font-size:15px;color:#2F3438}
 /* [NEW] 2027-01-01 포인트 페이지: 예약카드를 눌러 리뷰 고르기 → 기록 */
 /* 예약내역 카드 글씨: 다른 화면과 비슷하게 (제목 15 · 내용 13 · 상태/날짜/안내 11) */
 #root .oh-rsc .text-xs{font-size:13px!important;line-height:1.5}
@@ -1465,6 +1461,16 @@
 .oh-cn-bt{display:flex;gap:8px}
 .oh-cn-bt button{flex:1;min-height:50px;border-radius:8px;background:#F1F3F5;color:#5A646B;font-size:15px;font-weight:700}
 .oh-cn-bt .ok{flex:2;background:#13A8DE;color:#fff}
+.oh-pickday{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:#F7F8F9;color:#13A8DE}
+.oh-pickday svg{flex:none}
+.oh-pickday span{font-size:14px;color:#5A646B;word-break:keep-all}
+.oh-pickday b{display:block;color:#2F3438}
+.oh-fv .oh-h{margin-bottom:14px;word-break:keep-all}
+.oh-fv .g{display:flex;flex-wrap:wrap;gap:8px}
+.oh-fv button{min-height:44px;padding:0 16px;border-radius:22px;background:#F1F3F5;color:#2F3438;font-size:14px;font-weight:600;white-space:nowrap}
+.oh-fv [aria-pressed=true]{background:#13A8DE;color:#fff;font-weight:700}
+.oh-fv input{width:100%;margin-top:12px;padding:13px 12px;border:1px solid #DADDE0;border-radius:8px;background:#fff;color:#2F3438;font-size:16px;outline:0}
+.oh-fv input:focus{border-color:#13A8DE}
 .oh-rp-gh{margin:24px 0 4px;font-size:15px;font-weight:700;color:#2F3438}
 .oh-rp-gd{margin-bottom:12px;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
 .oh-rp-gd b{color:#0A8CBC;font-weight:800}
@@ -3057,7 +3063,6 @@ var TRANSLATIONS = {
     snsTitle: "👀 다른 플랫폼 후기",
     step1Title: "일정 및 기종 선택",
     howManyDays: "며칠 대여하실 건가요?",
-    selectPeriodFirst: "대여할 기간을 먼저 골라주세요!",
     directSelect: "직접 선택",
     whenNeed: "언제 필요하신가요?",
     resetDate: "날짜 초기화",
@@ -3136,7 +3141,6 @@ var TRANSLATIONS = {
     snsTitle: "👀 Reviews on other platforms",
     step1Title: "Select Date & Model",
     howManyDays: "How many days?",
-    selectPeriodFirst: "Please select period first!",
     directSelect: "Select manually",
     whenNeed: "When do you need it?",
     resetDate: "Reset Date",
@@ -3215,7 +3219,6 @@ var TRANSLATIONS = {
     snsTitle: "👀 他プラットフォームのレビュー",
     step1Title: "日程と機種の選択",
     howManyDays: "何日間レンタルしますか？",
-    selectPeriodFirst: "先に期間を選択してください！",
     directSelect: "直接選択",
     whenNeed: "いつ必要ですか？",
     resetDate: "リセット",
@@ -3294,7 +3297,6 @@ var TRANSLATIONS = {
     snsTitle: "👀 其他平台评价",
     step1Title: "选择日期与型号",
     howManyDays: "需要租借几天？",
-    selectPeriodFirst: "请先选择租借期限！",
     directSelect: "手动选择",
     whenNeed: "何时需要？",
     resetDate: "重置日期",
@@ -3915,16 +3917,18 @@ var PT_CHANNELS = {
 var X_MAIN_POST = 'https://x.com/serin_cam/status/2033894494706577804';
 // 괄호 안내 줄은 손님이 후기로 바꿔 쓰는 자리. 비보 예약은 #울트라대여 대신 #비보대여
 var xReviewText = (code, model) => `#세린울트라대여 ${/300U|X300|vivo|비보/i.test(String(model || '')) ? '#비보대여' : '#울트라대여'}\n(동영상 또는 사진을 첨부하여 후기를 작성해 주세요)\n\n` + (code ? refInvite(code) : '');
+// [NEW] 2027-01-02 X 앱 안 브라우저(안드로이드)는 intent:// 주소를 못 열어 '수행할 수 있는 앱이 없습니다' 오류가 남 → 앱 주소(twitter://), 안 되면 웹
+var isAndroidX = () => { var ua = navigator.userAgent || ''; return /Android/i.test(ua) && (/Twitter/i.test(ua) || /; wv\)/.test(ua) && /^(https?:\/\/(t\.co|x\.com|twitter\.com)|android-app:\/\/com\.twitter)/.test(document.referrer)); };
 var openXReview = (code, model) => {
   var text = xReviewText(code, model), ua = navigator.userAgent || '';
   var q = 'text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(X_MAIN_POST);
   var web = 'https://x.com/intent/post?' + q;
   // 안드로이드: X 앱이 없으면 브라우저가 알아서 웹으로 이동
-  if (/Android/i.test(ua)) {
+  if (/Android/i.test(ua) && !isAndroidX()) {
     location.href = 'intent://twitter.com/intent/tweet?' + q + '#Intent;scheme=https;package=com.twitter.android;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
     return;
   }
-  if (/iPhone|iPad|iPod/i.test(ua) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) {
+  if (isAndroidX() || /iPhone|iPad|iPod/i.test(ua) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) {
     var left = false, mark = () => { left = true; };
     document.addEventListener('visibilitychange', mark, { once: true });
     window.addEventListener('pagehide', mark, { once: true });
@@ -3948,7 +3952,7 @@ var BLOG_OPEN = {
   pc: 'https://blog.naver.com/GoBlogWrite.naver'
 };
 var openBlogReview = (code, onCopied) => {
-  var d = blogDevice(), go = () => { location.href = BLOG_OPEN[d]; };
+  var d = blogDevice(), go = () => { location.href = isAndroidX() ? 'https://play.google.com/store/apps/details?id=com.nhn.android.blog' : BLOG_OPEN[d]; }; // X 앱 안에서는 intent:// 불가 → 스토어 화면
   var cp = navigator.clipboard ? navigator.clipboard.writeText(blogCopyText(code)).then(onCopied) : Promise.reject();
   if (d === 'pc') { cp.catch(() => {}); window.open(BLOG_OPEN.pc, '_blank', 'noopener'); } else cp.then(go, go); // 복사가 끝난 뒤 앱으로
 };
@@ -4034,7 +4038,11 @@ var OhPointClaim = ({ mode, onClaim, channel, resId, model, name, phone, code, c
   }, "카카오맵 리뷰 쓰러 가기"), channel === 'x' && React.createElement("button", {
     type: "button",
     className: "oh-pt-btn x",
-    onClick: () => openXReview(code, model)
+    onClick: () => {
+      // X 앱 안에서는 글쓰기가 안 열릴 때를 대비해 문구를 복사해 둠
+      if (isAndroidX() && navigator.clipboard) navigator.clipboard.writeText(xReviewText(code, model) + '\n' + X_MAIN_POST).then(() => toast('리뷰 문구를 복사했어요. 글쓰기가 안 열리면 새 글에 붙여넣어 주세요'), () => {});
+      openXReview(code, model);
+    }
   }, "트위터 리뷰 쓰러 가기"), channel === 'blog' && React.createElement(React.Fragment, null, React.createElement("button", {
     type: "button",
     className: "oh-pt-btn nb",
@@ -4319,6 +4327,29 @@ var OhCardNotice = ({ onClose, onAgree }) => {
     onClick: onAgree
   }, "동의하고 카드결제")))), document.body);
 };
+// [NEW] 2027-01-02 예약 3단계: 세린캠을 찾게 된 경로 (하나만 선택, 안 골라도 예약 가능) → reservations.foundVia
+var FOUND_VIA = ['X(트위터)', '인스타그램', '유튜브', '블로그', '네이버', '지인추천', '기타'];
+var foundViaText = u => u.foundVia === '기타' && (u.foundViaEtc || '').trim() ? `기타: ${u.foundViaEtc.trim()}` : u.foundVia || '';
+var OhFoundVia = ({ value, etc, onChange }) => React.createElement("div", { className: "oh-fv" }, React.createElement("p", {
+  className: "oh-h",
+  id: "found-via-title"
+}, "맨 처음 세린캠을 어떻게 알게 되었나요?"), React.createElement("div", {
+  className: "g",
+  role: "group",
+  "aria-labelledby": "found-via-title"
+}, FOUND_VIA.map(k => React.createElement("button", {
+  key: k,
+  type: "button",
+  "aria-pressed": value === k,
+  onClick: () => onChange({ foundVia: value === k ? '' : k })
+}, k))), value === '기타' && React.createElement("input", {
+  type: "text",
+  "aria-label": "세린캠을 알게 된 경로 직접 입력",
+  placeholder: "어떻게 알게 되었나요?",
+  maxLength: 50,
+  value: etc || '',
+  onChange: e => onChange({ foundViaEtc: e.target.value })
+}));
 var OhReviewInfo = ({ onClose }) => {
   var box = useOhSheet(onClose);
   return ReactDOM.createPortal(React.createElement("div", {
@@ -5562,7 +5593,10 @@ var PhoneRentalApp = () => {
       "aria-label": "1,000P 늘리기",
       disabled: spend >= max,
       onClick: () => setSpend(Math.min(max, spend + POINT_STEP))
-    }, "+")), paymentMethod === 'store' && balance >= POINT_STEP && React.createElement("p", {
+    }, "+")), spend > 0 && React.createElement("p", { // [NEW] 2027-01-02 쓰고 남는 포인트
+      className: "oh-bp-left",
+      "aria-live": "polite"
+    }, "남은 포인트", React.createElement("b", null, ptNum(balance - spend))), paymentMethod === 'store' && balance >= POINT_STEP && React.createElement("p", {
       className: "oh-ref-msg"
     }, `카드결제는 최대 ${ptNum(CARD_POINT_MAX)}까지 사용할 수 있어요`), loaded && balance < POINT_STEP && React.createElement("p", {
       className: "oh-ref-msg"
@@ -7208,14 +7242,14 @@ var PhoneRentalApp = () => {
   };
   // 2단계: 수령 방법 선택(공연장·택배·사무실) + 반납 고정 안내
   // [CHANGED] 2026-11-09 공연장 수령 고정 → 공연장(패키지 할인 2,000) · 택배(4,000) · 사무실(무료) 중 선택
-  // [NEW] 2026-12-27 당일 반납: 직접 백업(5,000) / 현장 데이터 백업 포함(15,000) 선택
+  // [NEW] 2026-12-27 당일 반납: 직접 백업(5,000) / 바로 반납+데이터 백업 신청(15,000) 선택
   var renderSamedayBackup = () => returnMethod !== 'sameday' ? null : React.createElement("div", {
     className: "space-y-2 mt-3"
   }, React.createElement("p", {
     className: "text-sm font-bold text-gray-800"
   }, "당일 반납할 때 데이터 백업은 어떻게 할까요?"), React.createElement("div", {
     className: "oh-rlist"
-  }, [[false, '직접 백업하고 반납', '반납 전에 사진·영상을 내 폰으로 옮겨주세요', '+5,000원'], [true, '현장에서 데이터 백업', '당일 반납 5,000원 + 백업 10,000원', '+15,000원']].map(o => React.createElement("div", {
+  }, [[false, '직접 백업하고 반납', '반납 전에 사진·영상을 내 폰으로 옮겨주세요', '+5,000원'], [true, '바로 반납하고 데이터 백업 신청', '당일 반납 5,000원 + 백업 10,000원', '+15,000원']].map(o => React.createElement("div", {
     key: String(o[0]),
     onClick: () => setDataBackup(o[0]),
     className: `cursor-pointer ${!!dataBackup === o[0] ? 'border-sky-500' : 'border-gray-100'}`
@@ -7255,7 +7289,7 @@ var PhoneRentalApp = () => {
       m: 'sameday',
       title: '당일 반납',
       sub: `${pkgFmt(retBase)} 공연종료 후 30분이내`,
-      price: '+5,000원부터'
+      price: '+5,000원~'
     }] : []);
     var postOff = isSameDayStart || isPostPickupBlocked;
     var opts = [{
@@ -7791,7 +7825,7 @@ var PhoneRentalApp = () => {
     vivo: [{
       id: 'v300u',
       name: '비보 X300 울트라', // [CHANGED] 2026-12-04 표시 이름 — 관리자 설정·후기 데이터 키는 'vivo X300 울트라' 그대로 (MODEL_NAME_ALIAS)
-      basePrice: 85000, // [CHANGED] 2026-12-12 5천원 인상: 1일 85,000 + 2일차부터 하루 40,000씩 추가 (12-04 80,000)
+      basePrice: 75000, // [CHANGED] 2027-01-02 1만원 인하 (렌즈 요금 별도: 200mm 1만 · 400mm 2만 · 200+400mm 3만) // [CHANGED] 2026-12-12 5천원 인상: 1일 85,000 + 2일차부터 하루 40,000씩 추가 (12-04 80,000)
       addPrice: 40000,
       needsLens: true,
       noPostReturnOneDayHoliday: false, // [CHANGED] 2026-12-04 다른 기종과 같이 주말·공휴일 택배반납 허용(다음 평일 접수). 공연장 반납 가능일(AVAILABLE_ONSITE_DATES)은 calculateDays가 대여일수를 자동 추가
@@ -7810,7 +7844,7 @@ var PhoneRentalApp = () => {
   };
   // [NEW] 2026-12-03 렌즈 (300U 필수 선택, 대여 1건당 한 번)
   // [CHANGED] 2026-12-04 200mm 렌즈 기본 포함(0원) · 400mm로 변경 +5,000 · 둘 다 +10,000
-  var LENS_OPTIONS = [{ key: '200', label: '200mm 렌즈', short: '200mm', price: 0 }, { key: '400', label: '400mm 렌즈', short: '400mm', price: 10000 }, { key: 'both', label: '200mm + 400mm 렌즈', short: '200+400mm', price: 20000 }]; // [CHANGED] 2026-12-26 200+400mm만 5천원 인상 (+15,000 → +20,000) // [CHANGED] 2026-12-12 렌즈 5천원 인상: 400mm +10,000 · 둘 다 +15,000 (200mm 기본 포함 그대로)
+  var LENS_OPTIONS = [{ key: '200', label: '200mm 렌즈', short: '200mm', price: 10000 }, { key: '400', label: '400mm 렌즈', short: '400mm', price: 20000 }, { key: 'both', label: '200mm + 400mm 렌즈', short: '200+400mm', price: 30000 }]; // [CHANGED] 2027-01-02 본체 1만원 인하, 렌즈 1만·2만·3만 // [CHANGED] 2026-12-26 200+400mm만 5천원 인상 (+15,000 → +20,000) // [CHANGED] 2026-12-12 렌즈 5천원 인상: 400mm +10,000 · 둘 다 +15,000 (200mm 기본 포함 그대로)
   // [NEW] 2026-12-04 렌즈 카드 사진 (실제 렌즈 누끼, 200mm는 400mm 길이의 80%)
   var LENS_IMG = { '200': 'data:image/webp;base64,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', '400': 'data:image/webp;base64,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' }; // [CHANGED] 2026-12-26 크게 보여줘서 선명한 사진으로 교체
   var getLensOpt = () => selectedPhone && selectedPhone.needsLens ? LENS_OPTIONS.find(o => o.key === (lensOption || '200')) || null : null; // 선택 안 하면 기본 200mm
@@ -9407,17 +9441,12 @@ var PhoneRentalApp = () => {
     setEndDate(null);
     setDateWarning(null);
   };
-  // [NEW] 2026-12-12 일반 예약: 대여모델을 먼저 골라야 일수·달력 선택 가능 (달력에 그 모델 마감일 표시)
-  var needModelFirst = () => {
-    if (isPackage || selectedPhone) return false;
-    showAppToast('대여 모델을 먼저 골라주세요');
-    if (navigator.vibrate) navigator.vibrate(50);
+  // [CHANGED] 2027-01-02 달력 → 대여모델 순서: 날짜를 다 고르면 예약할 수 있는 모델로 이동
+  var goBookingModels = () => setTimeout(() => {
     var mSec = document.getElementById('booking-model-section');
     if (mSec) mSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return true;
-  };
+  }, 150);
   var handleUsageDaysChange = val => {
-    if (needModelFirst()) return;
     setUsageDays(val);
     if (val !== 'direct' && startDate) {
       var daysToAdd = parseInt(val) - 1;
@@ -9518,13 +9547,14 @@ var PhoneRentalApp = () => {
     };
     // [NEW] 콘서트 패키지 표시 — 관리자 화면에서만 이름 옆 뱃지로 보여줌 (고객 화면·알림톡에는 노출 안 함)
     if (isPackage) orderData.isPackage = true;
+    if (foundViaText(userInfo)) orderData.foundVia = foundViaText(userInfo); // [NEW] 2027-01-02 유입 경로
     // [NEW] 2027-01-01 포인트 사용 (서버 trg_referral_guard 가 한 번 더 확인)
     var pointUse = getPointUse(calculateBaseTotal()).credit;
     if (pointUse) orderData.referralCreditUsed = pointUse;
     if (getLensOpt()) orderData.memo = '렌즈 ' + getLensOpt().label.replace(' 렌즈', ''); // [NEW] 2026-12-03 예: '렌즈 200mm + 400mm'
     if (isVivoPkg) orderData.memo = [orderData.memo, deliveryMethod === 'venue' && packageConcert.venueConcert ? `${packageConcert.venueConcert} 공연장 수령(${packageConcert.pickupSpot})` : '', `${packageConcert.artist}${packageConcert.extraDays ? ` +${packageConcert.extraDays}일 연장` : ''} ${packageConcert.price.toLocaleString()}원`].filter(Boolean).join(' / '); // [NEW] 2026-12-10
-    // [NEW] 2026-12-27 관리자 메모 — '백업'이라는 단어를 쓰면 관리자 화면이 백업 신청 건으로 분류하므로 쓰지 않음
-    if (dataBackup && returnMethod === 'sameday') orderData.memo = [orderData.memo, '당일반납 사진 옮기기 포함(15,000원)'].filter(Boolean).join(' / ');
+    // [CHANGED] 2027-01-02 관리자 화면은 메모의 '백업'으로 백업건을 분류하므로 꼭 넣음
+    if (dataBackup && returnMethod === 'sameday') orderData.memo = [orderData.memo, '당일반납 데이터 백업 신청(15,000원)'].filter(Boolean).join(' / ');
     if (isVivoPkg) { // [NEW] 2026-12-10 겨울 패키지 한도 확인 (서버에서도 한 번 더 막음)
       try {
         var pc = await sb.rpc('vivo_winter_pkg_count');
@@ -9541,6 +9571,13 @@ var PhoneRentalApp = () => {
       // DB에 isPackage 컬럼이 아직 없으면(마이그레이션 전) 예약 자체는 막히지 않도록 그 필드만 빼고 다시 저장
       if (error && orderData.isPackage && /isPackage/i.test(String(error.message || ''))) {
         delete orderData.isPackage;
+        ({
+          error
+        } = await sb.from('reservations').insert(orderData));
+      }
+      // [NEW] 2027-01-02 유입 경로 칸 문제로 예약이 막히지 않도록 그 값만 빼고 다시 저장
+      if (error && orderData.foundVia && /foundVia/i.test(String(error.message || ''))) {
+        delete orderData.foundVia;
         ({
           error
         } = await sb.from('reservations').insert(orderData));
@@ -10553,7 +10590,6 @@ var PhoneRentalApp = () => {
     var clickedDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day);
     if (clickedDate < today) return;
     var dateKey = `${currentMonth.getFullYear()}-${currentMonth.getMonth() + 1}-${day}`;
-    if (needModelFirst()) return;
     if (isSelectedDateBlocked(dateKey)) {
       return;
     }
@@ -10588,6 +10624,7 @@ var PhoneRentalApp = () => {
       setEndDate(finalEndDate);
       setDateWarning(null);
       checkOneDayWarning(clickedDate, finalEndDate);
+      goBookingModels();
     } else {
       if (!startDate || startDate && endDate) {
         setStartDate(clickedDate);
@@ -10625,6 +10662,7 @@ var PhoneRentalApp = () => {
           setEndDate(_finalEndDate);
           setDateWarning(warningMsg);
           checkOneDayWarning(startDate, _finalEndDate);
+          goBookingModels();
         }
       }
     }
@@ -10950,20 +10988,23 @@ var PhoneRentalApp = () => {
     return false;
   };
   var isLensDisabled = lensKey => (LENS_STOCK_NAMES[lensKey] || []).some(n => MODEL_DISABLED[n]);
-  var isSelectedDateBlocked = k => !!selectedPhone && (selectedPhone.needsLens ? LENS_OPTIONS.every(o => isLensDisabled(o.key) || isDateBlockedFor(selectedPhone.name, o.key, k)) : isDateBlockedFor(selectedPhone.name, null, k));
-  // 기간 전체를 한 렌즈로 쓸 수 있어야 함 (첫날은 400mm만, 둘째 날은 200mm만 있는 기간은 마감)
-  var isSelectedRangeBlocked = (from, to) => !!selectedPhone && (selectedPhone.needsLens ? LENS_OPTIONS.every(o => isLensDisabled(o.key) || isRangeBlockedFor(selectedPhone.name, o.key, from, to)) : isRangeBlockedFor(selectedPhone.name, null, from, to));
+  // [CHANGED] 2027-01-02 달력 먼저 고르는 순서: 예약할 수 있는 모델이 하나도 없는 날(기간)만 마감
+  var isPhoneBlockedIn = (p, from, to) => !!MODEL_DISABLED[p.name] || (p.needsLens ? LENS_OPTIONS.every(o => isLensDisabled(o.key) || isRangeBlockedFor(p.name, o.key, from, to)) : isRangeBlockedFor(p.name, null, from, to));
+  var isSelectedRangeBlocked = (from, to) => [].concat(phones.galaxy || [], phones.iphone || [], phones.vivo || []).every(p => isPhoneBlockedIn(p, from, to));
+  var isSelectedDateBlocked = k => { var a = k.split('-').map(Number), d = new Date(a[0], a[1] - 1, a[2]); return isSelectedRangeBlocked(d, d); };
   var isModelBlocked = (modelName, lensKey) => {
     if (MODEL_DISABLED[modelName] || isLensDisabled(lensKey)) return true; // [NEW] 전체 품절이면 날짜 상관없이 항상 마감
     if (!startDate || !endDate) return false;
     return isRangeBlockedFor(modelName, lensKey, startDate, endDate);
   };
+  var bookDatesReady = isPackage || !!(startDate && endDate); // [NEW] 2027-01-02
   var isPhoneBlocked = phone => phone.needsLens ? LENS_OPTIONS.every(o => isModelBlocked(phone.name, o.key)) : isModelBlocked(phone.name);
   // 고른 날짜(시작일만 골랐으면 그날)에 그 렌즈를 못 쓰는지
   var isLensOptBlocked = lensKey => !!selectedPhone && (isLensDisabled(lensKey) || !!startDate && isRangeBlockedFor(selectedPhone.name, lensKey, startDate, endDate || startDate));
   // [NEW] 선택해둔 대여모델이 날짜 변경 등으로 마감(품절/예약마감) 상태가 되면 선택을 자동으로 해제
   useEffect(() => {
     if (selectedPhone && isPhoneBlocked(selectedPhone)) {
+      if (viewMode === 'rental' && !isPackage && startDate) showAppToast(`선택한 날짜에는 ${selectedPhone.name} 예약이 마감이에요. 다른 모델을 골라주세요`);
       setSelectedPhone(null);
     }
   }, [selectedPhone, startDate, endDate, remoteSettings]);
@@ -11562,7 +11603,7 @@ React.createElement("div", {
       category: '반납',
       q: "공연장 반납(당일 반납)은 어떻게 진행되나요?",
       keywords: ['공연장반납', '당일반납', '끝나고', '현장반납', '직접반납'],
-      a: "🏟️ [공연장 반납 안내]\n콘서트가 끝나고 무겁게 들고 가실 필요 없어요! ✨\n\n현장 당일 반납을 신청하시면, 공연 종료 후 약 30분 이내에 지정된 장소에서 직원에게 바로 기기를 반납하실 수 있습니다. 요금은 직접 백업하고 반납하시면 5,000원, 현장에서 데이터 백업까지 맡기시면 총 15,000원이에요. 🥰"
+      a: "🏟️ [공연장 반납 안내]\n콘서트가 끝나고 무겁게 들고 가실 필요 없어요! ✨\n\n현장 당일 반납을 신청하시면, 공연 종료 후 약 30분 이내에 지정된 장소에서 직원에게 바로 기기를 반납하실 수 있습니다. 요금은 직접 백업하고 반납하시면 5,000원, 바로 반납하고 데이터 백업을 신청하시면 총 15,000원이에요. 🥰"
     }, {
       category: '반납',
       q: "사무실로 직접 반납하고 싶어요! 주소와 시간은요?",
@@ -12757,9 +12798,7 @@ React.createElement("div", {
     }, phoneDetailModal.currentDiscountPrice.toLocaleString(), "원"));
     var priceBoxEl = React.createElement("div", {
       className: "flex flex-col px-3 py-2 rounded-xl bg-blue-50"
-    }, priceRow1El, priceRow2El, React.createElement("p", {
-      className: "text-[11px] text-gray-500 mt-1 text-right"
-    }, "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + " 적립"));
+    }, priceRow1El, priceRow2El);
     var imageEl = spec.image && React.createElement("div", { className: "oh-lenswrap" + (phone.lensKey ? " haslens" : "") }, React.createElement("img", {
       src: phone.lensKey ? VIVO_CUT_IMG : spec.image,
       alt: phone.name,
@@ -12788,7 +12827,8 @@ React.createElement("div", {
           if (lensSec) lensSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 120);
         setSelectedPhone(phone.base || phone);
-        if ((phones.vivo || []).some(p => p.id === phone.id)) setActiveTab('vivo'); // [NEW] 2026-12-03
+        var phoneTab = ['galaxy', 'iphone', 'vivo'].find(k => (phones[k] || []).some(p => p.id === phone.id));
+        if (phoneTab) setActiveTab(phoneTab); // [CHANGED] 2027-01-02 고른 기종의 탭으로
         setPhoneDetailModal(null);
       },
       className: "flex-1 bg-blue-500 text-white py-3 rounded-xl font-bold shadow-md hover:bg-blue-600 transition-colors text-sm"
@@ -13389,7 +13429,7 @@ React.createElement("div", {
     if (!isPackage && returnMethod) rows.push(['반납 비용', returnMethod === 'pickup' ? 4000 : returnMethod === 'sameday' ? 5000 : 0]);
     if (insurance) rows.push(['파손 보장', getInsuranceFee()]); // [CHANGED] 2026-12-11
     if (batteryCount) rows.push(['보조배터리', batteryCount * 3000]);
-    if (dataBackup && returnMethod === 'sameday') rows.push(['현장 데이터 백업', 10000]); // [CHANGED] 2026-12-27
+    if (dataBackup && returnMethod === 'sameday') rows.push(['데이터 백업 신청', 10000]); // [CHANGED] 2026-12-27
     if (!isPackage) {
       // [NEW] 2026-10-24 어떤 리뷰·팔로우로 얼마 할인되는지 한 줄씩
       var subs = [];
@@ -14991,10 +15031,10 @@ React.createElement("div", {
       icon: Icons.Rocket,
       color: 'bg-red-50 text-red-500',
       title: '당일 반납',
-      fee: '+5,000원부터',
+      fee: '+5,000원~',
       badge: '공연 당일',
       badgeColor: 'bg-red-100 text-red-500',
-      points: ['공연이 끝나고 무겁게 들고 가실 필요 없어요!', '공연 종료 후 **약 30분 이내**에 지정된 장소에서 직원에게 바로 반납하시면 돼요.', '직접 백업하고 반납하면 **5,000원**, 현장 데이터 백업까지 맡기시면 **15,000원**이에요.', '**⚠️ 현장 스케줄이 있는 날짜만 신청 가능해요!**']
+      points: ['공연이 끝나고 무겁게 들고 가실 필요 없어요!', '공연 종료 후 **약 30분 이내**에 지정된 장소에서 직원에게 바로 반납하시면 돼요.', '직접 백업하고 반납하면 **5,000원**, 바로 반납하고 데이터 백업을 신청하면 **15,000원**이에요.', '**⚠️ 현장 스케줄이 있는 날짜만 신청 가능해요!**']
     }, {
       icon: Icons.MapPin,
       color: 'bg-purple-50 text-purple-500',
@@ -15264,7 +15304,7 @@ React.createElement("div", {
     className: "p-1 font-bold"
   }, "홈페이지 표시 금액")))), React.createElement("ul", {
     className: "list-disc pl-4 space-y-1 text-[11px] text-gray-500"
-  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인과 이벤트 할인(갤럭시 1+1 등)"), "은 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "포인트"), "는 리뷰 작성, 세린캠 공식 계정 팔로우, 카카오톡 채널 추가, 친구 추천으로 받을 수 있으며, 다음 예약을 결제할 때 1P를 1원으로 사용할 수 있습니다. 현금으로 바꾸거나 다른 사람에게 넘길 수 없습니다."), React.createElement("li", null, "포인트를 사용한 예약을 취소하면 사용한 포인트를 돌려드립니다. 추천한 예약이 취소·환불되거나, 포인트를 받은 뒤 리뷰를 삭제·비공개로 바꾸거나 팔로우를 취소하거나, 부정한 방법으로 받은 포인트는 회수할 수 있습니다."), React.createElement("li", null, "이미 리뷰·팔로우 할인을 적용받은 예약은 기존 조건에 따릅니다. 반납일로부터 5일 이내에 리뷰를 작성하지 않거나 반납일 전에 팔로우를 취소하면 할인 금액을 청구할 수 있습니다."), React.createElement("li", null, "당일 반납은 이용자가 직접 백업을 마치고 반납하면 5,000원이며, 현장에서 데이터 백업을 함께 이용하면 백업 요금 10,000원이 추가되어 총 15,000원입니다."), React.createElement("li", null, "퀵 요금은 홈페이지의 예상 금액과 실제 요금이 다를 수 있으며, 실제 요금을 기준으로 합니다."), React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("div", {
+  }, React.createElement("li", null, React.createElement("strong", null, "계좌이체 할인과 이벤트 할인(갤럭시 1+1 등)"), "은 조기 종료될 수 있습니다."), React.createElement("li", null, React.createElement("strong", null, "포인트"), "는 리뷰 작성, 세린캠 공식 계정 팔로우, 카카오톡 채널 추가, 친구 추천으로 받을 수 있으며, 다음 예약을 결제할 때 1P를 1원으로 사용할 수 있습니다. 현금으로 바꾸거나 다른 사람에게 넘길 수 없습니다."), React.createElement("li", null, "포인트를 사용한 예약을 취소하면 사용한 포인트를 돌려드립니다. 추천한 예약이 취소·환불되거나, 포인트를 받은 뒤 리뷰를 삭제·비공개로 바꾸거나 팔로우를 취소하거나, 부정한 방법으로 받은 포인트는 회수할 수 있습니다."), React.createElement("li", null, "이미 리뷰·팔로우 할인을 적용받은 예약은 기존 조건에 따릅니다. 반납일로부터 5일 이내에 리뷰를 작성하지 않거나 반납일 전에 팔로우를 취소하면 할인 금액을 청구할 수 있습니다."), React.createElement("li", null, "당일 반납은 이용자가 직접 백업을 마치고 반납하면 5,000원이며, 바로 반납하면서 데이터 백업을 신청하면 백업 요금 10,000원이 추가되어 총 15,000원입니다."), React.createElement("li", null, "퀵 요금은 홈페이지의 예상 금액과 실제 요금이 다를 수 있으며, 실제 요금을 기준으로 합니다."), React.createElement("li", null, "공연장 수령·당일 반납·공연장 반납은 현장 일정과 신청 인원에 따라 선택이 제한되거나 변경될 수 있습니다.")), React.createElement("div", {
     className: "bg-blue-50 border-blue-100 p-2.5 rounded-lg border mt-2 text-[11px] text-gray-600"
   }, "수령·반납·대여연장·옵션 요금과 할인 금액은 변동될 수 있으며, ", React.createElement("strong", null, "예약 또는 신청할 때 홈페이지에 표시된 금액"), "을 적용합니다. 결제를 완료한 뒤 요금이 바뀌어도 이미 결제한 예약에는 적용하지 않습니다.")), React.createElement("div", {
     id: "terms-t5"
@@ -15951,8 +15991,8 @@ React.createElement("div", {
       className: "ohg-btn s"
     }, "마이페이지에서 방문택배 신청")
   }, {
-    tab: '당일', icon: Icons.Zap, title: '당일 반납', fee: '+5,000원부터', when: '공연 후 30분 이내', badge: '공연 당일',
-    points: ['공연이 끝나고 무겁게 들고 가실 필요 없어요!', '공연 종료 후 **약 30분 이내**에 지정된 장소에서 직원에게 바로 반납하시면 돼요.', '직접 백업하고 반납하면 **5,000원**, 현장 데이터 백업까지 맡기시면 **15,000원**이에요.', '**⚠️ 현장 스케줄이 있는 날짜만 신청 가능해요!**']
+    tab: '당일', icon: Icons.Zap, title: '당일 반납', fee: '+5,000원~', when: '공연 후 30분 이내', badge: '공연 당일',
+    points: ['공연이 끝나고 무겁게 들고 가실 필요 없어요!', '공연 종료 후 **약 30분 이내**에 지정된 장소에서 직원에게 바로 반납하시면 돼요.', '직접 백업하고 반납하면 **5,000원**, 바로 반납하고 데이터 백업을 신청하면 **15,000원**이에요.', '**⚠️ 현장 스케줄이 있는 날짜만 신청 가능해요!**']
   }, {
     tab: '공연장', icon: Icons.MapPin, title: '공연장 반납', fee: '무료', when: '현장 스케줄 있는 날', badge: '현장 스케줄 필요',
     points: ['공연장 근처에서 직원에게 직접 반납하실 수 있어요.', '정확한 장소·시간은 알림톡으로 안내드려요.', '**⚠️ 현장 스케줄이 있는 날짜만 신청 가능해요!**']
@@ -18374,32 +18414,30 @@ React.createElement("div", {
   })), React.createElement("h2", {
     className: "text-2xl font-bold text-gray-800 leading-tight"
   }, isPackage ? (isVivoPkg ? '비보 겨울 패키지 예약' : '콘서트 패키지 예약') : t('step1Title'))), isPackage && renderPackagePicker(), (!isPackage || startDate && endDate) && React.createElement("div", {
-    // [CHANGED] 2026-12-13 일반 예약 순서: 대여모델(order 1) → 대여일수·달력(order 3) → 리뷰·팔로우 할인(order 4). 패키지는 기존대로
+    // [CHANGED] 2026-12-13 일반 예약 순서 → [CHANGED] 2027-01-02 대여일수·달력(order 1) → 대여모델(order 2)
     className: "flex flex-col",
     style: { gap: 24 }
   }, !isPackage && React.createElement("div", {
     id: "booking-period-box",
-    className: `bg-white p-4 rounded-2xl shadow-sm border border-gray-200 animate-fade-in transition-opacity${!selectedPhone ? ' opacity-60' : ''}`,
-    style: { order: 3 }
+    className: `bg-white p-4 rounded-2xl shadow-sm border border-gray-200 animate-fade-in`,
+    style: { order: 1, scrollMarginTop: 16 }
   }, React.createElement("div", {
     className: `mb-6 p-4 rounded-xl transition-all duration-300 ${shakePeriodBox ? 'animate-shake bg-red-50 border border-red-200' : 'bg-gray-50 border border-gray-100'}`
   }, React.createElement("div", {
-    className: "mb-3"
+    style: { marginBottom: 22 } // 일수 버튼 위 팻말과 겹치지 않게
   }, React.createElement("h3", {
     className: "font-bold text-gray-800 flex items-center gap-2"
   }, React.createElement(Icons.MapPin, {
     size: 18,
     className: shakePeriodBox ? "text-red-500" : "text-blue-400"
-  }), t('howManyDays')), React.createElement("p", {
-    className: `text-[11px] mt-1 ml-[26px] transition-colors ${shakePeriodBox ? 'text-red-500 font-bold' : 'text-gray-500'}`
-  }, !selectedPhone ? '대여 모델을 먼저 골라주세요! 👆' : shakePeriodBox ? '대여할 기간을 먼저 골라주세요! 👆' : t('selectPeriodFirst'))), React.createElement("div", {
+  }), t('howManyDays'))), React.createElement("div", {
     className: "flex gap-1.5"
   }, ['1', '2', '3', 'direct'].map(opt => React.createElement("button", {
     key: opt,
     onClick: () => handleUsageDaysChange(opt),
     style: { position: 'relative' },
     className: `flex-1 py-3.5 rounded-xl border-2 transition-all flex flex-col items-center justify-center ${usageDays === opt ? 'border-blue-400 bg-blue-50 shadow-sm' : 'border-white bg-white hover:border-blue-200 hover:bg-blue-50 shadow-sm'}`
-  }, (opt === '2' || opt === '3') && React.createElement("span", {
+  }, bookDatesReady && (opt === '2' || opt === '3') && React.createElement("span", { // [CHANGED] 2027-01-02 날짜를 고르기 전에는 팻말 숨김 (모델을 아직 모름)
     // [NEW] 2026-11-17 팻말: 1일 요금×일수 대비 최대 할인율 (기종을 고르면 그 기종, 아니면 현재 탭 기종 중 최대)
     // [CHANGED] 2026-12-14 갤럭시 탭(또는 갤럭시 선택)의 2일 위는 '1+1 EVENT' (인기 뱃지 색 #FF7777), 3일 위는 그대로 '최대 N% 할인'
     className: "oh-daysign" + (opt === '2' && GALAXY_1PLUS1_ENABLED && (selectedPhone ? String(selectedPhone.id || '').charAt(0) === 'g' : activeTab === 'galaxy') ? " oh-daysign-ev" : "")
@@ -18454,7 +18492,7 @@ React.createElement("div", {
     className: "text-[10px] text-gray-400 ml-1 flex items-center gap-1"
   }, React.createElement(Icons.HelpCircle, {
     size: 12
-  }), selectedPhone ? " 선택한 모델의 마감일은 '마감'으로 표시돼요" : " 대여 모델을 고르면 마감일이 표시돼요"), React.createElement("button", {
+  }), " 모든 모델이 예약된 날은 '마감'으로 표시돼요"), React.createElement("button", {
     onClick: resetDates,
     className: "text-xs text-gray-400 hover:text-blue-400 flex items-center gap-1 transition-colors bg-gray-50 px-2 py-1 rounded-lg border border-gray-100"
   }, React.createElement(Icons.RefreshCw, {
@@ -18465,18 +18503,20 @@ React.createElement("div", {
     className: "text-blue-500 font-bold block break-keep"
   }, "✨ ", dateWarning)))), React.createElement("div", {
     id: "booking-model-section",
-    className: "animate-fade-in", // [CHANGED] 2026-12-13 일반·패키지 모두 대여모델이 맨 위
-    style: { order: isPackage ? 2 : 1 } // [NEW] 2026-11-02 일반 예약도 콘서트 패키지처럼 리뷰 할인을 먼저 고르고 대여 모델 선택
+    className: "animate-fade-in",
+    style: { order: 2, scrollMarginTop: 16 }
   }, React.createElement("h3", {
     className: "font-bold text-gray-800 flex items-center gap-2"
   }, React.createElement(Icons.Smartphone, {
     size: 18,
     className: "text-blue-400"
-  }), " ", t('whichModel')), React.createElement("p", {
+  }), " ", t('whichModel')), isVivoPkg ? React.createElement("p", {
     className: "text-[11px] mt-1 ml-[26px] mb-3 text-gray-500"
-  }, isVivoPkg ? "비보 겨울 패키지 전용 기종이에요" : "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + "를 드려요"), React.createElement("div", {
+  }, "비보 겨울 패키지 전용 기종이에요") : React.createElement("div", { className: "mb-3" }), !bookDatesReady && React.createElement("div", { // [NEW] 2027-01-02 날짜를 고르기 전
+    className: "oh-pickday"
+  }, React.createElement(Icons.Calendar, { size: 20 }), React.createElement("span", null, selectedPhone && React.createElement("b", null, selectedPhone.name + " 선택됨"), "날짜를 고르면 대여모델을 보여드려요")), React.createElement("div", {
     className: "flex bg-gray-100 p-1 rounded-xl mb-3",
-    style: isVivoPkg ? { display: 'none' } : undefined // [NEW] 2026-12-10 비보 겨울 패키지는 비보만
+    style: isVivoPkg || !bookDatesReady ? { display: 'none' } : undefined // [NEW] 2026-12-10 비보 겨울 패키지는 비보만
   }, React.createElement("button", {
     onClick: () => setActiveTab('galaxy'),
     className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'galaxy' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
@@ -18488,7 +18528,7 @@ React.createElement("div", {
     className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'vivo' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
   }, "vivo")), React.createElement("div", {
     className: "oh-optlist"
-  }, (phones[activeTab] || []).map(phone => { // [CHANGED] 2027-01-02 비보는 상품 1개 + 아래에서 렌즈 옵션 선택
+  }, (!bookDatesReady ? [] : phones[activeTab] || []).map(phone => { // [CHANGED] 2027-01-02 날짜를 고르면 표시, 마감 모델은 '예약 마감' / 비보는 상품 1개 + 아래에서 렌즈 옵션 선택
     var lensFee = phone.lensFee || 0;
     var blocked = isPhoneBlocked(phone);
     var vpkB = getVivoPkgForBooking(phone); // [NEW] 2026-12-10 예약하기에서 패키지 날짜면 패키지가로 표시
@@ -18540,15 +18580,17 @@ React.createElement("div", {
     }), blocked && React.createElement("span", {
       className: "soldout"
     }, "예약 마감"));
-  })), selectedPhone && selectedPhone.needsLens && (phones[activeTab] || []).some(p => p.id === selectedPhone.id) && React.createElement("div", { // [NEW] 2027-01-02 비보: 상품 선택 후 렌즈 옵션 (날짜별 렌즈 재고대로)
+  })), bookDatesReady && selectedPhone && selectedPhone.needsLens && (phones[activeTab] || []).some(p => p.id === selectedPhone.id) && React.createElement("div", { // [NEW] 2027-01-02 비보: 상품 선택 후 렌즈 옵션 (날짜별 렌즈 재고대로)
     id: 'lens-select-section',
     className: "mt-5 animate-fade-in"
   }, React.createElement("h3", {
-    className: "font-bold text-gray-800 flex items-center gap-2 mb-3"
+    className: "font-bold text-gray-800 flex items-center gap-2"
   }, React.createElement(Icons.Camera || Icons.Smartphone, {
     size: 18,
     className: "text-blue-400"
-  }), " 렌즈 옵션"), React.createElement("div", {
+  }), " 렌즈 옵션"), React.createElement("p", {
+    className: "text-[12px] text-gray-500 mt-1 mb-3 break-keep"
+  }, "렌즈마다 마감일이 다를 수 있으니 렌즈별로 선택해 보세요!"), React.createElement("div", {
     className: "oh-lz"
   }, LENS_OPTIONS.map(o => {
     var off = isLensOptBlocked(o.key);
@@ -18574,12 +18616,7 @@ React.createElement("div", {
     }, off ? "마감" : "+" + o.price.toLocaleString() + "원"));
   })), startDate && LENS_OPTIONS.some(o => isLensOptBlocked(o.key)) && React.createElement("p", {
     className: "text-[12px] text-gray-500 mt-2 break-keep"
-  }, "선택한 날짜에 남은 렌즈만 고를 수 있어요"))), React.createElement("div", { // [CHANGED] 2026-11-17 패키지 리뷰 안내 박스(renderPackageReviewNote) 삭제 → 기한 안내는 리뷰 선택 시 작성 방법 아래로
-    className: "animate-fade-in pt-6 border-t border-gray-100", // [CHANGED] 2026-12-13 일반 예약: 리뷰·팔로우 할인은 달력 밑
-    style: { order: 4 } // [CHANGED] 2026-12-13 패키지도 리뷰·팔로우 할인은 맨 아래
-  }, React.createElement("div", {
-    className: "oh-pt-info"
-  }, React.createElement("b", null, "리뷰·팔로우하면 최대 " + ptNum(POINT_MAX) + " 적립"), "팔로우는 예약이 확정된 뒤, 리뷰는 대여를 시작한 뒤 이벤트 페이지에서 받을 수 있어요. 받은 포인트는 다음 예약 결제 단계에서 쓸 수 있어요.")))), step === 2 && React.createElement("div", {
+  }, "선택한 날짜에 남은 렌즈만 고를 수 있어요"))))), step === 2 && React.createElement("div", {
     className: "space-y-8 animate-slide-in"
   }, React.createElement("div", null, React.createElement("h2", {
     className: "text-2xl font-bold text-gray-800 whitespace-nowrap tracking-tight"
@@ -18811,7 +18848,7 @@ React.createElement("div", {
       }, d.getMonth() + 1, "/", d.getDate(), "(", daysOfWeek[d.getDay()], ") 공연종료 후 30분이내");
     })() : '공연 종료 직후 현장 반납'), React.createElement("p", {
       className: `font-bold text-xs text-right mt-auto ${!isOnsiteAvailable ? 'text-gray-400' : 'text-gray-700'}`
-    }, !isOnsiteAvailable ? '+5,000원 (인원부족)' : '+5,000원부터')), !hideVenueReturn && React.createElement("div", {
+    }, !isOnsiteAvailable ? '+5,000원 (인원부족)' : '+5,000원~')), !hideVenueReturn && React.createElement("div", {
       onClick: () => vivoVenueClosed ? (triggerReturnErr('venue', "🚨 해당 일자 공연장반납 마감"), alert(VIVO_RETURN_CLOSED_MSG)) : handleOnsiteClick('venue'),
       className: `p-4 rounded-xl border-2 flex flex-col justify-between cursor-pointer transition-all min-h-[110px] ${returnErr === 'venue' ? 'animate-shake border-red-400 bg-red-50' : returnMethod === 'venue' ? 'border-rose-500 bg-rose-50' : 'border-gray-100 bg-white'} ${(!isOnsiteAvailable || vivoVenueClosed) && returnErr !== 'venue' ? 'opacity-50 bg-gray-50' : ''}`
     }, React.createElement("div", {
@@ -19161,7 +19198,11 @@ React.createElement("div", {
     className: "text-[12px] text-red-500 mt-2.5 bg-red-50 p-2.5 rounded-xl leading-snug break-keep border border-red-100"
   }, React.createElement("span", {
     className: "font-bold"
-  }, "📢 안내사항"), " 일정에 따라 수령 방법이 변경될 수 있으니, 배송지는 입력해 주세요!")))), step === 4 && React.createElement("div", {
+  }, "📢 안내사항"), " 일정에 따라 수령 방법이 변경될 수 있으니, 배송지는 입력해 주세요!")), React.createElement("div", { className: "oh-sep" }), React.createElement(OhFoundVia, { // [NEW] 2027-01-02 유입 경로 질문 (선택)
+    value: userInfo.foundVia,
+    etc: userInfo.foundViaEtc,
+    onChange: p => setUserInfo(u => ({ ...u, ...p }))
+  }))), step === 4 && React.createElement("div", {
     className: "space-y-6 animate-slide-in pb-10"
   }, React.createElement("div", null, React.createElement("h2", {
     className: "text-2xl font-bold text-gray-800"
@@ -19180,54 +19221,26 @@ React.createElement("div", {
   }, React.createElement("div", null, React.createElement("span", null, deliveryMethod === 'venue' ? '수령 장소' : '주소'), React.createElement("b", null, userInfo.address, " ", userInfo.detailAddress)), isPackage && endDate && (discounts.twitter || discounts.blog || discounts.kakao || discounts.homepage) && React.createElement("div", null, React.createElement("span", null, "리뷰 작성 기한"), React.createElement("b", null, "~", pkgFmt(pkgAddDays(getReturnDate(endDate), PACKAGE_REVIEW_DAYS)), " (반납일로부터 ", PACKAGE_REVIEW_DAYS, "일)"))), React.createElement("div", {
     id: "payment-method-section",
     className: "oh-secb"
-  }, React.createElement("div", {
-    className: "flex items-center justify-between mb-3"
-  }, React.createElement("h4", {
-    className: "text-sm font-bold text-gray-800 flex items-center gap-2"
-  }, React.createElement(Icons.CreditCard, {
-    size: 16,
-    className: "text-blue-400"
-  }), t('selectPayment')), paymentError && React.createElement("span", {
-    className: "text-[10px] font-bold px-2 py-0.5 rounded border transition-all text-red-600 bg-red-100 border-red-300 animate-shake shadow-sm"
-  }, "🚨 결제 수단을 선택해주세요!")), React.createElement("div", {
-    className: "grid grid-cols-2 oh-pay"
-  }, React.createElement("div", {
-    onClick: () => setPaymentMethod('transfer'),
-    className: `relative p-3 rounded-xl border-2 cursor-pointer flex flex-col items-center justify-center text-center transition-all ${paymentError ? 'animate-shake border-red-400 bg-red-50 text-red-600' : paymentMethod === 'transfer' ? 'border-blue-500 bg-blue-50 text-blue-600' : 'border-gray-200 bg-white text-gray-500'}`
-  }, React.createElement("div", {
-    className: `absolute -top-2.5 text-white text-[10px] font-extrabold px-3 py-0.5 rounded-full shadow-sm transition-all ${paymentError ? 'bg-red-500' : 'bg-gradient-to-r from-pink-500 to-rose-400'}`
-  }, "EVENT"), React.createElement("div", {
-    className: `w-8 h-8 rounded-full flex items-center justify-center mb-1 transition-colors ${paymentError ? 'bg-white text-red-500 shadow-sm' : paymentMethod === 'transfer' ? 'bg-white text-blue-500 shadow-sm' : 'bg-gray-100'}`
-  }, React.createElement(Icons.Coins, {
-    size: 18
-  })), React.createElement("span", {
-    className: "text-xs font-bold"
-  }, "계좌이체"), React.createElement("span", {
-    className: `text-[10px] mt-0.5 font-bold transition-colors ${paymentError ? 'text-red-500' : paymentMethod === 'transfer' ? 'text-pink-500' : 'text-pink-400'}`
-  }, "1,000원 즉시할인!")), React.createElement("div", {
-    onClick: () => {
-      if (isPackage) return; // [NEW] 콘서트 패키지는 계좌이체 고정
-      if (paymentMethod !== 'store') setCardNoticeOpen(true); // [CHANGED] 2027-01-02 구매확정 안내에 동의해야 카드결제 선택
-    },
-    className: `relative p-3 rounded-xl border-2 flex flex-col items-center justify-center text-center transition-all ${isPackage ? 'opacity-40 cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400' : paymentError ? 'cursor-pointer animate-shake border-red-400 bg-red-50 text-red-600' : paymentMethod === 'store' ? 'cursor-pointer border-green-500 bg-green-50 text-green-600' : 'cursor-pointer border-gray-200 bg-white text-gray-500'}`
-  }, React.createElement("div", {
-    className: `w-8 h-8 rounded-full flex items-center justify-center mb-1 transition-colors ${paymentError ? 'bg-white text-red-500 shadow-sm' : paymentMethod === 'store' ? 'bg-white text-green-500 shadow-sm' : 'bg-gray-100'}`
-  }, React.createElement(Icons.CreditCard, {
-    size: 18
-  })), React.createElement("span", {
-    className: "text-xs font-bold"
-  }, "카드결제"), React.createElement("span", {
-    className: `text-[10px] mt-0.5 transition-colors ${paymentError ? 'text-red-400' : 'opacity-70'}`
-  }, "다양한 결제수단"))), paymentMethod === 'transfer' && React.createElement("div", {
-    className: "mt-2 bg-blue-50 text-blue-600 text-[12px] p-2 rounded-lg border border-blue-100 flex items-start gap-1.5 leading-snug animate-fade-in"
-  }, React.createElement("span", {
-    className: "text-sm mt-0.5 shrink-0"
-  }, "🎁"), React.createElement("span", null, isPackage ? (isVivoPkg ? "비보 겨울 패키지는" : "콘서트 패키지는") + " 계좌이체로만 결제할 수 있어요. (계좌이체 할인 포함가)" : "해당 이벤트는 선착순 한정으로 조기 마감될 수 있어요.")), paymentMethod === 'store' && React.createElement("div", {
-    className: "mt-2 bg-green-50 text-green-600 text-[12px] p-2 rounded-lg border border-green-100 flex items-start gap-1.5 leading-snug animate-fade-in"
-  }, React.createElement(Icons.Megaphone, {
-    size: 12,
-    className: "mt-0.5 shrink-0"
-  }), React.createElement("span", null, "다양한 결제수단을 이용하실 수 있게 ", React.createElement("strong", null, "네이버스토어"), "에서 결제가 진행돼요."))), renderReferralSection(), renderOhPriceBox(), React.createElement("div", {
+  }, React.createElement("p", { // [CHANGED] 2027-01-02 결제 수단 C안: 전환 버튼 + 고른 방법 설명
+    className: "oh-h",
+    id: "pay-method-title"
+  }, t('selectPayment')), React.createElement("div", {
+    className: "oh-pm" + (paymentError ? " err animate-shake" : ""),
+    role: "group",
+    "aria-labelledby": "pay-method-title"
+  }, React.createElement("button", {
+    type: "button",
+    "aria-pressed": paymentMethod === 'transfer',
+    onClick: () => setPaymentMethod('transfer')
+  }, "계좌이체"), React.createElement("button", {
+    type: "button",
+    "aria-pressed": paymentMethod === 'store',
+    disabled: isPackage, // 콘서트 패키지는 계좌이체 고정
+    onClick: () => { if (paymentMethod !== 'store') setCardNoticeOpen(true); } // 구매확정 안내에 동의해야 카드결제 선택
+  }, "카드결제")), React.createElement("div", {
+    className: "oh-pm-d",
+    "aria-live": "polite"
+  }, paymentMethod === 'store' ? React.createElement(React.Fragment, null, React.createElement("b", null, "다양한 결제수단"), `네이버스토어에서 결제하고, 포인트는 최대 ${ptNum(CARD_POINT_MAX)}까지 쓸 수 있어요`) : isPackage ? React.createElement(React.Fragment, null, React.createElement("b", null, "계좌이체 할인 포함가"), (isVivoPkg ? "비보 겨울 패키지는" : "콘서트 패키지는") + " 계좌이체로만 결제할 수 있어요") : React.createElement(React.Fragment, null, React.createElement("b", null, paymentMethod === 'transfer' ? "1,000원 즉시할인" : "계좌이체는 1,000원 즉시할인"), "선착순 이벤트라 조기 마감될 수 있어요"))), renderReferralSection(), renderOhPriceBox(), React.createElement("div", {
     className: "oh-secb"
   }, React.createElement("div", {
     className: "oh-agree-all",
@@ -19300,15 +19313,17 @@ React.createElement("div", {
     disabled: isSubmitting,
     onClick: () => {
       if (step === 1) {
-        // [CHANGED] 2026-12-12 화면 순서(모델 → 날짜)대로 확인
+        // [CHANGED] 2026-12-12 화면 순서대로 확인 (2027-01-02 날짜 → 모델)
+        if (!startDate || !endDate) {
+          showAppToast(t('errDates'));
+          var pSec = document.getElementById('booking-period-box');
+          if (pSec) pSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         if (!selectedPhone) {
           showAppToast(t('errModel'));
           var mSec = document.getElementById('booking-model-section');
           if (mSec) mSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
-        if (!startDate || !endDate) {
-          showAppToast(t('errDates'));
           return;
         }
         if (selectedPhone.needsLens && !getLensOpt()) { // [CHANGED] 2027-01-02 기본 200mm가 마감인 날짜는 렌즈를 직접 골라야 진행
@@ -20137,11 +20152,11 @@ React.createElement("div", {
     className: "font-bold text-gray-800 mb-1 flex items-center gap-1.5"
   }, "⚡ 당일 반납 ", React.createElement("span", {
     className: "text-[10px] text-rose-500 border border-rose-200 px-1 rounded"
-  }, "+5,000원부터")), React.createElement("p", {
+  }, "+5,000원~")), React.createElement("p", {
     className: "text-xs mb-1"
   }, "공연 종료 직 후, 공연장에서 바로 반납하는 방법"), React.createElement("p", {
     className: "text-xs text-rose-500 bg-rose-50 p-1.5 rounded"
-  }, "👉 직접 백업 5,000원 · 현장 데이터 백업 포함 15,000원")), React.createElement("div", null, React.createElement("h4", {
+  }, "👉 직접 백업 5,000원 · 데이터 백업 신청 포함 15,000원")), React.createElement("div", null, React.createElement("h4", {
     className: "font-bold text-gray-800 mb-1"
   }, "🏟️ 공연장 반납"), React.createElement("p", {
     className: "text-xs mb-1"
