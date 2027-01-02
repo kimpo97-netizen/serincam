@@ -1316,12 +1316,14 @@
 .oh-ref-row{display:flex;gap:8px;margin-top:10px}
 .oh-ref-row input{flex:1;min-width:0;width:100%;height:46px;padding:0 14px;border:1.5px solid #DADDE0;border-radius:8px;background:#fff;font-size:16px;font-weight:700;letter-spacing:.06em;color:#2F3438;text-transform:uppercase;outline:none}
 .oh-ref-row input::placeholder{font-weight:400;font-size:14px;letter-spacing:0;color:#A5ADB3}
-.oh-ref-row.who input{font-weight:500;letter-spacing:0;text-transform:none}
-.oh-ref-row.who input:first-child{flex:0 0 96px}
 .oh-ref-row input:focus{border-color:#13A8DE}
 .oh-ref-row button{flex:0 0 76px;height:46px;border-radius:8px;background:#13A8DE;color:#fff;font-size:14px;font-weight:700}
 .oh-ref-row button:disabled{background:#C2C8CC}
 .oh-ref-row button.rm{background:#F1F3F5;color:#2F3438}
+.oh-ref-steps{margin-top:8px;padding:2px 14px;border-radius:8px;background:#F4FBFE;font-size:14px;color:#2F3438}
+.oh-ref-steps li{display:flex;justify-content:space-between;gap:12px;padding:10px 0}
+.oh-ref-steps li+li{border-top:1px solid #E1F1F8}
+.oh-ref-steps b{color:#0A8CBC;font-weight:800;white-space:nowrap}
 .oh-ref-msg{margin-top:8px;font-size:13px;line-height:1.45;color:#828C94;word-break:keep-all}
 .oh-ref-msg.ok{color:#0A8CBC;font-weight:600}
 .oh-ref-msg.no{color:#E5484D}
@@ -1481,6 +1483,7 @@
 .oh-pt>.oh-pt-btn.line{border:1.5px solid #13A8DE;background:#fff;color:#0A8CBC}
 .oh-ev-list b{color:#0A8CBC;font-weight:800;white-space:nowrap}
 .oh-pt>.oh-pt-go{margin:16px 0}
+.oh-pt.ev>.oh-kv{margin-top:20px}
 .oh-pt.ev:before{content:'';display:block;height:1px;margin:8px -20px 0;background:var(--oh-line)}
 .oh-ev-list{margin-top:20px}
 .oh-pt.ev>.oh-pt-box:first-child{margin-top:20px}
@@ -3727,8 +3730,9 @@ var renderOhBanner = (key, maxDiscount, phoneImg) => {
 // [NEW] 2026-10-24 홈 맨 위로 버튼 (스크롤을 내리면 나타남)
 // [NEW] 2026-10-24 팔로우 확인 진행바(A안): 확인 중엔 시간에 맞춰 차오르며 문구가 바뀌고, 결과가 나오면 색으로 끝까지 참
 var OH_FOLLOW_BAR = { checking: ['#13A8DE', '#CDEFFB'], ok: ['#2EAA78', '#D5F0E5'], notfound: ['#F04452', '#FDE2E4'], pending: ['#E8820C', '#FFEBD2'] };
-// [CHANGED] 2027-01-02 추천 코드 — 누구나 이벤트 페이지에서 입력하면 바로 포인트, 코드 주인은 그 손님의 예약이 확정되면 포인트 (예약 단계 입력은 삭제). 금액은 서버 referral_amount() 와 같아야 함
+// [CHANGED] 2027-01-02 추천 코드 — 누구나 이벤트 페이지에서 입력하면 바로 포인트, 코드 주인은 그 손님의 예약이 확정되면 1,000P + 반납완료되면 2,000P (예약 단계 입력은 삭제). 금액은 서버 point_amount() 와 같아야 함
 var REFERRAL_DISCOUNT = 3000;
+var REFERRAL_OWNER = { rent: 1000, done: 2000 };
 var POINT_STEP = 1000; // 예약할 때 포인트를 쓰는 단위
 var fetchMyReferral = async (name, phone) => {
   try {
@@ -3794,7 +3798,11 @@ var OhReferralCode = ({ code, toast }) => {
     onClick: share
   }, "공유하기")), React.createElement("p", {
     className: "oh-ref-msg"
-  }, "주변인이 나의 추천 코드를 입력 후 예약한다면?", React.createElement("br"), "나와 주변인 둘 다 ", React.createElement("b", { className: "oh-ref-pt" }, ptNum(REFERRAL_DISCOUNT)), "를 받아요!"));
+  }, "주변인이 나의 추천 코드를 입력하고"), React.createElement("ul", {
+    className: "oh-ref-steps"
+  }, React.createElement("li", null, "대여를 하면", React.createElement("b", null, ptNum(REFERRAL_OWNER.rent))), React.createElement("li", null, "반납까지 마치면", React.createElement("b", null, "+" + ptNum(REFERRAL_OWNER.done)))), React.createElement("p", {
+    className: "oh-ref-msg"
+  }, "코드를 입력한 주변인도 ", React.createElement("b", { className: "oh-ref-pt" }, ptNum(REFERRAL_DISCOUNT)), "를 받아요!"));
 };
 // [NEW] 2027-01-02 추천 코드 입력 안내 (refIn: points=포인트로 받음, booking=예약할 때 씀, revoked=회수됨 — 서버 _referral_in_state)
 var refInMsg = (state, code, name) => {
@@ -3803,35 +3811,30 @@ var refInMsg = (state, code, name) => {
 };
 var REF_CODE_ERR = {
   invalid: '추천 코드를 다시 확인해주세요 (영문·숫자)',
-  info: '이름과 연락처를 입력해주세요',
-  name: '이름과 연락처를 다시 확인해주세요. 예약한 적이 있다면 예약하신 이름으로 입력해주세요',
+  name: '예약하신 이름과 달라요. 예약하신 이름으로 다시 인증해주세요',
   self: '본인 추천 코드는 사용할 수 없어요',
   used: '추천 코드는 연락처당 1번만 사용할 수 있어요',
   error: '지금은 확인할 수 없어요. 잠시 후 다시 시도해주세요'
 };
 var cleanRefCode = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '');
 // 포인트 페이지: 친구에게 받은 추천 코드 입력 → 바로 포인트 지급 (claim_referral_code)
-// 예약을 조회하지 않은 손님(name·phone 없음)은 이름·연락처도 함께 입력
+// 본인확인을 마친 이름·연락처로만 입력
 var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => {
-  var guest = !name || !phone;
-  var [who, setWho] = useState({ name: '', phone: '' });
   var [mine, setMine] = useState(null); // 예약이 없는 손님이 방금 입력한 결과
   var [code, setCode] = useState('');
   var [st, setSt] = useState('idle');
   var busy = st === 'checking';
   var send = async () => {
-    var p = guest ? { name: who.name.trim(), phone: who.phone } : { name, phone };
-    if (guest && (p.name.length < 2 || !/^01\d{8,9}$/.test(p.phone))) return setSt('info');
     if (code.length < 6) return setSt('invalid');
     setSt('checking');
     var res = null;
     try {
-      var { data, error } = await sb.rpc('claim_referral_code', { p_name: p.name, p_phone: p.phone, p_code: code });
+      var { data, error } = await sb.rpc('claim_referral_code', { p_name: name, p_phone: phone, p_code: code });
       if (!error) res = data;
     } catch (e) {}
     if (res && res.status === 'done') {
       var d = new Date(), z = n => String(n).padStart(2, '0');
-      setMine({ name: p.name, code, date: `${d.getFullYear()}. ${z(d.getMonth() + 1)}. ${z(d.getDate())}` });
+      setMine({ name, code, date: `${d.getFullYear()}. ${z(d.getMonth() + 1)}. ${z(d.getDate())}` });
       return onDone(res.amount);
     }
     setSt(res ? res.status : 'error');
@@ -3845,29 +3848,7 @@ var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => 
     className: "dt"
   }, refInDate || mine.date), !done && React.createElement("b", null, ptNum(REFERRAL_DISCOUNT))), done ? React.createElement("p", {
     className: "oh-ref-msg"
-  }, refIn ? refInMsg(refIn, refInCode, name) : React.createElement(React.Fragment, null, refInMsg('points', mine.code, mine.name), React.createElement("br"), "예약할 때 같은 연락처를 입력하면 바로 쓸 수 있어요.")) : React.createElement(React.Fragment, null, guest && React.createElement("div", {
-    className: "oh-ref-row who"
-  }, React.createElement("input", {
-    type: "text",
-    size: 1,
-    maxLength: 20,
-    autoComplete: "name",
-    "aria-label": "이름",
-    placeholder: "이름",
-    value: who.name,
-    readOnly: busy,
-    onChange: e => { setWho({ ...who, name: e.target.value }); setSt('idle'); }
-  }), React.createElement("input", {
-    type: "tel",
-    size: 1,
-    maxLength: 13,
-    autoComplete: "tel",
-    "aria-label": "연락처",
-    placeholder: "연락처 (숫자만)",
-    value: who.phone,
-    readOnly: busy,
-    onChange: e => { setWho({ ...who, phone: e.target.value.replace(/\D/g, '').slice(0, 11) }); setSt('idle'); }
-  })), React.createElement("div", {
+  }, refIn ? refInMsg(refIn, refInCode, name) : React.createElement(React.Fragment, null, refInMsg('points', mine.code, mine.name), React.createElement("br"), "예약할 때 같은 연락처를 입력하면 바로 쓸 수 있어요.")) : React.createElement(React.Fragment, null, React.createElement("div", {
     className: "oh-ref-row"
   }, React.createElement("input", {
     type: "text",
@@ -4342,7 +4323,7 @@ var EVENT_LIST = [
   ['팔로우', POINTS.follow, 'X·인스타그램 각각'],
   ['카카오톡 채널 추가', POINTS.channel]
 ];
-var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelName, accounts, followIcon, cards, onReview, onLogin, onKakaoLogin }) => {
+var OhPointPage = ({ event, auth, onReauth, onSwitch, name, phone, tick, toast, compress, modelName, accounts, followIcon, cards, onReview, onLogin, onKakaoLogin }) => {
   var [info, setInfo] = useState(null);
   var [n, setN] = useState(0);
   var [guide, setGuide] = useState(false); // ? 설명창
@@ -4378,26 +4359,24 @@ var OhPointPage = ({ event, onSwitch, name, phone, tick, toast, compress, modelN
     toast(up > 0 ? ptNum(up) + '를 받았어요' : '팔로우가 확인됐어요');
     reload();
   };
-  // 아직 참여할 수 없는 손님에게는 어떤 이벤트가 있는지 먼저 보여줌
+  // [CHANGED] 2027-01-02 본인확인을 먼저 하고, 그 전에는 어떤 이벤트가 있는지만 보여줌
   if (event && (!name || !phone || info && info.empty)) return React.createElement("div", {
     className: "oh-pt ev"
-  }, React.createElement(OhReferralEntry, {
-    key: phone || 'guest',
+  }, auth || React.createElement(OhReferralEntry, {
+    key: phone,
     name, phone, onDone: p => toast(ptNum(p) + '를 받았어요')
   }), React.createElement("div", {
     className: "oh-rp-list oh-ev-list"
   }, EVENT_LIST.map(([l, p, d]) => React.createElement("div", {
     key: l,
     className: "oh-rp-row"
-  }, React.createElement("span", null, l, d && React.createElement("small", null, d)), React.createElement("b", null, ptNum(p))))), !name || !phone ? React.createElement(React.Fragment, null, React.createElement("p", {
+  }, React.createElement("span", null, l, d && React.createElement("small", null, d)), React.createElement("b", null, ptNum(p))))), !auth && React.createElement(React.Fragment, null, React.createElement("p", {
     className: "oh-ref-msg"
-  }, "예약을 조회하면 참여할 수 있어요"), React.createElement("button", {
+  }, "리뷰·팔로우·채널 추가는 예약하면 참여할 수 있어요.", onReauth && React.createElement(React.Fragment, null, React.createElement("br"), "예약한 적이 있다면 예약하신 이름으로 다시 인증해주세요.")), onReauth && React.createElement("button", {
     type: "button",
-    className: "oh-pt-btn",
-    onClick: onLogin
-  }, "내 예약 조회하기")) : React.createElement("p", {
-    className: "oh-ref-msg"
-  }, "예약하면 참여할 수 있어요"));
+    className: "oh-pt-btn line",
+    onClick: onReauth
+  }, "다시 인증하기")));
   if (!name || !phone) return React.createElement("div", {
     className: "oh-pt-empty"
   }, React.createElement("p", null, "예약을 조회하면 내 포인트를 볼 수 있어요"), React.createElement("button", {
@@ -5416,6 +5395,24 @@ var PhoneRentalApp = () => {
   var [otpVerifying, setOtpVerifying] = useState(false);
   var [otpCooldown, setOtpCooldown] = useState(0);
   var [otpError, setOtpError] = useState('');
+  // [NEW] 2027-01-02 이벤트 본인확인: 인증번호로 확인한 이름·연락처 (로그아웃할 때까지 이 기기에 저장)
+  var [evAuth, setEvAuth] = useState(() => {
+    try {
+      var v = JSON.parse(localStorage.getItem('serincam-ev-auth') || 'null');
+      return v && v.name && v.phone ? v : null;
+    } catch (e) { return null; }
+  });
+  var saveEvAuth = v => {
+    setEvAuth(v);
+    try { v ? localStorage.setItem('serincam-ev-auth', JSON.stringify(v)) : localStorage.removeItem('serincam-ev-auth'); } catch (e) {}
+  };
+  // 카카오 로그인 손님은 정보를 불러오는 잠깐 동안 본인확인 화면이 번쩍이지 않게 기다림
+  var [evWait, setEvWait] = useState(() => { try { return KAKAO_LOGIN_ENABLED && !!localStorage.getItem('serincam-kakao-auth'); } catch (e) { return false; } });
+  useEffect(() => {
+    if (!evWait) return;
+    var t = setTimeout(() => setEvWait(false), 2500);
+    return () => clearTimeout(t);
+  }, []);
   var [bookOtpOpen, setBookOtpOpen] = useState(false); // [NEW] 2027-01-01 예약 3단계 '카카오톡 인증번호로 인증하기' 펼침
   // [NEW] 카카오 로그인 회원
   var [kakaoUser, setKakaoUser] = useState(null); // 로그인한 카카오 계정 (없으면 null)
@@ -7454,6 +7451,14 @@ var PhoneRentalApp = () => {
       if (data && data.verified) {
         setIsPhoneVerified(true);
         setOtpError('');
+        setOtpSent(false);
+        setOtpCode('');
+        if (userInfo.name.length >= 2) saveEvAuth({ name: userInfo.name, phone: formatPhone(digits) });
+        if (viewMode === 'events') {
+          setLookupName(userInfo.name);
+          setLookupPhone(formatPhone(digits));
+          handleLookup(userInfo.name, formatPhone(digits), true);
+        }
         showAppToast('연락처 인증이 완료되었어요! ✅');
       } else {
         setOtpError((data && data.message) || '인증번호가 일치하지 않습니다.');
@@ -9810,6 +9815,8 @@ var PhoneRentalApp = () => {
       setKakaoProfile(null);
     }
     localStorage.removeItem('pink_user');
+    saveEvAuth(null);
+    resetBookingOtp();
     setLookupResult(null);
     setLookupName('');
     setLookupPhone('');
@@ -10043,14 +10050,91 @@ var PhoneRentalApp = () => {
     setOtpCooldown(0);
     setOtpError('');
   };
-  var renderBookingOtpForm = () => {
+  // [NEW] 2027-01-02 이벤트는 본인확인(카카오 로그인 또는 카카오톡 인증번호)을 한 사람만 참여
+  // 다른 사람 예약을 조회한 상태면 그 연락처로 다시 확인
+  var eventUser = () => {
+    if (kakaoProfile) return { name: kakaoProfile.name, phone: formatPhone(kakaoProfile.phone) };
+    if (!evAuth) return null;
+    var d = v => String(v || '').replace(/[^0-9]/g, '');
+    if (lookupResult && lookupResult.length > 0 && (d(lookupPhone) !== d(evAuth.phone) || lookupName.trim() !== evAuth.name)) return null;
+    return evAuth;
+  };
+  useEffect(() => { // 예약을 조회한 손님은 이름·연락처를 미리 채움
+    if (viewMode !== 'events' || eventUser() || userInfo.name || userInfo.phone || !lookupResult || !lookupResult.length) return;
+    setUserInfo(prev => ({ ...prev, name: stripSpaces(lookupName), phone: formatPhone(lookupPhone) }));
+  }, [viewMode, lookupResult]);
+  // [NEW] 2027-01-02 본인확인을 한 번이라도 한 연락처(다른 기기 포함)는 인증번호 없이 바로 들어감 — 서버 is_event_verified
+  var checkEventVerified = async (name, phone) => {
+    try {
+      var { data, error } = await sb.rpc('is_event_verified', { p_name: name, p_phone: phone });
+      return !error && data === true;
+    } catch (e) { return false; }
+  };
+  var [evCheck, setEvCheck] = useState(''); // 확인 중인 손님
+  var evLookupKey = viewMode === 'events' && !kakaoUser && !eventUser() && lookupResult && lookupResult.length > 0 ? lookupName.trim() + '|' + lookupPhone : '';
+  useEffect(() => { // 예약을 조회한 손님은 저절로 확인
+    if (!evLookupKey) return;
+    var alive = true, name = lookupName.trim(), phone = formatPhone(lookupPhone);
+    setEvCheck(evLookupKey);
+    checkEventVerified(name, phone).then(ok => {
+      if (!alive) return;
+      if (ok) saveEvAuth({ name, phone });
+      setEvCheck('');
+    });
+    return () => { alive = false; setEvCheck(''); };
+  }, [evLookupKey]);
+  var handleEventVerify = async () => {
+    if (otpSent) return handleSendOtp();
+    var name = userInfo.name, phone = formatPhone(userInfo.phone);
+    setOtpSending(true);
+    setOtpError('');
+    var ok = await checkEventVerified(name, phone);
+    setOtpSending(false);
+    if (!ok) return handleSendOtp();
+    saveEvAuth({ name, phone });
+    setLookupName(name);
+    setLookupPhone(phone);
+    handleLookup(name, phone, true);
+  };
+  var redoEventAuth = () => {
+    saveEvAuth(null);
+    resetBookingOtp();
+    setBookOtpOpen(true);
+  };
+  var renderEventAuth = () => {
+    if (evWait || evCheck || isSearching && !lookupResult) return React.createElement("p", { className: "oh-pt-empty" }, "이벤트를 불러오고 있어요");
+    if (kakaoUser) return React.createElement("div", {
+      className: "oh-kv"
+    }, React.createElement("p", { className: "t" }, "본인확인을 해주세요"), React.createElement("p", { className: "s" }, "처음 한 번만 연락처를 확인하면 이벤트에 참여할 수 있어요"), React.createElement("button", {
+      type: "button",
+      onClick: openKakaoLink,
+      style: Object.assign({}, KAKAO_YELLOW_STYLE, { marginTop: 14 }),
+      className: "oh-kakao-btn"
+    }, React.createElement(KakaoSymbol, { size: 18 }), "연락처 확인하기"));
+    return React.createElement("div", {
+      className: "oh-kv"
+    }, React.createElement("p", { className: "t" }, "본인확인을 해주세요"), React.createElement("p", { className: "s" }, "본인확인을 하면 이벤트에 참여할 수 있어요"), React.createElement("div", {
+      className: "two"
+    }, KAKAO_LOGIN_ENABLED && React.createElement("button", {
+      type: "button",
+      onClick: () => handleKakaoLogin({ returnPage: 'events' }),
+      style: KAKAO_YELLOW_STYLE,
+      className: "oh-kakao-btn"
+    }, React.createElement(KakaoSymbol, { size: 16 }), "카카오 로그인"), React.createElement("button", {
+      type: "button",
+      className: "otp-open" + (bookOtpOpen ? " on" : ""),
+      "aria-expanded": bookOtpOpen,
+      onClick: () => setBookOtpOpen(v => !v)
+    }, "연락처로 확인")), bookOtpOpen && renderBookingOtpForm(true));
+  };
+  var renderBookingOtpForm = ev => {
     var canSend = userInfo.name.length >= 2 && userInfo.phone.replace(/[^0-9]/g, '').length === 11 && !otpSending && otpCooldown <= 0;
     return React.createElement("div", {
       className: "oh-otp"
     }, React.createElement("label", {
       htmlFor: "bk-otp-name",
       style: { marginTop: 0 }
-    }, "예약자 성함"), React.createElement("div", {
+    }, ev ? "이름" : "예약자 성함"), React.createElement("div", {
       className: "ln"
     }, React.createElement("input", {
       id: "bk-otp-name",
@@ -10065,7 +10149,7 @@ var PhoneRentalApp = () => {
       }
     })), React.createElement("label", {
       htmlFor: "bk-otp-phone"
-    }, "예약자 연락처"), React.createElement("div", {
+    }, ev ? "연락처" : "예약자 연락처"), React.createElement("div", {
       className: "ln"
     }, React.createElement("input", {
       id: "bk-otp-phone",
@@ -10083,8 +10167,8 @@ var PhoneRentalApp = () => {
     }), React.createElement("button", {
       type: "button",
       disabled: !canSend,
-      onClick: handleSendOtp
-    }, otpSending ? '발송 중' : otpCooldown > 0 ? `재전송 ${otpCooldown}초` : otpSent ? '재전송' : '번호 전송')), otpSent && React.createElement(React.Fragment, null, React.createElement("label", {
+      onClick: ev ? handleEventVerify : handleSendOtp
+    }, otpSending ? ev ? '확인 중' : '발송 중' : otpCooldown > 0 ? `재전송 ${otpCooldown}초` : otpSent ? '재전송' : '인증 받기')), otpSent && React.createElement(React.Fragment, null, React.createElement("label", {
       htmlFor: "bk-otp-code"
     }, "인증번호"), React.createElement("div", {
       className: "ln"
@@ -10109,7 +10193,7 @@ var PhoneRentalApp = () => {
       role: "alert"
     }, otpError), React.createElement("p", {
       className: "hint"
-    }, otpSent ? "카카오톡으로 받은 인증번호를 3분 안에 입력해주세요. 오지 않으면 연락처를 확인한 뒤 재전송을 눌러주세요." : "입력한 번호의 카카오톡으로 인증번호를 보내드려요."));
+    }, otpSent ? "카카오톡으로 받은 인증번호를 3분 안에 입력해주세요. 오지 않으면 연락처를 확인한 뒤 재전송을 눌러주세요." : ev ? "본인확인을 한 적이 있으면 바로 들어가고, 처음이면 카카오톡으로 인증번호를 보내드려요." : "입력한 번호의 카카오톡으로 인증번호를 보내드려요."));
   };
   var renderKakaoVerifyCard = () => {
     if (!KAKAO_LOGIN_ENABLED) return null;
@@ -18088,8 +18172,12 @@ React.createElement("div", {
     key: viewMode,
     event: viewMode === 'events',
     onSwitch: viewMode === 'events' ? goPoints : goEvents,
-    name: kakaoProfile || lookupResult && lookupResult.length > 0 ? kakaoProfile ? kakaoProfile.name : lookupName : '',
-    phone: lookupPhone || (kakaoProfile ? formatPhone(kakaoProfile.phone) : ''),
+    ...(viewMode === 'events' ? eventUser() || { name: '', phone: '' } : {
+      name: kakaoProfile || lookupResult && lookupResult.length > 0 ? kakaoProfile ? kakaoProfile.name : lookupName : '',
+      phone: lookupPhone || (kakaoProfile ? formatPhone(kakaoProfile.phone) : '')
+    }),
+    auth: viewMode === 'events' && !eventUser() ? renderEventAuth() : null,
+    onReauth: kakaoProfile ? null : redoEventAuth,
     tick: pointTick,
     toast: showAppToast,
     compress: compressImage,
