@@ -858,6 +858,11 @@
 #root .oh-page .flex.bg-gray-100.p-1,#root .oh-page .flex.bg-gray-100.p-1\.5{border:0!important;border-bottom:1px solid #EAEDEF!important}
 #root .oh-page .flex.bg-gray-100.p-1>button,#root .oh-page .flex.bg-gray-100.p-1\.5>button{border:0!important;border-bottom:2px solid transparent!important;color:#828C94!important}
 #root .oh-page .flex.bg-gray-100.p-1>button.bg-white,#root .oh-page .flex.bg-gray-100.p-1\.5>button.bg-white{color:#13A8DE!important;border-bottom-color:#13A8DE!important}
+/* [NEW] 2027-01-03 탭 밑줄 양 끝이 둥글게 말리던 것 수정 + 탭 바로 아래 목록의 겹친 선 제거 */
+#root#root .oh-page .flex.bg-gray-100.p-1,#root#root .oh-page .flex.bg-gray-100.p-1\.5,#root#root .oh-page .flex.bg-gray-100.p-1>button,#root#root .oh-page .flex.bg-gray-100.p-1\.5>button{border-radius:0!important}
+#root .oh-page .flex.bg-gray-100.p-1>button{margin-bottom:-1px}
+.oh-page .flex.bg-gray-100.p-1+.oh-optlist{border-top:0}
+.oh-extph{display:flex;align-items:center;gap:6px;width:fit-content;margin-top:6px;padding:8px 14px 8px 11px;border-radius:8px;background:#E7F6FC;color:#0A8CBC;font-size:14px;font-weight:700;line-height:1.4}
 /* 수량(- 1일 +) → 오늘의집 수량 상자 */
 #root .oh-page .flex.items-center.justify-between.bg-gray-50.p-2{background:#fff!important;border:1px solid #DADDE0!important;border-radius:4px!important;padding:0!important;max-width:180px}
 #root .oh-page .flex.items-center.justify-between.bg-gray-50.p-2 button{width:44px;height:40px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;font-size:18px}
@@ -9193,7 +9198,43 @@ var PhoneRentalApp = () => {
     var o = findPhoneByModel(changeTargetItem ? changeTargetItem.model : '');
     return !!(o && o.needsLens && o.id === form.modelId);
   };
-  var changeLensName = form => { var o = isLensOnlyChange(form) && LENS_OPTIONS.find(x => x.key === form.lens); return o ? o.short : ''; };
+  var changeLensName = form => { var p = allPhones().find(x => x.id === form.modelId), o = p && p.needsLens && LENS_OPTIONS.find(x => x.key === form.lens); return o ? o.short : ''; };
+  // [NEW] 2027-01-03 갤럭시·아이폰 → 비보: 반납일로 실제 사용 일수를 찾음 (주말·공휴일로 반납일이 밀린 예약은 후보가 여러 개라 손님이 직접 선택)
+  var isToVivo = form => { var p = allPhones().find(x => x.id === form.modelId); return !!(p && p.needsLens && !isVivoRes(changeTargetItem)); };
+  var getChangeDayOptions = () => {
+    var item = changeTargetItem, orig = findPhoneByModel(item.model);
+    var s = parseResDate(item.startDate), e = parseResDate(item.endDate);
+    if (!orig || !s || !e) return [];
+    s = new Date(s); s.setHours(0, 0, 0, 0); e = new Date(e); e.setHours(0, 0, 0, 0);
+    var rt = String(item.returnMethod || ''), same = /당일/.test(rt);
+    var method = same ? 'sameday' : !rt || /택배|미선택/.test(rt) ? 'post' : 'office';
+    var list = [];
+    for (var d = 1; d <= 30; d++) {
+      var back = getReturnDate(new Date(s.getFullYear(), s.getMonth(), s.getDate() + d - 1), method);
+      back.setHours(0, 0, 0, 0);
+      if (+back === +e) list.push(d);
+      if (back > e) break;
+    }
+    if (!list.length) return [Math.max(1, Math.round((e - s) / 86400000) + (same ? 1 : 0))];
+    // 낸 금액보다 정가가 낮아지는 일수는 실제 사용 일수일 수 없으므로 제외
+    var extra = (/택배|공연장/.test(item.delivery || '') ? 4000 : 0) + (/방문/.test(rt) ? 4000 : 0) + (same ? 15000 : 0) + (/백업/.test(item.memo || '') ? 10000 : 0) + (item.battery || /보조배터리/.test(item.model || '') ? 9000 : 0) + (/프리미엄/.test(item.insurance || '') ? 5000 : /베이직/.test(item.insurance || '') ? 3000 : 0);
+    var ok = list.filter(d => getModelFee(orig, d) + extra >= (Number(item.totalPrice) || 0));
+    return ok.length ? ok : list.slice(-1);
+  };
+  var getChangeDays = form => { var o = getChangeDayOptions(); return o.length === 1 ? o[0] : o.includes(form.days) ? form.days : null; };
+  var changeDaysText = d => {
+    var s = parseResDate(changeTargetItem.startDate), e = new Date(s.getFullYear(), s.getMonth(), s.getDate() + d - 1);
+    var t = x => `${x.getMonth() + 1}/${x.getDate()}(${'일월화수목금토'[x.getDay()]})`;
+    return d === 1 ? `${t(s)} 하루` : `${t(s)}~${t(e)} ${d}일`;
+  };
+  // 비보 수령·반납 마감 기간 (예약하기와 같은 규칙)
+  var getVivoChangeClosed = days => {
+    var s = new Date(parseResDate(changeTargetItem.startDate)); s.setHours(0, 0, 0, 0);
+    if (/택배|퀵|사무실/.test(changeTargetItem.delivery || '') && VIVO_PICKUP_CLOSED_RANGES.some(r => s >= r[0] && s <= r[1])) return `비보는 이 날짜에 ${changeTargetItem.delivery}이 마감됐어요. 카카오톡으로 문의해주세요.`;
+    var back = days && new Date(s.getFullYear(), s.getMonth(), s.getDate() + days);
+    if (back && /택배|공연장/.test(changeTargetItem.returnMethod || '') && VIVO_RETURN_CLOSED_RANGES.some(r => back >= r[0] && back <= r[1])) return `비보는 이 날짜에 ${changeTargetItem.returnMethod}이 마감됐어요. 카카오톡으로 문의해주세요.`;
+    return null;
+  };
   // [NEW] 예약변경(대여모델만): 유효성 검증
   var getChangeBlockReason = form => {
     var phone = allPhones().find(p => p.id === form.modelId);
@@ -9204,6 +9245,13 @@ var PhoneRentalApp = () => {
     }
     if (changeTargetItem && isChangeModelBlocked(phone.name, changeTargetItem.startDate, changeTargetItem.endDate)) {
       return MODEL_DISABLED[phone.name] ? `${phone.name}은(는) 현재 품절이에요.` : `기존 대여 기간에 ${phone.name}이(가) 예약 마감된 날짜가 있어요.`;
+    }
+    if (isToVivo(form)) { // [NEW] 2027-01-03
+      var vd = getChangeDays(form), closed = getVivoChangeClosed(vd);
+      if (closed) return closed;
+      if (!changeLensName(form)) return '렌즈를 선택해주세요.';
+      if (isLensChangeBlocked(form.lens)) return `기존 대여 기간에 ${changeLensName(form)} 렌즈가 마감된 날짜가 있어요.`;
+      if (!vd) return '실제 사용하는 기간을 선택해주세요.';
     }
     var origPhone = findPhoneByModel(changeTargetItem ? changeTargetItem.model : '');
     if (origPhone && origPhone.id === form.modelId) {
@@ -9224,6 +9272,12 @@ var PhoneRentalApp = () => {
     if (isLensOnlyChange(form)) { // [NEW] 2027-01-03 렌즈만 변경
       if (!changeLensName(form)) return null;
       return { total: Math.max(0, oldPrice + getLensChangeDiff(getOrigLensKey(changeTargetItem), form.lens)), phone: phone, origPhone: origPhone };
+    }
+    if (isToVivo(form)) { // [NEW] 2027-01-03 갤럭시·아이폰 → 비보: 비보 요금 + 렌즈 + 파손 보장 차액
+      var vDays = getChangeDays(form), vLens = LENS_OPTIONS.find(o => o.key === form.lens);
+      if (!vDays || !vLens) return null;
+      var insDiff = /프리미엄/.test(changeTargetItem.insurance || '') ? 10000 : /베이직/.test(changeTargetItem.insurance || '') ? 7000 : 0;
+      return { total: Math.max(0, oldPrice - getModelFee(origPhone, vDays) + getModelFee(phone, vDays) + vLens.price + insDiff), days: vDays, insDiff: insDiff, phone: phone, origPhone: origPhone };
     }
     var origLensFee = origPhone.needsLens ? lensFeeAt(getOrigLensKey(changeTargetItem), changeTargetItem) : 0; // [NEW] 2027-01-03 비보 → 다른 기종은 렌즈 요금도 뺌
     // 기존 예약의 대여 일수 추정: 기존 결제금액에서 기종 요금 부분을 역산
@@ -9289,10 +9343,11 @@ var PhoneRentalApp = () => {
     var origModel = String(target.model || '');
     var suffix = origModel.includes('+') ? origModel.slice(origModel.indexOf('+')) : '';
     var newLens = changeLensName(changeForm); // [NEW] 2027-01-03 렌즈만 바꾸면 기종(기기번호 포함)은 그대로
-    var newShortModel = newLens ? origModel : toShortModel(calc.phone.name) + suffix;
+    var lensOnly = isLensOnlyChange(changeForm);
+    var newShortModel = lensOnly ? origModel : toShortModel(calc.phone.name) + suffix;
     var newLensMemo = newLens ? '렌즈 ' + LENS_OPTIONS.find(o => o.key === changeForm.lens).label.replace(' 렌즈', '') : '';
     var oldLens = getResLens(target) || (isVivoRes(target) ? '200mm' : '');
-    var changeText = newLens ? `${origModel}(${oldLens}) → ${newShortModel}(${newLens})` : `${origModel} → ${newShortModel}`;
+    var changeText = lensOnly ? `${origModel}(${oldLens}) → ${newShortModel}(${newLens})` : `${origModel} → ${newShortModel}${newLens ? `(${newLens})` : ''}`;
     // 날짜는 기존 예약 그대로 유지하고, 기종만 변경 (수령/반납 방법은 이 신청 건과 무관하므로 '-'로 표시)
     var orderData = {
       category: '변경신청',
@@ -9308,9 +9363,10 @@ var PhoneRentalApp = () => {
       totalPrice: calc.total,
       // [NEW] 차액 환불이 필요할 수 있어 원예약의 환불계좌를 그대로 가져와 신청건에도 기록
       account: target.account || '',
-      scheduleName: `${target.name || ''}님 ${newLens ? '렌즈변경' : '기종변경'}\n${changeText}\n변경후 금액: ${calc.total.toLocaleString()}원 (${diff > 0 ? '추가 +' + diff.toLocaleString() : diff < 0 ? '차감 ' + diff.toLocaleString() : '차액없음'})` + (diff < 0 && target.account ? `\n환불계좌: ${target.account}` : ''),
+      scheduleName: `${target.name || ''}님 ${lensOnly ? '렌즈변경' : '기종변경'}\n${changeText}\n변경후 금액: ${calc.total.toLocaleString()}원 (${diff > 0 ? '추가 +' + diff.toLocaleString() : diff < 0 ? '차감 ' + diff.toLocaleString() : '차액없음'})` + (diff < 0 && target.account ? `\n환불계좌: ${target.account}` : ''),
       origin_ref: buildOriginRef(target)
     };
+    if (calc.insDiff !== undefined) orderData.scheduleName += `\n사용 기간: ${changeDaysText(calc.days)}` + (calc.insDiff ? ` / 파손 보장 차액 ${calc.insDiff.toLocaleString()}원 포함` : '');
     if (newLensMemo) orderData.memo = newLensMemo; // 확정하면 서버(apply_service_on_confirm)가 원예약 렌즈를 이 값으로 바꿈
     try {
       var {
@@ -9342,7 +9398,7 @@ var PhoneRentalApp = () => {
         type: '변경',
         name: target.name || '',
         amount: diff > 0 ? diff : 0,
-        changeNote: (newLens ? `${oldLens} 렌즈 → ${newLens} 렌즈` : (target.model || '') + ' → ' + calc.phone.name) + (diff > 0 ? ' (추가 ' + diff.toLocaleString() + '원)' : diff < 0 ? ' (차액 환불 ' + Math.abs(diff).toLocaleString() + '원)' : ' (차액 없음)')
+        changeNote: (lensOnly ? `${oldLens} 렌즈 → ${newLens} 렌즈` : (target.model || '') + ' → ' + calc.phone.name + (newLens ? ` ${newLens} 렌즈` : '')) + (diff > 0 ? ' (추가 ' + diff.toLocaleString() + '원)' : diff < 0 ? ' (차액 환불 ' + Math.abs(diff).toLocaleString() + '원)' : ' (차액 없음)')
       });
       setViewMode('success');
     } catch (e) {
@@ -14410,18 +14466,11 @@ React.createElement("div", {
       className: "space-y-4 mt-6"
     }, React.createElement("div", null, React.createElement("label", {
       className: "text-xs font-bold text-gray-500 ml-1"
-    }, "기종 (자동 감지)"), React.createElement("div", {
-      className: "flex bg-gray-100 p-1 rounded-xl mt-1"
-    }, React.createElement("button", {
-      onClick: () => setExtModel('galaxy'),
-      className: `flex-1 py-2 rounded-lg text-sm font-bold transition-all ${extModel === 'galaxy' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
-    }, "갤럭시"), React.createElement("button", {
-      onClick: () => setExtModel('iphone'),
-      className: `flex-1 py-2 rounded-lg text-sm font-bold transition-all ${extModel === 'iphone' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
-    }, "아이폰"), React.createElement("button", {
-      onClick: () => setExtModel('vivo'),
-      className: `flex-1 py-2 rounded-lg text-sm font-bold transition-all ${extModel === 'vivo' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
-    }, "vivo"))), React.createElement("div", null, React.createElement("label", {
+    }, "기종"), React.createElement("p", { // [CHANGED] 2027-01-03 예약한 기종 하나만 표시 (고르는 탭이 아니라 안내)
+      className: "oh-extph"
+    }, React.createElement(Icons.Smartphone, {
+      size: 16
+    }), extModel === 'galaxy' ? '갤럭시' : extModel === 'iphone' ? '아이폰' : '비보')), React.createElement("div", null, React.createElement("label", {
       className: "text-xs font-bold text-gray-500 ml-1"
     }, "연장 기간"), React.createElement("div", {
       className: "flex items-center justify-between bg-gray-50 rounded-xl p-2 mt-1 border border-gray-100"
@@ -16609,6 +16658,8 @@ React.createElement("div", {
     var blockReason = getChangeBlockReason(changeForm);
     var lensOnly = isLensOnlyChange(changeForm); // [NEW] 2027-01-03 비보 렌즈만 변경
     var origLensKey = getOrigLensKey(changeTargetItem);
+    var toVivo = isToVivo(changeForm);
+    var dayOptions = toVivo ? getChangeDayOptions() : [];
     var isChangedModel = !!changeForm.modelId && (!origPhone || changeForm.modelId !== origPhone.id) || lensOnly && changeForm.lens !== origLensKey;
     return React.createElement("div", {
       className: "animate-slide-in space-y-6"
@@ -16659,13 +16710,13 @@ React.createElement("div", {
     }, "Galaxy"), React.createElement("button", {
       onClick: () => setChgTab('iphone'),
       className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${chgTab === 'iphone' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
-    }, "iPhone"), origLensKey && React.createElement("button", {
+    }, "iPhone"), React.createElement("button", {
       onClick: () => setChgTab('vivo'),
       className: `flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${chgTab === 'vivo' ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-400'}`
     }, "vivo")), React.createElement("div", {
       className: "oh-optlist"
     }, (phones[chgTab] || []).map(p => {
-      var mBlocked = !(p.needsLens && origLensKey) && isChangeModelBlocked(p.name, changeTargetItem.startDate, changeTargetItem.endDate);
+      var mBlocked = !(p.needsLens && origLensKey) && (isChangeModelBlocked(p.name, changeTargetItem.startDate, changeTargetItem.endDate) || p.needsLens && LENS_OPTIONS.every(o => isLensChangeBlocked(o.key)));
       var isSel = changeForm.modelId === p.id;
       var isOrig = origPhone && origPhone.id === p.id;
       var spec = PHONE_SPECS[p.id] || {};
@@ -16679,7 +16730,7 @@ React.createElement("div", {
           }
           setChangeForm({
             modelId: p.id,
-            lens: p.needsLens ? changeForm.lens || origLensKey : null
+            lens: p.needsLens ? changeForm.lens || origLensKey || LENS_OPTIONS.find(o => !isLensChangeBlocked(o.key)).key : null
           });
         },
         className: `oh-opt${isSel ? ' sel' : ''}${mBlocked ? ' blk' : ''}`
@@ -16699,28 +16750,28 @@ React.createElement("div", {
       }, p.name), React.createElement("p", {
         className: "rt",
         style: isOrig ? { color: '#0A8CBC', fontWeight: 700 } : undefined
-      }, mBlocked ? MODEL_DISABLED[p.name] ? '품절' : '기간 내 마감' : isOrig ? '현재 기종' : `${p.basePrice.toLocaleString()}원~`)), React.createElement("span", {
+      }, mBlocked ? MODEL_DISABLED[p.name] ? '품절' : '기간 내 마감' : isOrig ? '현재 기종' : p.needsLens ? `렌즈 포함 ${(p.basePrice + LENS_OPTIONS[0].price).toLocaleString()}원~` : `${p.basePrice.toLocaleString()}원~`)), React.createElement("span", {
         className: `oh-radio${isSel ? ' on' : ''}`
       }));
-    })), chgTab === 'vivo' && lensOnly && React.createElement("div", { // [NEW] 2027-01-03 비보 렌즈 변경
+    })), chgTab === 'vivo' && (lensOnly || toVivo) && React.createElement("div", { // [NEW] 2027-01-03 비보 렌즈 변경
       className: "mt-5"
     }, React.createElement("h3", {
       className: "font-bold text-gray-800 flex items-center gap-2 mb-3"
     }, React.createElement(Icons.Camera || Icons.Smartphone, {
       size: 18,
       className: "text-blue-400"
-    }), " 변경할 렌즈"), React.createElement("div", {
+    }), lensOnly ? " 변경할 렌즈" : " 렌즈 옵션"), React.createElement("div", {
       className: "oh-lz"
     }, LENS_OPTIONS.map(o => {
       var isNow = o.key === origLensKey;
       var off = !isNow && isLensChangeBlocked(o.key);
       var on = changeForm.lens === o.key;
-      var d = isNow ? 0 : getLensChangeDiff(origLensKey, o.key);
+      var d = isNow ? 0 : toVivo ? o.price : getLensChangeDiff(origLensKey, o.key);
       return React.createElement("button", {
         key: o.key,
         type: "button",
         disabled: off,
-        onClick: () => setChangeForm({ modelId: changeForm.modelId, lens: o.key }),
+        onClick: () => setChangeForm({ ...changeForm, lens: o.key }),
         className: "oh-lz-c" + (on ? " on" : "") + (off ? " off" : ""),
         "aria-pressed": on
       }, React.createElement("span", {
@@ -16735,7 +16786,21 @@ React.createElement("div", {
       }))), React.createElement("b", null, o.short), React.createElement("span", {
         className: "pr" + (isNow ? " free" : "")
       }, isNow ? "현재 렌즈" : off ? "마감" : (d < 0 ? "-" : "+") + Math.abs(d).toLocaleString() + "원"));
-    })))),
+    })), toVivo && dayOptions.length > 1 && React.createElement("div", { // 반납일이 주말·공휴일로 밀려 실제 사용 일수를 알 수 없을 때만
+      className: "oh-fv mt-5"
+    }, React.createElement("p", {
+      className: "oh-h",
+      id: "chg-days-title"
+    }, "실제 사용하는 기간"), React.createElement("div", {
+      className: "g",
+      role: "group",
+      "aria-labelledby": "chg-days-title"
+    }, dayOptions.map(d => React.createElement("button", {
+      key: d,
+      type: "button",
+      "aria-pressed": changeForm.days === d,
+      onClick: () => setChangeForm({ ...changeForm, days: d })
+    }, React.createElement("i", { "aria-hidden": true }), changeDaysText(d))))))),
     // 예상 금액
     calc ? React.createElement("div", {
       className: "bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-2"
@@ -16751,7 +16816,9 @@ React.createElement("div", {
       className: "text-gray-500"
     }, "변경 후 예상 금액"), React.createElement("span", {
       className: "font-bold text-gray-400"
-    }, calc.total.toLocaleString(), "원")), React.createElement("div", {
+    }, calc.total.toLocaleString(), "원")), calc.insDiff ? React.createElement("p", {
+      className: "text-[11px] text-gray-400"
+    }, `비보 파손 보장 요금 차액 ${calc.insDiff.toLocaleString()}원이 포함됐어요`) : null, React.createElement("div", {
       className: `flex justify-between items-center rounded-xl px-3 py-2.5 mt-1 ${diff > 0 ? 'bg-red-50 border border-red-100' : diff < 0 ? 'bg-blue-50 border border-blue-100' : 'bg-white border border-gray-200'}`
     }, React.createElement("span", {
       className: `text-sm font-bold ${diff > 0 ? 'text-red-500' : diff < 0 ? 'text-blue-600' : 'text-gray-400'}`
@@ -16763,7 +16830,7 @@ React.createElement("div", {
       className: "bg-gray-50 rounded-2xl p-4 border border-gray-100 text-center"
     }, React.createElement("p", {
       className: "text-xs text-gray-400"
-    }, "변경할 기종을 선택하면 예상 금액이 표시돼요.")), blockReason && isChangedModel && React.createElement("div", {
+    }, toVivo ? "실제 사용하는 기간을 선택하면 예상 금액이 표시돼요." : "변경할 기종을 선택하면 예상 금액이 표시돼요.")), blockReason && isChangedModel && blockReason !== '실제 사용하는 기간을 선택해주세요.' && React.createElement("div", {
       className: "bg-red-50 border border-red-100 rounded-2xl p-3.5"
     }, React.createElement("p", {
       className: "text-xs font-bold text-red-500 leading-relaxed break-keep"
@@ -21074,7 +21141,7 @@ React.createElement("div", {
     compareRow = {
       label: '대여모델',
       before: (originInfo && originInfo.model) || '-',
-      after: (requestPopup.model || '').replace(' (변경신청)', '')
+      after: (requestPopup.model || '').replace(' (변경신청)', '') + (getResLens(requestPopup) ? ` (${getResLens(requestPopup)})` : '')
     };
   }
   var iconCircle = React.createElement("div", {
