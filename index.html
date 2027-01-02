@@ -1446,6 +1446,25 @@
 .oh-rp-x{display:grid;place-items:center;width:44px;height:44px;margin:-8px -12px -8px auto;color:#828C94}
 .oh-rp-sub{margin-top:2px;font-size:13px;line-height:1.45;color:#5A646B;word-break:keep-all}
 .oh-rp-back{display:flex;align-items:center;gap:2px;min-height:44px;margin:-10px 0 2px;font-size:13px;font-weight:700;color:#5A646B}
+.oh-cn{margin-top:14px}
+.oh-cn li{display:flex;gap:12px;padding:14px;border-radius:12px;background:#F7F9FA;word-break:keep-all}
+.oh-cn li+li{margin-top:8px}
+.oh-cn li.key{background:#E7F6FC}
+.oh-cn .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#E7F6FC}
+.oh-cn .key .ic{background:#fff}
+.oh-cn svg{width:22px;height:22px;fill:none;stroke:#13A8DE;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.oh-cn b{display:block;font-size:15px;font-weight:700;line-height:1.4;color:#2F3438}
+.oh-cn small{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:#5A646B}
+.oh-cn mark{background:none;color:#0A8CBC}
+.oh-cn em{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:5px;background:#E8508A;color:#fff;font-size:11px;font-style:normal;font-weight:800;line-height:1.6;vertical-align:1px}
+.oh-cn .st{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;font-weight:700;white-space:nowrap}
+.oh-cn .st span{padding:5px 9px;border-radius:14px;background:#fff;color:#5A646B}
+.oh-cn .st .on{background:#13A8DE;color:#fff}
+.oh-cn .st u{flex:1;max-width:20px;height:2px;background:#A9DDF1}
+.oh-cn-q{margin:20px 0 12px;text-align:center;font-size:15px;font-weight:700;color:#2F3438}
+.oh-cn-bt{display:flex;gap:8px}
+.oh-cn-bt button{flex:1;min-height:50px;border-radius:8px;background:#F1F3F5;color:#5A646B;font-size:15px;font-weight:700}
+.oh-cn-bt .ok{flex:2;background:#13A8DE;color:#fff}
 .oh-rp-gh{margin:24px 0 4px;font-size:15px;font-weight:700;color:#2F3438}
 .oh-rp-gd{margin-bottom:12px;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
 .oh-rp-gd b{color:#0A8CBC;font-weight:800}
@@ -3752,6 +3771,7 @@ var OH_FOLLOW_BAR = { checking: ['#13A8DE', '#CDEFFB'], ok: ['#2EAA78', '#D5F0E5
 var REFERRAL_DISCOUNT = 3000;
 var REFERRAL_OWNER = { rent: 1000, done: 2000 };
 var POINT_STEP = 1000; // 예약할 때 포인트를 쓰는 단위
+var CARD_POINT_MAX = 5000; // [NEW] 2027-01-02 카드결제(네이버)일 때 한 번에 쓸 수 있는 포인트
 var fetchMyReferral = async (name, phone) => {
   try {
     var { data, error } = await sb.rpc('get_my_referral', { p_name: name, p_phone: phone });
@@ -4261,6 +4281,43 @@ var OhReviewPic = ({ g }) => {
     sns && h("g", null, h("circle", { cx: 298, cy: 33, r: 11, fill: "#FFE08A", stroke: "#F2B200", strokeWidth: 1.5 }), t(298, 38, 13, '#8A5A00', '+', 800)),
     h("circle", { cx: 269, cy: 62, r: 29, fill: "#F2B200" }), h("circle", { cx: 269, cy: 60, r: 27, fill: "#FFCF33" }), h("circle", { cx: 269, cy: 60, r: 20, fill: "none", stroke: "#F2B200", strokeWidth: 2 }), t(269, 69, 24, '#8A5A00', 'P', 800),
     t(269, 116, 19, '#0A7FAB', ptNum(POINTS[g]), 800), sns && t(269, 134, 12, '#5A646B', '+ 추가 포인트'));
+};
+// [NEW] 2027-01-02 카드결제 선택 전 안내창: 네이버 결제 · 먼저 구매확정 · 포인트 한도에 동의해야 카드결제로 바뀜
+var CARD_NOTICE = [
+  ['<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>', '네이버(N\u00A0pay)에서 결제해요', '신용카드·체크카드 등 다양한 결제 수단을 쓸 수 있도록 네이버와 연동돼 있어요'],
+  ['<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.7L16 9.5"/>', '결제 후 구매확정을 먼저 해주세요', '대여 상품 특성상 구매확정까지 해주셔야 예약이 확정돼요', true],
+  ['<circle cx="12" cy="12" r="9"/><path d="M10 16.5v-9h2.6a2.7 2.7 0 0 1 0 5.4H10"/>', `포인트는 [최대 ${ptNum(CARD_POINT_MAX)}]까지 쓸 수 있어요`, '카드결제를 선택했을 때만 적용돼요']
+];
+var cnMark = t => t.split(/[[\]]/).map((v, i) => i % 2 ? React.createElement("mark", { key: i }, v) : v); // [ ] 안은 하늘색 글자
+var OhCardNotice = ({ onClose, onAgree }) => {
+  var box = useOhSheet(onClose);
+  return ReactDOM.createPortal(React.createElement("div", {
+    className: "oh-rp-dim",
+    style: { zIndex: 100 },
+    onClick: e => { if (e.target === e.currentTarget) onClose(); }
+  }, React.createElement("div", {
+    ref: box,
+    className: "oh-rp-sheet",
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-labelledby": "card-notice-title",
+    tabIndex: -1
+  }, React.createElement("div", { className: "oh-rp-hd" }, React.createElement("span", { id: "card-notice-title" }, "카드 결제 선택 전 반드시 확인해 주세요!"), React.createElement("button", {
+    type: "button",
+    className: "oh-rp-x",
+    "aria-label": "닫기",
+    onClick: onClose
+  }, React.createElement(Icons.X, { size: 20 }))), React.createElement("ul", { className: "oh-cn" }, CARD_NOTICE.map(([icon, t, d, key]) => React.createElement("li", {
+    key: t,
+    className: key ? 'key' : ''
+  }, React.createElement("span", { className: "ic", "aria-hidden": true }, React.createElement("svg", { viewBox: "0 0 24 24", dangerouslySetInnerHTML: { __html: icon } })), React.createElement("span", null, React.createElement("b", null, cnMark(t), key && React.createElement("em", null, "필수")), React.createElement("small", null, d), key && React.createElement("span", { className: "st" }, React.createElement("span", null, "결제"), React.createElement("u", { "aria-hidden": true }), React.createElement("span", { className: "on" }, "구매확정"), React.createElement("u", { "aria-hidden": true }), React.createElement("span", null, "예약 확정")))))), React.createElement("p", { className: "oh-cn-q" }, "위 내용에 동의하시나요?"), React.createElement("div", { className: "oh-cn-bt" }, React.createElement("button", {
+    type: "button",
+    onClick: onClose
+  }, "취소"), React.createElement("button", {
+    type: "button",
+    className: "ok",
+    onClick: onAgree
+  }, "동의하고 카드결제")))), document.body);
 };
 var OhReviewInfo = ({ onClose }) => {
   var box = useOhSheet(onClose);
@@ -5472,7 +5529,7 @@ var PhoneRentalApp = () => {
   }, [viewMode, step, userInfo.name, userInfo.phone]);
   // 포인트는 1,000P 단위로 원하는 만큼 (결제 금액·잔액까지)
   var getPointUse = base => {
-    var max = refCredit.phone === userInfo.phone ? Math.max(0, Math.floor(Math.min(refCredit.balance, base) / POINT_STEP) * POINT_STEP) : 0;
+    var max = refCredit.phone === userInfo.phone ? Math.max(0, Math.floor(Math.min(refCredit.balance, base, paymentMethod === 'store' ? CARD_POINT_MAX : Infinity) / POINT_STEP) * POINT_STEP) : 0;
     return { credit: Math.min(refCredit.use, max), max };
   };
   var renderReferralSection = () => {
@@ -5491,7 +5548,7 @@ var PhoneRentalApp = () => {
       type: "button",
       className: spend ? 'rm' : '',
       onClick: () => setSpend(spend ? 0 : max)
-    }, spend ? "사용 취소" : "모두 사용")), max > 0 && React.createElement("div", {
+    }, spend ? "사용 취소" : max < Math.floor(balance / POINT_STEP) * POINT_STEP ? "최대 사용" : "모두 사용")), max > 0 && React.createElement("div", {
       className: "oh-bp-use",
       role: "group",
       "aria-label": "사용할 포인트"
@@ -5505,7 +5562,9 @@ var PhoneRentalApp = () => {
       "aria-label": "1,000P 늘리기",
       disabled: spend >= max,
       onClick: () => setSpend(Math.min(max, spend + POINT_STEP))
-    }, "+")), loaded && balance < POINT_STEP && React.createElement("p", {
+    }, "+")), paymentMethod === 'store' && balance >= POINT_STEP && React.createElement("p", {
+      className: "oh-ref-msg"
+    }, `카드결제는 최대 ${ptNum(CARD_POINT_MAX)}까지 사용할 수 있어요`), loaded && balance < POINT_STEP && React.createElement("p", {
       className: "oh-ref-msg"
     }, balance > 0 ? "포인트는 1,000P부터 사용할 수 있어요" : "아직 사용할 수 있는 포인트가 없어요"));
   };
@@ -5525,6 +5584,7 @@ var PhoneRentalApp = () => {
   var [quickFeeError, setQuickFeeError] = useState('');
   // [NEW] 수령/반납 방법 선택 시 뜨는 확인 팝업
   var [deliveryConfirmPopup, setDeliveryConfirmPopup] = useState(null);
+  var [cardNoticeOpen, setCardNoticeOpen] = useState(false); // [NEW] 2027-01-02 카드결제 동의 안내창
   var [vivoPkgNotice, setVivoPkgNotice] = useState(null); // [NEW] 2026-12-10 겨울 패키지 전환 안내 팝업 { pkg, sub, onOk }
   var [returnConfirmPopup, setReturnConfirmPopup] = useState(null);
   var [agreements, setAgreements] = useState({
@@ -10134,6 +10194,20 @@ var PhoneRentalApp = () => {
     setLookupPhone(phone);
     handleLookup(name, phone, true);
   };
+  // [NEW] 2027-01-02 예약도 한 번 인증했던 손님(이름·연락처 일치)은 인증번호 없이 통과, 처음이면 인증번호 발송
+  var handleBookingVerify = async () => {
+    if (otpSent) return handleSendOtp();
+    var name = userInfo.name, phone = formatPhone(userInfo.phone);
+    setOtpSending(true);
+    setOtpError('');
+    var ok = await checkEventVerified(name, phone);
+    setOtpSending(false);
+    if (!ok) return handleSendOtp();
+    setUserInfo(prev => ({ ...prev, name, phone }));
+    setIsPhoneVerified(true);
+    saveEvAuth({ name, phone });
+    showAppToast('인증했던 연락처라 바로 확인됐어요! ✅');
+  };
   var redoEventAuth = () => {
     saveEvAuth(null);
     resetBookingOtp();
@@ -10205,8 +10279,8 @@ var PhoneRentalApp = () => {
     }), React.createElement("button", {
       type: "button",
       disabled: !canSend,
-      onClick: ev ? handleEventVerify : handleSendOtp
-    }, otpSending ? ev ? '확인 중' : '발송 중' : otpCooldown > 0 ? `재전송 ${otpCooldown}초` : otpSent ? '재전송' : '인증 받기')), otpSent && React.createElement(React.Fragment, null, React.createElement("label", {
+      onClick: ev ? handleEventVerify : handleBookingVerify
+    }, otpSending ? '확인 중' : otpCooldown > 0 ? `재전송 ${otpCooldown}초` : otpSent ? '재전송' : '인증 받기')), otpSent && React.createElement(React.Fragment, null, React.createElement("label", {
       htmlFor: "bk-otp-code"
     }, "인증번호"), React.createElement("div", {
       className: "ln"
@@ -10231,7 +10305,7 @@ var PhoneRentalApp = () => {
       role: "alert"
     }, otpError), React.createElement("p", {
       className: "hint"
-    }, otpSent ? "카카오톡으로 받은 인증번호를 3분 안에 입력해주세요. 오지 않으면 연락처를 확인한 뒤 재전송을 눌러주세요." : ev ? "본인확인을 한 적이 있으면 바로 들어가고, 처음이면 카카오톡으로 인증번호를 보내드려요." : "입력한 번호의 카카오톡으로 인증번호를 보내드려요."));
+    }, otpSent ? "카카오톡으로 받은 인증번호를 3분 안에 입력해주세요. 오지 않으면 연락처를 확인한 뒤 재전송을 눌러주세요." : ev ? "본인확인을 한 적이 있으면 바로 들어가고, 처음이면 카카오톡으로 인증번호를 보내드려요." : "인증한 적이 있으면 바로 확인되고, 처음이면 카카오톡으로 인증번호를 보내드려요."));
   };
   var renderKakaoVerifyCard = () => {
     if (!KAKAO_LOGIN_ENABLED) return null;
@@ -10317,7 +10391,7 @@ var PhoneRentalApp = () => {
       className: "otp-open" + (bookOtpOpen ? " on" : ""),
       "aria-expanded": bookOtpOpen,
       onClick: () => setBookOtpOpen(v => !v)
-    }, "인증번호 받기")), bookOtpOpen && renderBookingOtpForm(), React.createElement("button", {
+    }, "연락처로 확인")), bookOtpOpen && renderBookingOtpForm(), React.createElement("button", {
       type: "button",
       onClick: () => setShowWhyVerify(true),
       className: "why"
@@ -19129,7 +19203,7 @@ React.createElement("div", {
   }, "1,000원 즉시할인!")), React.createElement("div", {
     onClick: () => {
       if (isPackage) return; // [NEW] 콘서트 패키지는 계좌이체 고정
-      setPaymentMethod('store');
+      if (paymentMethod !== 'store') setCardNoticeOpen(true); // [CHANGED] 2027-01-02 구매확정 안내에 동의해야 카드결제 선택
     },
     className: `relative p-3 rounded-xl border-2 flex flex-col items-center justify-center text-center transition-all ${isPackage ? 'opacity-40 cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400' : paymentError ? 'cursor-pointer animate-shake border-red-400 bg-red-50 text-red-600' : paymentMethod === 'store' ? 'cursor-pointer border-green-500 bg-green-50 text-green-600' : 'cursor-pointer border-gray-200 bg-white text-gray-500'}`
   }, React.createElement("div", {
@@ -19398,7 +19472,10 @@ React.createElement("div", {
       handleNavChange('qna');
     },
     className: "flex-1 py-3 rounded-xl bg-blue-500 text-white font-bold hover:bg-blue-600 transition-colors text-sm"
-  }, "이동할게요")))), vivoPkgNotice && React.createElement("div", { // [NEW] 2026-12-10 겨울 패키지 전환 안내 팝업
+  }, "이동할게요")))), cardNoticeOpen && React.createElement(OhCardNotice, { // [CHANGED] 2027-01-02 홈페이지 공통 안내창 스타일
+    onClose: () => setCardNoticeOpen(false),
+    onAgree: () => { setPaymentMethod('store'); setCardNoticeOpen(false); }
+  }), vivoPkgNotice && React.createElement("div", { // [NEW] 2026-12-10 겨울 패키지 전환 안내 팝업
     className: "fixed inset-0 z-[110] bg-black/50 flex items-center justify-center p-4 animate-fade-in"
   }, React.createElement("div", {
     className: "bg-white rounded-3xl p-6 w-full max-w-xs shadow-2xl text-center"
