@@ -1372,10 +1372,6 @@
 .oh-pt-form{margin-top:12px;font-size:13px;line-height:1.5;color:#5A646B;word-break:keep-all}
 .oh-pt-form a{display:inline-block;margin-top:6px}
 .oh-pt-form input[type=url]{width:100%;height:46px;margin-top:10px;padding:0 14px;border:1.5px solid #DADDE0;border-radius:8px;font-size:16px;color:#2F3438}
-.oh-pt-file{display:flex;align-items:center;justify-content:center;min-height:72px;margin-top:10px;border:1.5px dashed #C2C8CC;border-radius:8px;font-size:14px;font-weight:700;color:#0A8CBC;cursor:pointer;overflow:hidden}
-.oh-pt-file img{max-height:220px}
-.oh-pt-file input{position:absolute;width:1px;height:1px;opacity:0}
-.oh-pt-file:focus-within{border-color:#13A8DE}
 .oh-pt-btn{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:8px;background:#13A8DE;color:#fff;font-size:15px;font-weight:700}
 .oh-pt-btn.x{background:#0F1419}
 .oh-pt-btn.kko{background:#FEE500;color:#191600}
@@ -1502,6 +1498,23 @@
 .oh-rx-s{display:flex;gap:8px;margin:12px 0 8px;font-size:13px;line-height:1.5;word-break:keep-all}
 .oh-rx-s:first-of-type{margin-top:0}
 .oh-rx-s small{display:block;font-size:12px;color:#5A646B}
+.oh-pt-form textarea{display:block;width:100%;margin-top:10px;padding:12px 14px;border:1.5px solid #DADDE0;border-radius:8px;font-size:16px;line-height:1.5;color:#2F3438;resize:none}
+.oh-rx-w{padding:14px 12px;border:1px solid #DADDE0;border-radius:8px;background:#fff;font-size:13px;line-height:1.5;text-align:center;color:#2F3438}
+.oh-rx-w.l{text-align:left}
+.oh-rx-w .t{display:block;font-size:14px}
+.oh-rx-w .tab{display:flex;justify-content:space-between;margin-top:8px;color:#5A646B}
+.oh-rx-w .tab span{padding:3px 8px;border:2px solid transparent;border-radius:8px;white-space:nowrap}
+.oh-rx-w .tab .on{border-color:#E5484D;font-weight:700;color:#2F3438}
+.oh-rx-w .star{display:block;width:190px;max-width:100%;margin:8px auto 0;padding:4px 8px;border:2px solid #E5484D;border-radius:8px;fill:#fff;stroke:#B4BBC0;stroke-width:1.5;stroke-linejoin:round}
+.oh-rx-w .oh-rx-p{margin:0 0 10px}
+.oh-rx-w .ok{display:block;margin-top:10px;padding:8px;border-radius:8px;background:#E7F0FF;font-weight:700;text-align:center;color:#1F5FE0}
+.oh-rx-k{position:relative;display:flex;gap:8px;padding:12px;border:1px solid #DADDE0;border-radius:8px;background:#fff;font-size:12px;line-height:1.5;color:#5A646B}
+.oh-rx-k>i{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#E4E7EA}
+.oh-rx-k>div{flex:1;min-width:0;padding-right:84px}
+.oh-rx-k b,.oh-rx-k em{display:block;color:#2F3438}
+.oh-rx-k em{font-style:normal;color:#E5484D}
+.oh-rx-k>svg{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:3px;border:2px solid #E5484D;border-radius:8px;fill:#2F3438}
+.oh-rx-k>span{position:absolute;top:8px;right:42px;padding:3px 9px;border:2px solid #E5484D;border-radius:8px;background:#fff;font-weight:700;color:#2F3438}
 .oh-rx-bar{display:flex;justify-content:space-between;padding:10px 8px;border:1px solid #DADDE0;border-radius:8px;background:#fff}
 .oh-rx-bar span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;padding:6px 2px;border:2px solid transparent;border-radius:8px;font-size:11px;line-height:1.2;color:#5A646B;white-space:nowrap}
 .oh-rx-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -3886,7 +3899,7 @@ var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => 
 };
 // 리뷰 인증 (카카오맵·X·블로그)
 var PT_CHANNELS = {
-  kakao: { group: 'simple', label: '카카오맵', guide: "카카오맵에서 '세린캠'을 검색해 사진과 별점 리뷰를 남겨주세요. 리뷰 화면을 캡처해 두면 포인트를 받을 수 있어요.", claim: '카카오맵에 남긴 리뷰 화면을 캡처해서 올려주세요.', url: 'https://kko.to/dWVAAUgIPZ' },
+  kakao: { group: 'simple', label: '카카오맵', guide: "카카오맵에서 '세린캠'을 검색해 사진과 별점 리뷰를 남겨주세요. 올린 뒤 내 리뷰의 공유 링크를 붙여넣으면 포인트를 받을 수 있어요.", claim: '카카오맵에 남긴 내 리뷰의 공유 링크를 붙여 넣어주세요. 리뷰가 확인되면 바로 포인트를 드려요.', ph: '복사한 내용을 그대로 붙여넣어 주세요', url: 'https://kko.to/dWVAAUgIPZ' },
   x: { group: 'sns', label: 'X(트위터)', guide: '아래 버튼을 누르면 해시태그가 채워진 글쓰기 화면이 열려요. 사진과 후기를 더해 전체 공개로 올린 뒤, 게시물 링크를 복사해 주세요.', claim: 'X에 올린 리뷰 게시물 링크를 붙여 넣어주세요.', ph: 'https://x.com/아이디/status/…' },
   blog: { group: 'sns', label: '네이버 블로그', guide: "아래 버튼을 누르면 내 추천 코드 문구가 복사되고 네이버 블로그가 열려요. 글에 문구를 붙여넣고 장소에 세린캠을 추가해 주세요. 전체 공개로 올린 뒤, 글 링크를 복사해 주세요.", claim: '블로그에 올린 리뷰 글 링크를 붙여 넣어주세요.', ph: 'https://blog.naver.com/…' }
 };
@@ -3955,15 +3968,19 @@ var OhBlogExample = ({ code }) => {
     }, cp === 'ok' ? '복사했어요 ✓' : '추천 코드 문구 복사'), cp === 'no' && h("p", { className: "oh-ref-msg no", role: "alert" }, "복사하지 못했어요. 문구를 길게 눌러 복사해주세요"), place), // 글쓰기 화면 모양: 제목 → 추천 코드 문구 → 장소
     step(3, "전체 공개로 올린 뒤, 공유 버튼에서 링크를 복사해요"));
 };
+// 예시 그림에 쓰는 공연 사진 모양 (big: 확대해 찍은 사진)
+var rxShot = (bg, big) => {
+  var h = React.createElement;
+  return h("svg", { viewBox: "0 0 120 90" }, h("rect", { width: 120, height: 90, fill: bg }),
+    h("path", { d: "M24 0 46 66H6ZM96 0 114 66H74Z", fill: "#fff", opacity: .18 }), h("rect", { y: 66, width: 120, height: 24, fill: "#1B2A4A" }),
+    h("circle", { cx: 60, cy: big ? 30 : 46, r: big ? 12 : 5, fill: "#fff" }), h("path", { d: big ? "M36 72c0-18 10-27 24-27s24 9 24 27Z" : "M51 68c0-9 3-15 9-15s9 6 9 15Z", fill: "#fff" }));
+};
 // [NEW] 2027-01-02 리뷰 예시 그림: 번호가 아래 설명과 짝. X 글은 실제 글쓰기 화면에 채워지는 해시태그와 같게
 var OhReviewExample = ({ model }) => {
   var h = React.createElement;
   var mark = n => h("span", { className: "oh-rx-n" }, n);
   var row = (n, ...c) => h("div", { className: "oh-rx-m" }, mark(n), ...c);
-  var shot = (bg, big) => h("svg", { viewBox: "0 0 120 90" }, h("rect", { width: 120, height: 90, fill: bg }),
-    h("path", { d: "M24 0 46 66H6ZM96 0 114 66H74Z", fill: "#fff", opacity: .18 }), h("rect", { y: 66, width: 120, height: 24, fill: "#1B2A4A" }),
-    h("circle", { cx: 60, cy: big ? 30 : 46, r: big ? 12 : 5, fill: "#fff" }), h("path", { d: big ? "M36 72c0-18 10-27 24-27s24 9 24 27Z" : "M51 68c0-9 3-15 9-15s9 6 9 15Z", fill: "#fff" }));
-  var photos = h("div", { className: "oh-rx-p" }, shot('#4B5FA8'), shot('#8A5BA6', true));
+  var photos = h("div", { className: "oh-rx-p" }, rxShot('#4B5FA8'), rxShot('#8A5BA6', true));
   var tips = ['해시태그는 지우지 말고 그대로 두세요', '직접 찍은 사진이나 영상, 후기를 넣어주세요', '전체 공개로 올린 뒤, 공유 버튼에서 링크를 복사해주세요'];
   return h("div", { className: "oh-rx" }, h("p", { className: "oh-rx-t" }, "이렇게 올리면 돼요 (예시)"), h("div", {
     className: "oh-rx-c", role: "img", "aria-label": "X 리뷰 예시 그림"
@@ -3973,42 +3990,69 @@ var OhReviewExample = ({ model }) => {
     h("div", { className: "oh-rx-m" }, h("div", { className: "oh-rx-q" }, h("b", null, "세린캠 @serin_cam"), "세린캠 게시물이 자동으로 붙어요")),
     row(3, h("em", null, "전체 공개 · 공유 ↗"))), h("ol", { className: "oh-rx-l" }, tips.map((t, i) => h("li", { key: i }, mark(i + 1), h("span", null, t)))));
 };
-// [CHANGED] 2027-01-02 mode: write(쓰는 방법 + 쓰러 가기) / claim(링크·캡처 올리고 포인트 신청)
-var OhPointClaim = ({ mode, onClaim, channel, resId, model, name, phone, code, compress, toast, onDone }) => {
+var rxStep = (n, ...c) => React.createElement("p", { className: "oh-rx-s" }, React.createElement("span", { className: "oh-rx-n" }, n), React.createElement("span", null, ...c));
+// [NEW] 2027-01-03 카카오맵 리뷰 쓰는 방법 그림 (후기 탭·별점 줄은 실제 카카오맵 화면과 같은 배치)
+var OhKakaoWriteExample = () => {
+  var h = React.createElement;
+  return h("div", { className: "oh-rx" }, h("p", { className: "oh-rx-t" }, "이렇게 쓰면 돼요"),
+    rxStep(1, "카카오맵 앱에서 세린캠 ", h("b", null, "[후기]"), "를 눌러요", h("small", null, "후기는 카카오맵 앱에서만 쓸 수 있어요")),
+    h("div", { className: "oh-rx-w", role: "img", "aria-label": "세린캠 화면 위쪽 메뉴에서 후기 버튼 위치" },
+      h("b", { className: "t" }, "세린캠"), h("div", { className: "tab" }, ['홈', '상품', '사진', '후기', '블로그'].map(v => h("span", { key: v, className: v === '후기' ? 'on' : '' }, v)))),
+    rxStep(2, h("b", null, "별점"), "을 눌러요"),
+    h("div", { className: "oh-rx-w", role: "img", "aria-label": "방문 후기를 남겨주세요 아래 별 다섯 개 위치" },
+      h("p", null, "방문 후기를 남겨주세요!"), h("svg", { className: "star", viewBox: "0 0 150 30" }, [0, 1, 2, 3, 4].map(i => h("path", { key: i, transform: `translate(${i * 30 + 3} 3)`, d: "m12 2 3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600Z" })))),
+    rxStep(3, h("b", null, "사진"), "과 ", h("b", null, "후기"), "를 넣고 올려요", h("small", null, "직접 찍은 사진이나 영상을 넣어주세요")),
+    h("div", { className: "oh-rx-w l", role: "img", "aria-label": "사진 두 장과 후기 글을 넣은 예시" },
+      h("div", { className: "oh-rx-p" }, rxShot('#4B5FA8'), rxShot('#8A5BA6', true)), h("p", null, "콘서트에서 썼는데 멀리서도 표정까지 잘 나왔어요!"), h("span", { className: "ok" }, "등록")));
+};
+// [NEW] 2027-01-03 카카오맵 리뷰 공유 링크 복사하는 방법 (실제 카카오맵 화면과 같은 배치)
+var OhKakaoExample = () => {
+  var h = React.createElement;
+  var tool = (label, d, on) => h("span", { className: on ? 'on' : '' }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d })), label);
+  return h("div", { className: "oh-rx" }, h("p", { className: "oh-rx-t" }, "이렇게 복사해요"),
+    rxStep(1, "카카오맵 세린캠 ", h("b", null, "[후기]"), "에서 내가 쓴 리뷰를 찾아요"),
+    rxStep(2, "리뷰 오른쪽 위 ", h("b", null, "점 3개"), "를 누르고 ", h("b", null, "[공유]"), "를 눌러요"),
+    h("div", { className: "oh-rx-k", role: "img", "aria-label": "내 리뷰 오른쪽 위 점 3개 버튼과 공유 메뉴 위치" },
+      h("i"), h("div", null, h("b", null, "내 닉네임"), h("em", null, "★★★★★"), "친절하고 화질도 정말 좋았어요!"),
+      h("svg", { viewBox: "0 0 24 24" }, [5, 12, 19].map(y => h("circle", { key: y, cx: 12, cy: y, r: 2 }))), h("span", null, "공유")),
+    rxStep(3, h("b", null, "[URL 복사]"), "를 누르고, 아래 칸에 그대로 붙여넣어요"),
+    h("div", { className: "oh-rx-bar", role: "img", "aria-label": "공유하기 메뉴에서 URL 복사 버튼 위치" },
+      tool('카카오톡', 'M12 4c-5 0-9 3-9 7 0 2.600 1.700 4.800 4.200 6L6.500 20.500l4-2.600c.5.1 1 .1 1.500.1 5 0 9-3 9-7s-4-7-9-7Z'),
+      tool('메시지', 'M4 5h16v12H10l-4 3v-3H4ZM8.500 11h.01M12 11h.01M15.500 11h.01'),
+      tool('URL 복사', 'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.300-1.300', true),
+      tool('더보기', 'M6 12h.01M12 12h.01M18 12h.01')));
+};
+// 붙여넣은 글에서 카카오맵 링크만 꺼냄 ("[카카오맵] 세린캠 ★ 5.0 … https://kko.to/…")
+var kakaoShareLink = t => (String(t).match(/https?:\/\/(?:kko\.to|kko\.kakao\.com)\/[A-Za-z0-9_-]+/) || [''])[0];
+// [CHANGED] 2027-01-03 mode: write(쓰는 방법 + 쓰러 가기) / claim(링크 붙여넣고 포인트 신청). 카카오맵도 캡처 대신 링크
+var OhPointClaim = ({ mode, onClaim, channel, resId, model, name, phone, code, toast, onDone }) => {
   var ch = PT_CHANNELS[channel];
   var [link, setLink] = useState('');
-  var [img, setImg] = useState('');
   var [copied, setCopied] = useState(false); // 블로그: '세린캠' 복사됨
   var [busy, setBusy] = useState(false);
   var [err, setErr] = useState('');
   var submit = async () => {
     setErr('');
-    if (ch.ph ? !link.trim() : !img) return setErr(ch.ph ? '게시물 링크를 붙여 넣어주세요' : '리뷰 캡처를 올려주세요');
+    var url = channel === 'kakao' ? kakaoShareLink(link) : link.trim();
+    if (!url) return setErr(channel !== 'kakao' ? '게시물 링크를 붙여 넣어주세요' : link.trim() ? '카카오맵 링크가 보이지 않아요. [URL 복사]로 복사한 내용을 그대로 붙여넣어 주세요' : '복사한 리뷰 링크를 붙여 넣어주세요');
     setBusy(true);
     var st = 'error';
     try {
-      var path = null;
-      if (!ch.ph) {
-        path = `claims/${Date.now()}_${Math.random().toString(36).slice(2, 10)}.jpg`;
-        var blob = await (await fetch(img)).blob();
-        var up = await sb.storage.from('point-proofs').upload(path, blob, { contentType: 'image/jpeg' });
-        if (up.error) throw up.error;
-      }
-      var { data, error } = await sb.rpc('submit_point_claim', { p_name: name, p_phone: phone, p_reservation_id: resId, p_channel: channel, p_link: ch.ph ? link.trim() : null, p_proof: path });
+      var { data, error } = await sb.rpc('submit_point_claim', { p_name: name, p_phone: phone, p_reservation_id: resId, p_channel: channel, p_link: url, p_proof: null });
       if (!error && data) st = data;
     } catch (e) {
       console.error('리뷰 인증 신청 실패:', e);
     }
     setBusy(false);
     if (st === 'ok') {
-      toast(ch.ph ? '신청했어요. 게시물을 확인하고 있어요' : '신청했어요. 세린캠이 확인하면 포인트를 드려요');
-      return onDone(ch.ph ? resId : null);
+      toast('신청했어요. 리뷰를 확인하고 있어요');
+      return onDone(resId);
     }
     setErr({ invalid: ch.label + ' 게시물 링크가 맞는지 확인해주세요', notfound: '포인트를 받을 수 있는 예약이 아니에요', duplicate: '이미 신청했거나 포인트를 받은 예약이에요', used_link: '이미 사용한 링크예요' }[st] || '신청하지 못했어요. 잠시 후 다시 시도해주세요');
   };
   if (mode === 'write') return React.createElement("div", {
     className: "oh-pt-form"
-  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.guide)), channel === 'x' ? React.createElement(OhReviewExample, { model }) : channel === 'blog' && React.createElement(OhBlogExample, { code }), ch.url && React.createElement("button", {
+  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.guide)), channel === 'x' ? React.createElement(OhReviewExample, { model }) : channel === 'kakao' ? React.createElement(OhKakaoWriteExample) : channel === 'blog' && React.createElement(OhBlogExample, { code }), ch.url && React.createElement("button", {
     type: "button",
     className: "oh-pt-btn kko",
     onClick: () => window.open(ch.url, '_blank', 'noopener')
@@ -4034,20 +4078,19 @@ var OhPointClaim = ({ mode, onClaim, channel, resId, model, name, phone, code, c
   }, "리뷰를 올렸어요 · 포인트 받기"));
   return React.createElement("div", {
     className: "oh-pt-form"
-  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.claim)), ch.ph ? React.createElement("input", {
-    type: "url",
+  }, React.createElement("p", { className: "oh-pt-ln" }, ptLines(ch.claim)), channel === 'kakao' && React.createElement(OhKakaoExample), channel === 'kakao' && React.createElement("button", {
+    type: "button",
+    className: "oh-pt-btn kko",
+    onClick: () => window.open(ch.url, '_blank', 'noopener')
+  }, "카카오맵에서 내 리뷰 찾기"), React.createElement(channel === 'kakao' ? "textarea" : "input", {
+    type: channel === 'kakao' ? undefined : "url",
+    rows: channel === 'kakao' ? 5 : undefined,
     size: 1,
     value: link,
     "aria-label": ch.label + ' 링크',
     placeholder: ch.ph,
-    onChange: e => setLink(e.target.value)
-  }) : React.createElement("label", {
-    className: "oh-pt-file"
-  }, img ? React.createElement("img", { src: img, alt: "올릴 캡처" }) : "캡처 사진 고르기", React.createElement("input", {
-    type: "file",
-    accept: "image/*",
-    onChange: e => { if (e.target.files[0]) compress(e.target.files[0], (s, hd) => setImg(hd)); }
-  })), err && React.createElement("p", {
+    onChange: e => { setLink(e.target.value); setErr(''); }
+  }), err && React.createElement("p", {
     className: "oh-ref-msg no",
     role: "alert"
   }, err), React.createElement("button", {
@@ -4358,7 +4401,7 @@ var OhReviewInfo = ({ onClose }) => {
 };
 // ch: 고른 리뷰, g: 간편(simple)/SNS(sns), list: [{ key, r, title, period, open, note }] 쓸 수 있는 예약이 먼저
 // mode: write(리뷰 쓰기) / claim(포인트 받기)
-var OhReviewSheet = ({ mode: mode0, ch, g, list, name, phone, code, compress, onReview, onSent, onClose }) => {
+var OhReviewSheet = ({ mode: mode0, ch, g, list, name, phone, code, onReview, onSent, onClose }) => {
   var [r, setR] = useState(null);
   var [step, setStep] = useState('pick');
   var [mode, setMode] = useState(mode0);
@@ -4367,7 +4410,7 @@ var OhReviewSheet = ({ mode: mode0, ch, g, list, name, phone, code, compress, on
   var body = step === 'done' ? React.createElement(React.Fragment, null, React.createElement("p", {
     className: "oh-rp-done",
     role: "status"
-  }, "신청했어요", React.createElement("small", null, ch === 'kakao' ? `세린캠이 확인하면 ${ptNum(POINTS.simple)}를 드려요` : `게시물이 확인되면 바로 ${ptNum(POINTS.sns)}를 드려요`)), React.createElement("button", {
+  }, "신청했어요", React.createElement("small", null, `리뷰가 확인되면 바로 ${ptNum(POINTS[g])}를 드려요`)), React.createElement("button", {
     type: "button",
     className: "oh-pt-btn",
     onClick: onClose
@@ -4387,9 +4430,9 @@ var OhReviewSheet = ({ mode: mode0, ch, g, list, name, phone, code, compress, on
     channel: ch,
     resId: r.id,
     model: r.model,
-    name, phone, code, compress,
+    name, phone, code,
     toast: () => {},
-    onDone: id => { setStep('done'); onSent(id); }
+    onDone: id => { setStep('done'); onSent(id, g); }
   })) : React.createElement(React.Fragment, null, React.createElement("div", {
     className: "oh-rp-hd"
   }, title, React.createElement("button", {
@@ -4425,7 +4468,7 @@ var EVENT_LIST = [
   ['간편 리뷰', POINTS.simple, '홈페이지·카카오맵'],
   ['SNS 리뷰', POINTS.sns, 'X·네이버 블로그']
 ];
-var OhPointPage = ({ event, auth, onReauth, onSwitch, name, phone, tick, toast, compress, modelName, accounts, followIcon, cards, onReview, onLogin, onKakaoLogin }) => {
+var OhPointPage = ({ event, auth, onReauth, onSwitch, name, phone, tick, toast, modelName, accounts, followIcon, cards, onReview, onLogin, onKakaoLogin }) => {
   var [info, setInfo] = useState(null);
   var [n, setN] = useState(0);
   var [guide, setGuide] = useState(false); // ? 설명창
@@ -4438,18 +4481,22 @@ var OhPointPage = ({ event, auth, onReauth, onSwitch, name, phone, tick, toast, 
     return () => { alive = false; };
   }, [name, phone, tick, n]);
   var [watch, setWatch] = useState(null); // 자동 검사 결과를 기다리는 예약
-  var reload = id => { setN(v => v + 1); if (id && typeof id === 'number') setWatch({ id, left: 6 }); };
+  var reload = (id, g) => { setN(v => v + 1); if (id && typeof id === 'number') setWatch({ id, g, left: 6 }); };
   useEffect(() => {
     if (!watch) return;
     var t = setTimeout(async () => {
       var d = await fetchMyPoints(name, phone);
       var r = d && d.reviews && d.reviews.find(v => v.id === watch.id);
       if (r) setInfo(d);
-      if (r && r.sns === 'done') {
-        toast(ptNum(POINTS.sns) + '를 받았어요');
+      if (r && r[watch.g] === 'done') {
+        toast(ptNum(POINTS[watch.g]) + '를 받았어요');
         return setWatch(null);
       }
-      if (watch.left > 1) return setWatch({ id: watch.id, left: watch.left - 1 });
+      if (r && r[watch.g] === 'rejected') { // 카카오맵: 가게 링크 등 리뷰 링크가 아닐 때
+        toast('내 리뷰의 공유 링크가 아니에요. 점 3개 → 공유 → URL 복사로 다시 신청해주세요');
+        return setWatch(null);
+      }
+      if (watch.left > 1) return setWatch({ ...watch, left: watch.left - 1 });
       toast('세린캠이 직접 확인한 뒤 포인트를 드릴게요');
       setWatch(null);
     }, 3000);
@@ -4587,12 +4634,12 @@ var OhPointPage = ({ event, auth, onReauth, onSwitch, name, phone, tick, toast, 
     g: pick[0],
     ch: pick[1],
     list: resOf(pick[0]),
-    name, phone, code: info.code, compress, onReview,
+    name, phone, code: info.code, onReview,
     onSent: reload,
     onClose: () => setPick(null)
   }), React.createElement("ul", {
     className: "oh-pt-note"
-  }, React.createElement("li", { className: "oh-pt-ln" }, ptLines("홈페이지 리뷰는 등록하면 바로, X·블로그 리뷰는 게시물이 확인되면 바로 드려요. 카카오맵 리뷰와 자동으로 확인되지 않는 글은 세린캠이 직접 확인해요.")), React.createElement("li", { className: "oh-pt-ln" }, ptLines("리뷰는 예약이 확정되거나 반납완료된 상태에서, 대여를 시작한 날부터 반납일 후 30일까지 쓸 수 있어요.")), React.createElement("li", { className: "oh-pt-ln" }, ptLines("간편 리뷰와 SNS 리뷰는 예약마다 각각 한 번 받을 수 있어요. 팔로우(X·인스타그램 각각)와 카카오톡 채널 추가는 30일마다 받을 수 있어요."))));
+  }, React.createElement("li", { className: "oh-pt-ln" }, ptLines("홈페이지 리뷰는 등록하면 바로, 카카오맵·X·블로그 리뷰는 글이 확인되면 바로 드려요. 자동으로 확인되지 않는 글은 세린캠이 직접 확인해요.")), React.createElement("li", { className: "oh-pt-ln" }, ptLines("리뷰는 예약이 확정되거나 반납완료된 상태에서, 대여를 시작한 날부터 반납일 후 30일까지 쓸 수 있어요.")), React.createElement("li", { className: "oh-pt-ln" }, ptLines("간편 리뷰와 SNS 리뷰는 예약마다 각각 한 번 받을 수 있어요. 팔로우(X·인스타그램 각각)와 카카오톡 채널 추가는 30일마다 받을 수 있어요."))));
 };
 // points: 포인트 페이지용 (보통 5~25초 걸려서 천천히 차오름, 글씨 13px)
 var OhFollowProgress = ({ st, handle, cls, msg, points }) => {
@@ -18479,7 +18526,6 @@ React.createElement("div", {
     onReauth: kakaoProfile ? null : redoEventAuth,
     tick: pointTick,
     toast: showAppToast,
-    compress: compressImage,
     modelName: m => (getReviewModelFullName(m) || m).replace(/^vivo /, '비보 '),
     accounts: FOLLOW_ACCOUNTS,
     followIcon: k => React.createElement(OhFollowTile, { k }),
