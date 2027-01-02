@@ -1383,7 +1383,7 @@
 .oh-pt-btn{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:8px;background:#13A8DE;color:#fff;font-size:15px;font-weight:700}
 .oh-pt-btn.x{background:#0F1419}
 .oh-pt-btn.kko{background:#FEE500;color:#191600}
-.oh-pt-box a.oh-pt-btn.line{display:flex;align-items:center;justify-content:center;border:1.5px solid #E5CE00;background:#fff;color:#191600;font-size:15px}
+.oh-pt-box a.oh-rp-cta{color:#fff}
 .oh-pt-btn:disabled{background:#C2C8CC}
 .oh-pt-empty{padding:48px 0;text-align:center;font-size:15px;color:#5A646B}
 .oh-pt-tabs{display:flex;gap:6px;margin-bottom:4px}
@@ -1498,10 +1498,13 @@
 .oh-pt>.oh-pt-btn.line{border:1.5px solid #13A8DE;background:#fff;color:#0A8CBC}
 .oh-ev-list b{color:#0A8CBC;font-weight:800;white-space:nowrap}
 .oh-pt.ev>.oh-kv{margin-top:20px}
-.oh-pt.ev:before{content:'';display:block;height:1px;margin:8px -20px 0;background:var(--oh-line)}
 .oh-ev-list{margin-top:20px}
 .oh-pt.ev>h3:first-child{margin-top:24px}
 .oh-pt.ev>h3:first-child:before{display:none}
+/* [NEW] 2027-01-02 이벤트 제목 앞 하늘색 세로 막대 */
+.oh-pt.ev>h3{position:relative;padding-left:12px}
+.oh-pt.ev>h3:before{margin-left:-32px}
+.oh-pt.ev>h3:after{content:'';position:absolute;left:0;bottom:4px;width:4px;height:18px;border-radius:2px;background:#13A8DE}
 .oh-pt-cp{margin-top:8px}
 .oh-pt-cp>span:empty{display:none}
 .oh-rx-l{margin-top:12px;font-size:13px;line-height:1.45}
@@ -3880,7 +3883,7 @@ var OhReferralEntry = ({ name, phone, refIn, refInCode, refInDate, onDone }) => 
   }, busy ? "확인 중" : "입력")), React.createElement("p", {
     className: "oh-ref-msg" + (REF_CODE_ERR[st] ? ' no' : ''),
     "aria-live": "polite"
-  }, REF_CODE_ERR[st] || '연락처당 1번만 입력할 수 있어요')));
+  }, REF_CODE_ERR[st] || '1회만 입력할 수 있어요')));
 };
 // 리뷰 인증 (카카오맵·X·블로그)
 var PT_CHANNELS = {
@@ -4173,7 +4176,7 @@ var OhPointChannel = ({ done, days, customer, onKakaoLogin, onDone }) => {
     if (back && !done) check(true);
     return () => { alive.current = false; };
   }, []);
-  var msg = { checking: '채널 추가를 확인하고 있어요', none: '아직 채널을 추가하지 않았어요. 추가한 뒤 다시 확인해주세요', blocked: '채널이 차단되어 있어요. 카카오톡에서 차단을 풀고 다시 확인해주세요', used: '이미 채널 추가 포인트를 받았어요', nores: '카카오에 등록된 전화번호로 확정된 예약이 없어요', login: '카카오 로그인에서 채널 확인에 동의해주세요', error: '확인하지 못했어요. 잠시 후 다시 시도해주세요' }[st];
+  var msg = { checking: '채널 추가를 확인하고 있어요', none: '아직 채널을 추가하지 않았어요. 추가한 뒤 포인트 받기를 눌러주세요', blocked: '채널이 차단되어 있어요. 카카오톡에서 차단을 풀고 포인트 받기를 눌러주세요', used: '이미 채널 추가 포인트를 받았어요', nores: '카카오에 등록된 전화번호로 확정된 예약이 없어요', login: '카카오 로그인에서 채널 확인에 동의해주세요', error: '확인하지 못했어요. 잠시 후 다시 시도해주세요' }[st];
   return React.createElement("div", {
     className: "oh-pt-box"
   }, React.createElement("p", {
@@ -4193,17 +4196,20 @@ var OhPointChannel = ({ done, days, customer, onKakaoLogin, onDone }) => {
     className: done ? 'off' : ''
   }, done ? '받았어요' : ptNum(POINTS.channel))), done && React.createElement(OhPointWait, { days }), React.createElement("p", {
     className: "oh-ref-msg"
-  }, done ? `세린캠 채널을 추가하고 ${ptNum(POINTS.channel)}를 받았어요` : customer ? '세린캠 채널을 추가하면 받아요. 이미 추가했어도 받을 수 있어요' : '예약이 확정되면 받을 수 있어요'), !done && customer && React.createElement(React.Fragment, null, (st === 'none' || st === 'blocked') && React.createElement("a", {
-    className: "oh-pt-btn kko line",
+  }, done ? `세린캠 채널을 추가하고 ${ptNum(POINTS.channel)}를 받았어요` : customer ? '세린캠 채널을 추가하면 받아요. 이미 추가했어도 받을 수 있어요' : '예약이 확정되면 받을 수 있어요'), !done && customer && React.createElement(React.Fragment, null, React.createElement("div", { // [CHANGED] 2027-01-02 리뷰 줄과 같은 두 버튼: 채널 추가 / 포인트 받기
+    className: "oh-rp-bt",
+    style: { marginTop: 10 }
+  }, React.createElement("a", {
+    className: "oh-rp-cta",
     href: KAKAO_FRIEND_URL,
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "채널 추가하러 가기 ↗"), React.createElement("button", {
+  }, "채널 추가", React.createElement(Icons.ChevronRight, { size: 16 })), React.createElement("button", {
     type: "button",
-    className: "oh-pt-btn kko",
+    className: "oh-rp-cta pt",
     disabled: st === 'checking',
     onClick: () => check()
-  }, st === 'checking' ? '확인 중' : st === 'idle' ? '카카오로 확인하기' : '다시 확인하기'), React.createElement("p", {
+  }, st === 'checking' ? '확인 중' : '포인트 받기')), React.createElement("p", {
     className: "oh-ref-msg" + (st === 'checking' ? '' : ' no'),
     "aria-live": "polite"
   }, msg)));
